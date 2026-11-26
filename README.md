@@ -10,7 +10,7 @@ Portfólio pessoal feito em **HTML, CSS e JavaScript puro**, sem framework e sem
 - **Experiência:** CDS Solutions, FI Group e INSS
 - **Projetos:** órbita interativa com os projetos; cada um abre uma janela com detalhes, telas e links
 - **Stack:** tecnologias e como uso IA (Claude) no dia a dia
-- **Formação e contato:** cursos, currículo em PDF, e-mail, WhatsApp, LinkedIn e GitHub
+- **Formação e contato:** cursos, pasta com os certificados (clique para ampliar), currículo em PDF, e-mail, WhatsApp, LinkedIn e GitHub
 
 ## Decisões técnicas
 
@@ -36,6 +36,7 @@ Portfólio pessoal feito em **HTML, CSS e JavaScript puro**, sem framework e sem
 │   │   ├── electric-borders.js   bordas elétricas dos cards
 │   │   ├── badge.js              desenha e monta o crachá 3D
 │   │   ├── projects-orbit.js     órbita dos projetos
+│   │   ├── certificates.js       pasta de certificados e janela ampliada
 │   │   └── animate-in.js         entrada animada dos blocos
 │   └── components/          componentes do React Bits em JavaScript puro
 │       ├── electric-logo.js      ElectricLogo (ogl)
@@ -44,10 +45,12 @@ Portfólio pessoal feito em **HTML, CSS e JavaScript puro**, sem framework e sem
 │       ├── electric-border.js    ElectricBorder (WebGL)
 │       ├── lanyard.js            Lanyard (three.js)
 │       ├── animated-content.js   AnimatedContent (GSAP)
-│       └── orbit-images.js       OrbitImages
+│       ├── orbit-images.js       OrbitImages
+│       └── folder.js             Folder
 └── assets/
     ├── CV_TI_THIAGO_BRITO.pdf    currículo
     ├── img/                      fotos e logo da CDS Solutions usados no crachá
+    ├── certificados/             certificados de tecnologia em WebP (miniatura e ampliado)
     └── projetos/                 capturas de tela dos projetos web
 ```
 

@@ -39,6 +39,7 @@ if (navBar && actions) {
     theme: 'dark',
     size: 'lg',
     frame: true,
+    className: 'gooey-nav--glass',
     color: '#d90f0f',
     particleCount: 15,
     spread: 56,
@@ -60,6 +61,7 @@ if (navBar && actions) {
   gooey.nav.style.setProperty('--gn-frame', 'rgba(34, 27, 27, 0.66)');
 
   header.classList.add('has-gooey');
+  setupLiquidGlass(gooey.nav);
 
   // a bolinha acompanha a seção que está no meio da tela
   const spy = new IntersectionObserver((entries) => {
@@ -72,4 +74,102 @@ if (navBar && actions) {
   }, { rootMargin: '-45% 0px -50% 0px' });
 
   items.forEach((item) => item.section && spy.observe(item.section));
+}
+
+
+/* =========================
+   VIDRO LÍQUIDO DA BARRA
+   Um filtro SVG desloca o que está atrás da barra perto das bordas curvas
+   (refração), separando um pouco as cores como uma lente. O mapa de
+   deslocamento é desenhado em canvas no tamanho exato da barra.
+   Só o Chrome/Edge aceitam filtro SVG em backdrop-filter; nos outros
+   navegadores fica o vidro desfocado do CSS.
+========================= */
+
+function displacementMap(width, height, band) {
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+  const image = ctx.createImageData(width, height);
+  const radius = height / 2;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const px = x + 0.5;
+      const py = y + 0.5;
+      // ponto mais próximo no "eixo" da pílula
+      const cx = Math.min(Math.max(px, radius), width - radius);
+      const dx = px - cx;
+      const dy = py - radius;
+      const dist = Math.hypot(dx, dy) || 1e-6;
+      const inside = radius - dist;
+      let r = 128;
+      let g = 128;
+      if (inside > 0 && inside < band) {
+        // quanto mais perto da borda, mais forte; a direção aponta para dentro
+        const t = 1 - inside / band;
+        const m = t * t;
+        r = 128 - (dx / dist) * m * 127;
+        g = 128 - (dy / dist) * m * 127;
+      }
+      const i = (y * width + x) * 4;
+      image.data[i] = r;
+      image.data[i + 1] = g;
+      image.data[i + 2] = 128;
+      image.data[i + 3] = 255;
+    }
+  }
+  ctx.putImageData(image, 0, 0);
+  return canvas.toDataURL();
+}
+
+function setupLiquidGlass(nav) {
+  if (!window.CSS?.supports?.('backdrop-filter', 'url(#a) blur(1px)')) return;
+  // o Safari diz aceitar, mas ignora o filtro SVG
+  if (/^((?!chrome|android).)*safari/i.test(navigator.userAgent)) return;
+
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('width', '0');
+  svg.setAttribute('height', '0');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.style.position = 'absolute';
+  // três deslocamentos levemente diferentes, um por canal de cor = aberração cromática
+  svg.innerHTML = `
+    <filter id="nav-liquid" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feImage result="map" preserveAspectRatio="none" x="0" y="0" />
+      <feDisplacementMap in="SourceGraphic" in2="map" scale="48" xChannelSelector="R" yChannelSelector="G" result="dr" />
+      <feColorMatrix in="dr" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
+      <feDisplacementMap in="SourceGraphic" in2="map" scale="54" xChannelSelector="R" yChannelSelector="G" result="dg" />
+      <feColorMatrix in="dg" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g" />
+      <feDisplacementMap in="SourceGraphic" in2="map" scale="60" xChannelSelector="R" yChannelSelector="G" result="db" />
+      <feColorMatrix in="db" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b" />
+      <feBlend in="r" in2="g" mode="screen" result="rg" />
+      <feBlend in="rg" in2="b" mode="screen" />
+    </filter>`;
+  document.body.append(svg);
+  const feImage = svg.querySelector('feImage');
+
+  let size = '';
+  const refresh = () => {
+    const width = Math.round(nav.offsetWidth);
+    const height = Math.round(nav.offsetHeight);
+    if (!width || !height || size === `${width}x${height}`) return;
+    size = `${width}x${height}`;
+    feImage.setAttribute('width', String(width));
+    feImage.setAttribute('height', String(height));
+    feImage.setAttribute('href', displacementMap(width, height, Math.min(22, height * 0.42)));
+  };
+  refresh();
+  new ResizeObserver(refresh).observe(nav);
+  nav.classList.add('is-liquid');
+
+  // ponto de luz que segue o mouse por cima do vidro
+  nav.addEventListener('pointermove', (event) => {
+    const box = nav.getBoundingClientRect();
+    nav.style.setProperty('--glass-x', `${event.clientX - box.left}px`);
+    nav.style.setProperty('--glass-y', `${event.clientY - box.top}px`);
+    nav.classList.add('is-lit');
+  });
+  nav.addEventListener('pointerleave', () => nav.classList.remove('is-lit'));
 }

@@ -17,7 +17,11 @@ if (grid && cards.length) {
   // cada posição da órbita mostra a mesma ilustração do card
   const items = cards.map((card) => {
     const media = card.querySelector('.pcard-media').cloneNode(true);
-    media.querySelectorAll('img').forEach((img) => img.removeAttribute('loading'));
+    // as miniaturas só baixam quando a órbita chega perto da tela
+    media.querySelectorAll('img').forEach((img) => {
+      img.loading = 'lazy';
+      img.decoding = 'async';
+    });
     const title = card.querySelector('.pcard-open').textContent.trim();
     return { node: media, label: `Abrir detalhes: ${title}` };
   });
