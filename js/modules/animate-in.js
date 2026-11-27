@@ -13,9 +13,14 @@ const SETTINGS = {
   threshold: 0.1
 };
 
-// data-animate="stagger": cada filho entra na sua vez; data-animate: o bloco entra inteiro
+// data-animate="stagger": cada filho entra na sua vez; data-animate: o bloco entra inteiro;
+// data-animate="fade": só aparece, sem subir, assim que encosta na tela. É para o fim da
+// página (rodapé): lá a rolagem acaba antes de o bloco chegar a 90% da tela e,
+// deslocado 100px para baixo, ele nunca seria visto
 document.querySelectorAll('[data-animate]').forEach((el) => {
-  const stagger = el.dataset.animate === 'stagger' ? 0.14 : 0;
-  createAnimatedContent(el, { ...SETTINGS, stagger });
+  const mode = el.dataset.animate;
+  const stagger = mode === 'stagger' ? 0.14 : 0;
+  const fade = mode === 'fade' ? { distance: 0, threshold: 0, duration: 0.9 } : {};
+  createAnimatedContent(el, { ...SETTINGS, stagger, ...fade });
   el.classList.add('is-animated');
 });
