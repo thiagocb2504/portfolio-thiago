@@ -26,6 +26,7 @@ Portfólio pessoal feito em **HTML, CSS e JavaScript puro**, sem framework e sem
 .
 ├── index.html               conteúdo da página (português)
 ├── en/index.html            versão em inglês, gerada por tools/i18n/
+├── 404.html                 página de erro em neon (PT/EN), servida pelo GitHub Pages
 ├── css/
 │   └── style.css            tokens de cor e tipografia, layout e animações
 ├── js/
