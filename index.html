@@ -787,6 +787,25 @@ Opcao: <span class="caret"></span></pre>
     <div data-slot="content">
       <p class="kicker mono">2026 · Projeto real, em produção</p>
       <h2 id="pdialog-title">Vini Vinhos</h2>
+      <section class="case" aria-label="Estudo de caso">
+        <div class="case-step">
+          <h3 class="case-label mono"><span>01</span>O problema</h3>
+          <p>A loja do meu pai precisava de um site em que ele mesmo, sem saber programar, mantivesse o catálogo atualizado, sem pagar servidor nem banco de dados.</p>
+        </div>
+        <div class="case-step">
+          <h3 class="case-label mono"><span>02</span>As decisões</h3>
+          <ul>
+          <li><strong>Planilha do Google como banco:</strong> ele já sabe usar planilha, e um Apps Script confere a senha antes de cada alteração.</li>
+          <li><strong>Site estático no Cloudflare Pages:</strong> rápido e sem servidor para manter; uma Pages Function gera a prévia de cada vinho no WhatsApp.</li>
+          <li><strong>Pedido pelo WhatsApp:</strong> é o canal que a loja já usa para vender, então não precisou de checkout.</li>
+          <li><strong>Fotos tratadas no navegador:</strong> o painel converte para WebP e tira o fundo, e o catálogo fica padronizado sem editor de imagem.</li>
+          </ul>
+        </div>
+        <div class="case-step">
+          <h3 class="case-label mono"><span>03</span>O resultado</h3>
+          <p>O site oficial está no ar e é usado no dia a dia. Meu pai cadastra e edita os vinhos sozinho, e os destaques da página inicial seguem os vinhos mais pedidos.</p>
+        </div>
+      </section>
       <div class="pdialog-cols">
         <div class="pdialog-text">
           <p>
@@ -836,6 +855,25 @@ Opcao: <span class="caret"></span></pre>
     <div data-slot="content">
       <p class="kicker mono">2026 · Java 21, Spring Boot e React</p>
       <h2 id="pdialog-title">Sistema de Pagamentos com Design Patterns</h2>
+      <section class="case" aria-label="Estudo de caso">
+        <div class="case-step">
+          <h3 class="case-label mono"><span>01</span>O problema</h3>
+          <p>Entender, na prática, quando cada padrão de projeto resolve um problema de verdade, num fluxo em que sempre surgem novos meios de pagamento e novas regras de validação.</p>
+        </div>
+        <div class="case-step">
+          <h3 class="case-label mono"><span>02</span>As decisões</h3>
+          <ul>
+          <li><strong>Strategy:</strong> cada meio de pagamento é uma classe; um meio novo vira uma classe nova, sem mexer no que já existe (Open/Closed).</li>
+          <li><strong>Factory:</strong> quem chama pede “PIX” e recebe a estratégia certa, dependendo só da interface.</li>
+          <li><strong>Chain of Responsibility:</strong> valor, cliente e saldo são validados em sequência; cada elo cuida de uma regra e pode interromper o fluxo.</li>
+          <li><strong>Adapter:</strong> o gateway do PayPal tem outra interface, e o adaptador traduz a chamada sem espalhar esse detalhe pelo sistema.</li>
+          </ul>
+        </div>
+        <div class="case-step">
+          <h3 class="case-label mono"><span>03</span>O resultado</h3>
+          <p>O mesmo núcleo roda de três formas: no console, numa API REST em Spring Boot e numa interface em React com slides e um simulador que está no ar.</p>
+        </div>
+      </section>
       <div class="pdialog-cols">
         <div class="pdialog-text">
           <p>
@@ -875,6 +913,25 @@ Opcao: <span class="caret"></span></pre>
     <div data-slot="content">
       <p class="kicker mono">2025 · API REST</p>
       <h2 id="pdialog-title">Cadastro de Usuário</h2>
+      <section class="case" aria-label="Estudo de caso">
+        <div class="case-step">
+          <h3 class="case-label mono"><span>01</span>O problema</h3>
+          <p>Meu primeiro projeto Spring Boot de ponta a ponta: entender como uma API REST se organiza, da requisição HTTP até o banco.</p>
+        </div>
+        <div class="case-step">
+          <h3 class="case-label mono"><span>02</span>As decisões</h3>
+          <ul>
+          <li><strong>Camadas controller, service e repository:</strong> cada uma muda por um motivo: HTTP no controller, regra no service, acesso a dados no repository.</li>
+          <li><strong>Banco H2 em memória:</strong> a API roda com um comando, sem instalar nem configurar banco.</li>
+          <li><strong>E-mail único no banco:</strong> a busca e a exclusão usam o e-mail, então a unicidade fica garantida pela própria tabela.</li>
+          <li><strong>Lombok:</strong> tira getters, setters e construtores repetidos e deixa as classes focadas no que importa.</li>
+          </ul>
+        </div>
+        <div class="case-step">
+          <h3 class="case-label mono"><span>03</span>O resultado</h3>
+          <p>Um CRUD completo com quatro endpoints e respostas HTTP com ResponseEntity, que serve de base para entender projetos Spring maiores.</p>
+        </div>
+      </section>
       <div class="pdialog-cols">
         <div class="pdialog-text">
           <p>
@@ -911,6 +968,23 @@ Opcao: <span class="caret"></span></pre>
     <div data-slot="content">
       <p class="kicker mono">2026 · Projeto acadêmico</p>
       <h2 id="pdialog-title">Cifra de César</h2>
+      <section class="case" aria-label="Estudo de caso">
+        <div class="case-step">
+          <h3 class="case-label mono"><span>01</span>O problema</h3>
+          <p>A atividade entregava um programa Java que cifrava mensagens sem revelar a chave. Era preciso descobrir a chave e decodificar o texto.</p>
+        </div>
+        <div class="case-step">
+          <h3 class="case-label mono"><span>02</span>As decisões</h3>
+          <ul>
+          <li><strong>Entender o algoritmo antes de mexer:</strong> a Cifra de César só desloca as letras por uma quantidade fixa, e é essa lógica que leva à chave.</li>
+          <li><strong>Ir além do pedido:</strong> em vez de parar na resposta, fiz uma interface em Swing para cifrar e decifrar qualquer mensagem com qualquer chave.</li>
+          </ul>
+        </div>
+        <div class="case-step">
+          <h3 class="case-label mono"><span>03</span>O resultado</h3>
+          <p>A chave foi descoberta, a mensagem decodificada, e a atividade virou uma ferramenta que qualquer pessoa consegue usar.</p>
+        </div>
+      </section>
       <div class="pdialog-cols">
         <div class="pdialog-text">
           <p>
@@ -941,6 +1015,23 @@ Opcao: <span class="caret"></span></pre>
     <div data-slot="content">
       <p class="kicker mono">2026 · Java desktop</p>
       <h2 id="pdialog-title">Calculadora MAC</h2>
+      <section class="case" aria-label="Estudo de caso">
+        <div class="case-step">
+          <h3 class="case-label mono"><span>01</span>O problema</h3>
+          <p>Fazer o visor da calculadora mostrar sempre o valor certo, sem que cada botão precise saber como a tela funciona.</p>
+        </div>
+        <div class="case-step">
+          <h3 class="case-label mono"><span>02</span>As decisões</h3>
+          <ul>
+          <li><strong>Padrão Observer:</strong> o visor observa a memória da calculadora; os botões só mudam a memória, e o visor é avisado e se atualiza sozinho.</li>
+          <li><strong>Lógica separada da interface:</strong> as regras das operações não dependem do Swing, o que deixa o código mais fácil de testar e de mudar.</li>
+          </ul>
+        </div>
+        <div class="case-step">
+          <h3 class="case-label mono"><span>03</span>O resultado</h3>
+          <p>Uma calculadora com operações básicas, decimais, AC e troca de sinal, com a cara da do macOS e barra de título própria.</p>
+        </div>
+      </section>
       <div class="pdialog-cols">
         <div class="pdialog-text">
           <p>
@@ -971,6 +1062,23 @@ Opcao: <span class="caret"></span></pre>
     <div data-slot="content">
       <p class="kicker mono">2025 · Java desktop</p>
       <h2 id="pdialog-title">Campo Minado</h2>
+      <section class="case" aria-label="Estudo de caso">
+        <div class="case-step">
+          <h3 class="case-label mono"><span>01</span>O problema</h3>
+          <p>Levar um jogo que funcionava no terminal para uma interface gráfica sem reescrever as regras do jogo.</p>
+        </div>
+        <div class="case-step">
+          <h3 class="case-label mono"><span>02</span>As decisões</h3>
+          <ul>
+          <li><strong>Modelo independente da interface:</strong> tabuleiro e campos não sabem se estão no console ou na tela, então o mesmo modelo serviu às duas versões.</li>
+          <li><strong>Eventos com Observer:</strong> abrir, marcar e explodir campos geram eventos que a interface escuta e desenha.</li>
+          </ul>
+        </div>
+        <div class="case-step">
+          <h3 class="case-label mono"><span>03</span>O resultado</h3>
+          <p>As duas versões rodam sobre o mesmo modelo orientado a objetos, e a gráfica tem tabuleiro de 16 por 30 campos com 50 minas.</p>
+        </div>
+      </section>
       <div class="pdialog-cols">
         <div class="pdialog-text">
           <p>
@@ -1002,6 +1110,25 @@ Opcao: <span class="caret"></span></pre>
     <div data-slot="content">
       <p class="kicker mono">UCB · Projeto em equipe</p>
       <h2 id="pdialog-title">Banco Malvezzi, em C</h2>
+      <section class="case" aria-label="Estudo de caso">
+        <div class="case-step">
+          <h3 class="case-label mono"><span>01</span>O problema</h3>
+          <p>Em equipe, na faculdade: um simulador bancário em C que cobrisse o ciclo inteiro de uma conta e não perdesse os dados ao fechar.</p>
+        </div>
+        <div class="case-step">
+          <h3 class="case-label mono"><span>02</span>As decisões</h3>
+          <ul>
+          <li><strong>Dinheiro em centavos inteiros:</strong> números de ponto flutuante erram no arredondamento; inteiro não.</li>
+          <li><strong>Módulos separados:</strong> interface, regras de negócio e persistência em módulos diferentes, cada um com uma responsabilidade.</li>
+          <li><strong>Arquivos CSV:</strong> persistência simples, sem banco, que dá para abrir e conferir.</li>
+          <li><strong>Validações no núcleo:</strong> CPF e conta únicos, datas válidas e saldo nunca negativo.</li>
+          </ul>
+        </div>
+        <div class="case-step">
+          <h3 class="case-label mono"><span>03</span>O resultado</h3>
+          <p>Abertura, depósito, saque, transferência, pagamento e encerramento funcionando, com build pelo Make e versionamento em equipe com Git.</p>
+        </div>
+      </section>
       <div class="pdialog-cols">
         <div class="pdialog-text">
           <p>

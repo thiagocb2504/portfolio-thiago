@@ -1654,6 +1654,71 @@ html:has(.pdialog[open]) {
   color: var(--ink-3) !important;
 }
 
+/* estudo de caso: problema, decisões e resultado, antes dos detalhes */
+.case {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 40px);
+  margin-bottom: clamp(32px, 4vw, 48px);
+  padding: clamp(18px, 2.5vw, 26px) 0 clamp(22px, 3vw, 30px);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+
+/* a mesma linha de neon dos títulos, no topo do estudo de caso */
+.case::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: min(220px, 40%);
+  height: 1px;
+  background: linear-gradient(90deg, var(--neon), transparent);
+  box-shadow: 0 0 10px rgba(255, 0, 0, .6);
+}
+
+.case-label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: .8125rem;
+  font-weight: 400;
+  color: var(--ink-3);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.case-label span {
+  color: var(--accent);
+  text-shadow: 0 0 10px rgba(255, 0, 0, .5);
+}
+
+.case-step p,
+.case-step li {
+  color: var(--ink-2);
+  font-size: .96875rem;
+  line-height: 1.55;
+}
+
+.case-step ul {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+}
+
+.case-step li strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+@media (max-width: 800px) {
+  .case {
+    grid-template-columns: 1fr;
+  }
+}
+
 
 .flow {
   counter-reset: step;
