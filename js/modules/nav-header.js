@@ -62,7 +62,8 @@ if (navBar && actions) {
   gooey.nav.style.setProperty('--gn-frame', 'rgba(34, 27, 27, 0.66)');
 
   header.classList.add('has-gooey');
-  setupLiquidGlass(gooey.nav);
+  setupLiquidGlass(gooey.nav, 'nav-liquid');
+  setupActions();
 
   // a bolinha acompanha a seção que está no meio da tela
   const spy = new IntersectionObserver((entries) => {
@@ -124,7 +125,73 @@ function displacementMap(width, height, band) {
   return canvas.toDataURL();
 }
 
-function setupLiquidGlass(nav) {
+/* =========================
+   BOTÕES DO CANTO: >_ · PT · EN
+   A mesma barra de vidro da navegação. O >_ abre o terminal sem mover a
+   bolinha; PT/EN fazem a bolinha pular e só então trocam de página.
+   Os botões originais continuam no HTML (sem JS, eles funcionam sozinhos).
+========================= */
+
+function setupActions() {
+  const terminal = actions.querySelector('.terminal-toggle--icon');
+  const langs = [...actions.querySelectorAll('.lang-switch a')];
+  if (!terminal || langs.length < 2) return;
+
+  const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  const host = document.createElement('div');
+  host.className = 'gooey-host gooey-host--actions';
+  actions.insertBefore(host, actions.querySelector('.menu-toggle'));
+
+  const current = langs.findIndex((link) => link.hasAttribute('aria-current'));
+  const gooey = createGooeyNav(host, {
+    items: [
+      { label: '>_', onClick: () => terminal.click() },
+      ...langs.map((link) => ({ label: link.textContent.trim(), href: link.getAttribute('href') }))
+    ],
+    initialActiveIndex: current + 1,
+    theme: 'dark',
+    size: 'lg',
+    frame: true,
+    className: 'gooey-nav--glass gooey-nav--actions',
+    color: '#d90f0f',
+    particleCount: 12,
+    spread: 40,
+    animationTime: 600,
+    timeVariance: 300,
+    gooeyness: 0.5,
+    wobble: 0.5,
+    hoverEffect: true,
+    label: EN ? 'Terminal and language' : 'Terminal e idioma'
+  });
+  gooey.nav.style.setProperty('--gn-frame', 'rgba(34, 27, 27, 0.66)');
+
+  const [termLink, ...langLinks] = gooey.nav.querySelectorAll('.gooey-nav__list:not(.gooey-nav__list--active) .gooey-nav__link');
+  termLink.classList.add('gooey-nav__link--term');
+  termLink.setAttribute('aria-haspopup', 'dialog');
+  termLink.setAttribute('aria-label', terminal.getAttribute('aria-label'));
+  termLink.dataset.tip = `Terminal · ${mac ? '⌘K' : 'Ctrl K'}`;
+  gooey.nav.querySelector('.gooey-nav__list--active .gooey-nav__link')?.classList.add('gooey-nav__link--term');
+
+  langLinks.forEach((link, index) => {
+    const original = langs[index];
+    ['lang', 'hreflang', 'data-tip'].forEach((name) => {
+      if (original.hasAttribute(name)) link.setAttribute(name, original.getAttribute(name));
+    });
+    // a bolinha pula para o idioma e a página troca quando a animação termina
+    link.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (index === current) return;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(() => { window.location.href = link.href; }, reduced ? 0 : 480);
+    });
+  });
+
+  header.classList.add('has-gooey-actions');
+  setupLiquidGlass(gooey.nav, 'nav-liquid-actions');
+}
+
+function setupLiquidGlass(nav, id) {
   if (!window.CSS?.supports?.('backdrop-filter', 'url(#a) blur(1px)')) return;
   // o Safari diz aceitar, mas ignora o filtro SVG
   if (/^((?!chrome|android).)*safari/i.test(navigator.userAgent)) return;
@@ -137,7 +204,7 @@ function setupLiquidGlass(nav) {
   svg.style.position = 'absolute';
   // três deslocamentos levemente diferentes, um por canal de cor = aberração cromática
   svg.innerHTML = `
-    <filter id="nav-liquid" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <filter id="${id}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
       <feImage result="map" preserveAspectRatio="none" x="0" y="0" />
       <feDisplacementMap in="SourceGraphic" in2="map" scale="48" xChannelSelector="R" yChannelSelector="G" result="dr" />
       <feColorMatrix in="dr" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
@@ -163,6 +230,7 @@ function setupLiquidGlass(nav) {
   };
   refresh();
   new ResizeObserver(refresh).observe(nav);
+  nav.style.setProperty('--liquid', `url(#${id})`);
   nav.classList.add('is-liquid');
 
   // ponto de luz que segue o mouse por cima do vidro

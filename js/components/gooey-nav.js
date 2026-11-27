@@ -280,6 +280,11 @@ export function createGooeyNav(host, {
     else link.type = 'button';
     link.append(labelSpan(item));
     link.addEventListener('click', (event) => {
+      // item com ação própria (ex.: abrir o terminal): executa e a bolinha fica onde está
+      if (item.onClick) {
+        item.onClick(event);
+        return;
+      }
       if (!item.href || item.href === '#') event.preventDefault();
       select(index);
     });

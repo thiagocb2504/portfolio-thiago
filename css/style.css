@@ -515,8 +515,8 @@ strong {
 /* refração de verdade nas bordas (Chrome/Edge): o filtro SVG #nav-liquid entorta
    o que passa por baixo; o desfoque fica menor para a distorção aparecer */
 .gooey-nav--glass.is-liquid.gooey-nav--framed {
-  -webkit-backdrop-filter: url(#nav-liquid) blur(7px) saturate(1.9) brightness(1.1);
-  backdrop-filter: url(#nav-liquid) blur(7px) saturate(1.9) brightness(1.1);
+  -webkit-backdrop-filter: var(--liquid) blur(7px) saturate(1.9) brightness(1.1);
+  backdrop-filter: var(--liquid) blur(7px) saturate(1.9) brightness(1.1);
 }
 
 /* ponto de luz que segue o mouse */
@@ -3780,3 +3780,58 @@ a.channel:hover .channel-arrow {
   }
 }
 
+
+/* =========================
+   BOTÕES DO CANTO (>_ · PT · EN) NA BARRA DE VIDRO
+========================= */
+.gooey-host--actions {
+  margin-inline: 0;
+}
+
+/* a barra substitui os botões simples do HTML */
+.header.has-gooey-actions .nav-actions > .terminal-toggle--icon,
+.header.has-gooey-actions .nav-actions > .lang-switch {
+  display: none;
+}
+
+.gooey-nav--actions .gooey-nav__link {
+  font-family: var(--mono);
+  font-size: .875em;
+  letter-spacing: .04em;
+}
+
+/* o >_ tem o vermelho do terminal e um respiro antes dos idiomas */
+.gooey-nav--actions .gooey-nav__link--term {
+  color: var(--accent);
+  text-shadow: 0 0 8px rgba(255, 0, 0, .5);
+}
+
+.gooey-nav--actions .gooey-nav__item:first-child {
+  position: relative;
+  margin-right: 7px;
+}
+
+.gooey-nav--actions .gooey-nav__list:not(.gooey-nav__list--active) > .gooey-nav__item:first-child::after {
+  content: "";
+  position: absolute;
+  top: 25%;
+  bottom: 25%;
+  right: -6px;
+  width: 1px;
+  background: rgba(255, 255, 255, .14);
+}
+
+/* no celular a barra fica mais baixa, do tamanho do header */
+@media (max-width: 800px) {
+  .gooey-host--actions {
+    display: block;
+  }
+
+  .gooey-nav--actions {
+    --gn-pad: 4px;
+    --gn-gap: 2px;
+    --gn-font: 13px;
+    --gn-x: 11px;
+    --gn-y: 7px;
+  }
+}
