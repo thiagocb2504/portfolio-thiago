@@ -152,7 +152,9 @@ const whenIdle = () => new Promise((resolve) => {
 async function start() {
   if (!stage) return;
   await whenIdle();
-  const { createLanyard } = await import('../components/lanyard.js');
+  // a versão no endereço garante que um lanyard.js antigo em cache (que só aceitava
+  // imagens por URL) não seja usado com este badge.js, que entrega canvas
+  const { createLanyard } = await import('../components/lanyard.js?v=2');
 
   await fontsReady('400 128px "Instrument Serif"', '500 50px Geist', '500 26px "Geist Mono"');
   const [photo, logo] = await Promise.all([
