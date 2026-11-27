@@ -24,7 +24,8 @@ Portfólio pessoal feito em **HTML, CSS e JavaScript puro**, sem framework e sem
 
 ```
 .
-├── index.html               conteúdo da página
+├── index.html               conteúdo da página (português)
+├── en/index.html            versão em inglês, gerada por tools/i18n/
 ├── css/
 │   └── style.css            tokens de cor e tipografia, layout e animações
 ├── js/
@@ -55,6 +56,18 @@ Portfólio pessoal feito em **HTML, CSS e JavaScript puro**, sem framework e sem
 ```
 
 Cada módulo em `js/modules/` importa um componente de `js/components/` e o aplica na página. Assim, a lógica do efeito fica separada do uso no site.
+
+## Versão em inglês
+
+A página em inglês fica em [`/en/`](https://thiagobrito.is-a.dev/en/) e é **gerada** a partir da portuguesa:
+o script troca só os textos, então a estrutura e os efeitos continuam idênticos. Depois de mudar o `index.html`:
+
+```bash
+python3 tools/i18n/build_en.py index.html tools/i18n/en.json en/index.html
+```
+
+Textos novos entram em `tools/i18n/en.json` (português → inglês); o script lista o que ficou sem tradução.
+Os textos que vêm do JavaScript leem o `<html lang>` da página e escolhem o idioma sozinhos.
 
 ## Rodar localmente
 

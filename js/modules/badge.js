@@ -11,6 +11,21 @@ const NAVY = '#071739';
 const NAVY_LIGHT = '#0d2a63';
 const SKY = '#38adfc';
 
+// textos do crachá no idioma da página (a versão em inglês fica em /en/)
+const T = document.documentElement.lang === 'en'
+  ? {
+      front: 'INTERN · SOFTWARE DEVELOPMENT', slogan: 'Where data becomes decisions',
+      name: 'NAME', role: 'ROLE', roleValue: 'Development Intern',
+      area: 'AREA', areaValue: 'Full-stack · Integrations · ERP · CRM',
+      since: 'SINCE', sinceValue: 'Oct 2026', location: 'LOCATION', locationValue: 'Brasília, Brazil'
+    }
+  : {
+      front: 'ESTAGIÁRIO · DESENVOLVIMENTO', slogan: 'Onde dados viram decisão',
+      name: 'NOME', role: 'CARGO', roleValue: 'Estagiário de Desenvolvimento',
+      area: 'ÁREA', areaValue: 'Fullstack · Integrações · ERP · CRM',
+      since: 'DESDE', sinceValue: 'Out. 2026', location: 'LOCAL', locationValue: 'Brasília, DF'
+    };
+
 const loadImage = (src) =>
   new Promise((resolve, reject) => {
     const image = new Image();
@@ -53,7 +68,7 @@ function drawFront(photo, logo) {
 
   ctx.fillStyle = SKY;
   ctx.font = '500 34px "Geist Mono"';
-  ctx.fillText('ESTAGIÁRIO · DESENVOLVIMENTO', 68, 1360);
+  ctx.fillText(T.front, 68, 1360);
 
   return canvas.toDataURL('image/png');
 }
@@ -73,7 +88,7 @@ function drawBack(logo) {
   ctx.textAlign = 'center';
   ctx.fillStyle = '#a9c3e8';
   ctx.font = '400 36px Geist';
-  ctx.fillText('Onde dados viram decisão', 512, 510);
+  ctx.fillText(T.slogan, 512, 510);
 
   ctx.fillStyle = 'rgba(56, 173, 252, 0.35)';
   ctx.fillRect(90, 565, 844, 2);
@@ -88,11 +103,11 @@ function drawBack(logo) {
     ctx.fillText(value, x, y + size + 10);
   };
 
-  field('NOME', 'Thiago da Costa Brito', 90, 650);
-  field('CARGO', 'Estagiário de Desenvolvimento', 90, 800, 44);
-  field('ÁREA', 'Fullstack · Integrações · ERP · CRM', 90, 940, 44);
-  field('DESDE', 'Out. 2026', 90, 1080, 44);
-  field('LOCAL', 'Brasília, DF', 540, 1080, 44);
+  field(T.name, 'Thiago da Costa Brito', 90, 650);
+  field(T.role, T.roleValue, 90, 800, 44);
+  field(T.area, T.areaValue, 90, 940, 44);
+  field(T.since, T.sinceValue, 90, 1080, 44);
+  field(T.location, T.locationValue, 540, 1080, 44);
 
   // código de barras decorativo
   ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
@@ -132,8 +147,8 @@ async function start() {
     document.fonts.load('500 26px "Geist Mono"')
   ]);
   const [photo, logo] = await Promise.all([
-    loadImage('assets/img/thiago-cracha.webp'),
-    loadImage('assets/img/cds-logo.svg')
+    loadImage(new URL('../../assets/img/thiago-cracha.webp', import.meta.url).href),
+    loadImage(new URL('../../assets/img/cds-logo.svg', import.meta.url).href)
   ]);
 
   const lanyard = createLanyard(stage, {

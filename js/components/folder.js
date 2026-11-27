@@ -815,6 +815,7 @@ export function createFolder(host, {
   speed = 1,
   frost = 0.25,
   closeOnOutsideClick = true,
+  ariaLabel,
   theme = 'dark',
   className = ''
 } = {}) {
@@ -841,7 +842,7 @@ export function createFolder(host, {
   if (draggable) root.setAttribute('data-draggable', '');
 
   const stage = el('div', 'folder-stage', { role: 'button', tabindex: '0' });
-  stage.setAttribute('aria-label', label ? `Pasta ${label}` : 'Pasta');
+  stage.setAttribute('aria-label', ariaLabel ?? (label ? `Pasta ${label}` : 'Pasta'));
 
   const ground = el('span', 'folder-layer folder-ground', { 'aria-hidden': 'true' });
   const cast = book ? el('span', 'folder-layer folder-cast', { 'aria-hidden': 'true' }) : null;

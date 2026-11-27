@@ -1,4 +1,6 @@
 const header = document.querySelector('.header');
+// a versão em inglês fica em /en/ e usa <html lang="en">
+const EN = document.documentElement.lang === 'en';
 const menuButton = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
 
@@ -22,7 +24,7 @@ updateHeader();
 function setMenu(open) {
   navLinks.classList.toggle('open', open);
   menuButton.setAttribute('aria-expanded', String(open));
-  menuButton.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  menuButton.setAttribute('aria-label', open ? (EN ? 'Close menu' : 'Fechar menu') : (EN ? 'Open menu' : 'Abrir menu'));
 }
 
 menuButton.addEventListener('click', () => {
@@ -133,9 +135,9 @@ const copyStatus = document.querySelector('.copy-status');
 copyButton.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(copyButton.dataset.copy);
-    copyStatus.textContent = 'Copiado';
+    copyStatus.textContent = EN ? 'Copied' : 'Copiado';
   } catch {
-    copyStatus.textContent = 'Não foi possível copiar';
+    copyStatus.textContent = EN ? 'Could not copy' : 'Não foi possível copiar';
   }
 
   setTimeout(() => {

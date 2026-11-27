@@ -8,10 +8,11 @@ const header = document.querySelector('.header');
 const navBar = header?.querySelector('.nav');
 const actions = navBar?.querySelector('.nav-actions');
 const links = [...document.querySelectorAll('.nav-links a')];
+const EN = document.documentElement.lang === 'en';
 
 // mesmos links do menu do celular, com "Início" na frente
 const items = [
-  { label: 'Início', href: '#topo', section: document.querySelector('.intro') },
+  { label: EN ? 'Home' : 'Início', href: '#topo', section: document.querySelector('.intro') },
   ...links.map((link) => ({
     label: link.textContent.trim(),
     href: link.getAttribute('href'),
@@ -48,7 +49,7 @@ if (navBar && actions) {
     gooeyness: 0.5,
     wobble: 0.5,
     hoverEffect: true,
-    label: 'Navegação principal',
+    label: EN ? 'Main navigation' : 'Navegação principal',
     onChange: () => {
       locked = true;
       clearTimeout(unlockTimer);

@@ -11,6 +11,7 @@ const block = document.querySelector('.certs');
 const stage = block?.querySelector('.certs-stage');
 const links = block ? [...block.querySelectorAll('.cert-link')] : [];
 const dialog = document.querySelector('#cert-dialog');
+const EN = document.documentElement.lang === 'en';
 
 function openCertificate(link) {
   if (!dialog) {
@@ -46,7 +47,7 @@ if (stage && links.length) {
     page.querySelector('img').src = link.dataset.thumb;
     page.querySelector('.cert-page-title').textContent = link.dataset.title;
     page.querySelector('.cert-page-meta').textContent = link.dataset.meta;
-    return { node: page, label: `Ver certificado: ${link.dataset.title}`, link };
+    return { node: page, label: `${EN ? 'View certificate' : 'Ver certificado'}: ${link.dataset.title}`, link };
   });
 
   // no celular as folhas sobem empilhadas; no desktop se espalham lado a lado
@@ -64,7 +65,8 @@ if (stage && links.length) {
   const build = () => {
     folder = createFolder(stage, {
       items: makeItems(),
-      label: 'Certificados',
+      label: EN ? 'Certificates' : 'Certificados',
+      ariaLabel: EN ? 'Certificates folder' : 'Pasta de certificados',
       variant: 'glass',
       frost: 0.3,
       color: '#d90f0f',

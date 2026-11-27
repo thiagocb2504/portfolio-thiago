@@ -7,6 +7,7 @@ import { createOrbitImages } from '../components/orbit-images.js';
 const section = document.querySelector('#projetos');
 const grid = section?.querySelector('.projects-grid');
 const cards = [...document.querySelectorAll('.projects-grid > .pcard')];
+const EN = document.documentElement.lang === 'en';
 
 if (grid && cards.length) {
   const host = document.createElement('div');
@@ -23,7 +24,7 @@ if (grid && cards.length) {
       img.decoding = 'async';
     });
     const title = card.querySelector('.pcard-open').textContent.trim();
-    return { node: media, label: `Abrir detalhes: ${title}` };
+    return { node: media, label: `${EN ? 'Open details' : 'Abrir detalhes'}: ${title}` };
   });
 
   const small = window.matchMedia('(max-width: 700px)').matches;
@@ -34,7 +35,9 @@ if (grid && cards.length) {
 
   const hint = document.createElement('p');
   hint.className = 'orbit-hint mono';
-  hint.textContent = small ? 'Toque em um projeto' : 'Clique em um projeto';
+  hint.textContent = EN
+    ? (small ? 'Tap a project' : 'Click a project')
+    : (small ? 'Toque em um projeto' : 'Clique em um projeto');
 
   const orbit = createOrbitImages(host, {
     items,

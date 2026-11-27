@@ -231,6 +231,40 @@ strong {
   }
 }
 
+/* seletor de idioma PT | EN, no canto direito do header */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 70%, transparent);
+  font-size: .75rem;
+  letter-spacing: .04em;
+}
+
+.lang-switch a {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  min-height: 30px;
+  padding: 0 8px;
+  border-radius: 999px;
+  color: var(--ink-3);
+  transition: color .2s, background-color .2s;
+}
+
+.lang-switch a:hover {
+  color: var(--ink);
+}
+
+.lang-switch a[aria-current="page"] {
+  background: var(--accent-strong);
+  color: #fff;
+  box-shadow: 0 0 14px -2px rgba(255, 0, 0, .55);
+}
+
 /* o botão do menu fica no canto, sem tirar a navegação do centro */
 .nav-actions {
   position: absolute;
