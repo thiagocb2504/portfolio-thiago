@@ -62,6 +62,11 @@ if (grid && cards.length) {
   // com a órbita no ar, a grade de cards sai de cena; ela continua no HTML como fonte
   // das ilustrações e dos detalhes, e volta a aparecer se a órbita não carregar
   section.classList.add('has-orbit');
+
+  // o balão (tooltip) mostra o nome do projeto e acompanha o item enquanto ele gira
+  orbit.root.querySelectorAll('.orbit-item').forEach((item, index) => {
+    item.dataset.tip = cards[index].querySelector('.pcard-open').textContent.trim();
+  });
   if (small) host.after(hint);
 
   // a miniatura acompanha o tamanho dos itens, que muda com a largura da tela

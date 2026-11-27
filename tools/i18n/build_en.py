@@ -2,7 +2,7 @@
 import json, re, sys, html
 src, mapping_path, out = sys.argv[1:4]
 M = json.load(open(mapping_path, encoding='utf-8'))
-ATTRS = ('alt','aria-label','title','content','data-title','data-meta','data-alt','data-label','placeholder')
+ATTRS = ('alt','aria-label','title','content','data-title','data-meta','data-alt','data-label','placeholder','data-tip')
 PATH_ATTRS = ('href','src','data-thumb')
 s = open(src, encoding='utf-8').read()
 missing = set()
@@ -57,10 +57,10 @@ for pt, en in [
     res = res.replace(pt, en)
 # seletor de idioma: em /en/ o PT volta para a raiz e o EN é a página atual
 res = res.replace('''<div class="lang-switch mono" role="group" aria-label="Idioma">
-          <a href="./" lang="pt-BR" hreflang="pt-BR" aria-current="page">PT</a>
-          <a href="en/" lang="en" hreflang="en">EN</a>''', '''<div class="lang-switch mono" role="group" aria-label="Language">
-          <a href="../" lang="pt-BR" hreflang="pt-BR">PT</a>
-          <a href="./" lang="en" hreflang="en" aria-current="page">EN</a>''', 1)
+          <a href="./" lang="pt-BR" hreflang="pt-BR" aria-current="page" data-tip="Português">PT</a>
+          <a href="en/" lang="en" hreflang="en" data-tip="English">EN</a>''', '''<div class="lang-switch mono" role="group" aria-label="Language">
+          <a href="../" lang="pt-BR" hreflang="pt-BR" data-tip="Português">PT</a>
+          <a href="./" lang="en" hreflang="en" aria-current="page" data-tip="English">EN</a>''', 1)
 assert 'aria-label="Language"' in res, 'seletor de idioma não encontrado'
 res = res.replace('content="https://thiagobrito.is-a.dev/"', 'content="https://thiagobrito.is-a.dev/en/"', 1)
 open(out, 'w', encoding='utf-8').write(res)

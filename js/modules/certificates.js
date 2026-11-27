@@ -78,6 +78,10 @@ if (stage && links.length) {
       ...layoutFor(),
       onItemClick: (item) => openCertificate(item.link)
     });
+    // o balão (tooltip) mostra o nome do certificado
+    folder.root.querySelectorAll('.folder-item').forEach((node, index) => {
+      node.dataset.tip = links[index].dataset.title;
+    });
   };
 
   small.addEventListener('change', () => {

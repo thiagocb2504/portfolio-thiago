@@ -258,5 +258,9 @@
  "Validações de CPF e conta únicos, datas e saldo não negativo": "Validation for unique tax ID (CPF) and account, dates and non-negative balance",
  "Versionamento em equipe com Git e build com Make": "Team versioning with Git and builds with Make",
  "Voltar ao topo ↑": "Back to top ↑",
- "Thiago Brito, desenvolvedor fullstack, com foto e as principais tecnologias": "Thiago Brito, full-stack developer, with a photo and his main technologies"
+ "Thiago Brito, desenvolvedor fullstack, com foto e as principais tecnologias": "Thiago Brito, full-stack developer, with a photo and his main technologies",
+ "Abrir terminal (atalho Ctrl+K)": "Open terminal (shortcut Ctrl+K)",
+ "Curioso? Explore o portfólio pelo terminal": "Curious? Explore the portfolio from the terminal",
+ "Copiar e-mail": "Copy e-mail",
+ "Abrir o terminal": "Open the terminal"
 }

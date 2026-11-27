@@ -105,9 +105,12 @@
 
       <div class="nav-actions">
 
+        <button type="button" class="terminal-toggle terminal-toggle--icon mono" aria-haspopup="dialog"
+          aria-label="Abrir terminal (atalho Ctrl+K)" data-tip="Terminal · Ctrl K">&gt;_</button>
+
         <div class="lang-switch mono" role="group" aria-label="Idioma">
-          <a href="./" lang="pt-BR" hreflang="pt-BR" aria-current="page">PT</a>
-          <a href="en/" lang="en" hreflang="en">EN</a>
+          <a href="./" lang="pt-BR" hreflang="pt-BR" aria-current="page" data-tip="Português">PT</a>
+          <a href="en/" lang="en" hreflang="en" data-tip="English">EN</a>
         </div>
 
         <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
@@ -161,6 +164,12 @@
               </a>
               <a class="btn btn-line" href="#contato">Entrar em contato</a>
             </div>
+
+            <button type="button" class="term-invite terminal-toggle mono" aria-haspopup="dialog">
+              <span class="term-invite-prompt" aria-hidden="true">&gt;_</span>
+              <span>Curioso? Explore o portfólio pelo terminal</span>
+              <kbd class="term-shortcut" aria-hidden="true">Ctrl K</kbd>
+            </button>
           </div>
         </div>
 
@@ -754,7 +763,7 @@ Opcao: <span class="caret"></span></pre>
           <span class="channel-label mono">E-mail</span>
           <a href="mailto:thiagodacostab2504@gmail.com" class="channel-value mail-link">thiagodacostab2504@gmail.com</a>
           <span class="channel-action">
-            <button type="button" class="copy-btn mono" data-copy="thiagodacostab2504@gmail.com">Copiar</button>
+            <button type="button" class="copy-btn mono" data-copy="thiagodacostab2504@gmail.com" data-tip="Copiar e-mail">Copiar</button>
             <span class="copy-status" role="status" aria-live="polite"></span>
           </span>
         </li>
@@ -1224,6 +1233,7 @@ Opcao: <span class="caret"></span></pre>
 
   <footer class="footer wrap mono" data-animate>
     <p>Thiago Brito · <span class="year">2026</span></p>
+    <button type="button" class="terminal-toggle mono" aria-haspopup="dialog" aria-label="Abrir terminal (atalho Ctrl+K)" data-tip="Abrir o terminal">&gt;_ terminal <kbd class="term-shortcut" aria-hidden="true">Ctrl K</kbd></button>
     <a href="#topo">Voltar ao topo ↑</a>
   </footer>
 
@@ -1235,6 +1245,8 @@ Opcao: <span class="caret"></span></pre>
   <script type="module" src="js/modules/badge.js"></script>
   <script type="module" src="js/modules/projects-orbit.js"></script>
   <script type="module" src="js/modules/certificates.js"></script>
+  <script type="module" src="js/modules/tooltips.js"></script>
+  <script type="module" src="js/modules/terminal.js"></script>
   <script type="module" src="js/modules/analytics.js"></script>
   <script type="module" src="js/modules/animate-in.js"></script>
 
