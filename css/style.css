@@ -1956,6 +1956,12 @@ html:has(.pdialog[open]) {
 .projects-orbit .mock-mines { grid-auto-rows: 1fr; }
 .projects-orbit .mock-mines span { min-height: 0; aspect-ratio: auto; font-size: 3cqi; }
 
+/* no celular a dica fica embaixo da órbita, centralizada */
+.projects-orbit + .orbit-hint {
+  margin: -12px 0 clamp(32px, 5vw, 64px);
+  text-align: center;
+}
+
 .orbit-hint {
   color: var(--ink-3);
   letter-spacing: .08em;

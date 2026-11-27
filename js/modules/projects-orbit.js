@@ -41,18 +41,20 @@ if (grid && cards.length) {
 
   const orbit = createOrbitImages(host, {
     items,
-    // no celular a elipse é mais estreita e alta, para os itens ficarem grandes o bastante para tocar
-    radiusX: small ? 190 : 360,
-    radiusY: small ? 130 : 100,
-    rotation: small ? -6 : -8,
+    // no celular a elipse fica em pé (mais alta que larga): sobra largura para itens
+    // grandes o bastante para tocar com o dedo
+    radiusX: small ? 95 : 360,
+    radiusY: small ? 175 : 100,
+    rotation: small ? -4 : -8,
     duration: 30,
-    itemSize: small ? 200 : 240,
+    itemSize: small ? 270 : 240,
     itemAspect: ASPECT,
     depth: 0.6,
     itemRadius: 10,
     showPath: true,
     pathColor: 'rgba(255, 40, 40, 0.35)',
-    centerContent: hint,
+    // no celular a dica fica abaixo da órbita, onde os itens não a cobrem
+    centerContent: small ? undefined : hint,
     // abre a mesma janela de detalhes do card
     onItemClick: (index) => cards[index].querySelector('.pcard-open').click()
   });
@@ -60,6 +62,7 @@ if (grid && cards.length) {
   // com a órbita no ar, a grade de cards sai de cena; ela continua no HTML como fonte
   // das ilustrações e dos detalhes, e volta a aparecer se a órbita não carregar
   section.classList.add('has-orbit');
+  if (small) host.after(hint);
 
   // a miniatura acompanha o tamanho dos itens, que muda com a largura da tela
   const first = orbit.root.querySelector('.orbit-item');
