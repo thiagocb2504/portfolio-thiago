@@ -15,6 +15,10 @@
     content="Estagiário de desenvolvimento na CDS Solutions: APIs bancárias, React, TypeScript, Python e PostgreSQL. Brasília, DF." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://thiagobrito.is-a.dev/" />
+  <link rel="canonical" href="https://thiagobrito.is-a.dev/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://thiagobrito.is-a.dev/" />
+  <link rel="alternate" hreflang="en" href="https://thiagobrito.is-a.dev/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://thiagobrito.is-a.dev/" />
 
   <meta name="theme-color" content="#14140f" />
 
@@ -48,6 +52,11 @@
       </ul>
 
       <div class="nav-actions">
+
+        <div class="lang-switch mono" role="group" aria-label="Idioma">
+          <a href="./" lang="pt-BR" hreflang="pt-BR" aria-current="page">PT</a>
+          <a href="en/" lang="en" hreflang="en">EN</a>
+        </div>
 
         <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
           <span></span>
@@ -929,7 +938,7 @@ Opcao: <span class="caret"></span></pre>
         </div>
         <div class="case-step">
           <h3 class="case-label mono"><span>03</span>O resultado</h3>
-          <p>Um CRUD completo com quatro endpoints e respostas HTTP com ResponseEntity, que serve de base para entender projetos Spring maiores.</p>
+          <p>Um CRUD completo com quatro endpoints, publicado no Render com documentação Swagger para testar no navegador, erros 404 e 409 claros e testes de integração cobrindo o ciclo inteiro.</p>
         </div>
       </section>
       <div class="pdialog-cols">
@@ -950,15 +959,19 @@ Opcao: <span class="caret"></span></pre>
             <li>Arquitetura em camadas, cada uma com uma responsabilidade</li>
             <li>Mapeamento de entidade com JPA e e-mail único no banco</li>
             <li>Respostas HTTP com ResponseEntity</li>
+            <li>Testes de integração com MockMvc e documentação com Swagger</li>
           </ul>
         </div>
         <aside class="pdialog-facts">
           <h3 class="mono">Stack</h3>
           <p>Java · Spring Boot · JPA/Hibernate · H2 · Lombok · Maven</p>
           <div class="pdialog-actions">
-            <a class="btn btn-solid" href="https://github.com/thiagocb2504/cadastro-usuario" target="_blank"
+            <a class="btn btn-solid" href="https://cadastro-usuario-myh6.onrender.com/" target="_blank"
+              rel="noopener">Testar API ao vivo ↗</a>
+            <a class="btn btn-line" href="https://github.com/thiagocb2504/cadastro-usuario" target="_blank"
               rel="noopener">Ver código ↗</a>
           </div>
+          <p class="pdialog-note">Abre a documentação Swagger, onde dá para criar, buscar, atualizar e excluir usuários. O servidor é gratuito e pode levar até um minuto para acordar.</p>
         </aside>
       </div>
     </div>
