@@ -69,6 +69,12 @@ python3 tools/i18n/build_en.py index.html tools/i18n/en.json en/index.html
 Textos novos entram em `tools/i18n/en.json` (português → inglês); o script lista o que ficou sem tradução.
 Os textos que vêm do JavaScript leem o `<html lang>` da página e escolhem o idioma sozinhos.
 
+## Prévia de link
+
+`assets/og/og-pt.jpg` e `og-en.jpg` (1200×630) aparecem quando o link é compartilhado no WhatsApp, LinkedIn etc.
+Elas são desenhadas em `tools/og/og.html` com as mesmas fontes e cores do site: abra a página (com `?lang=en` para a
+versão em inglês) no servidor local, fotografe a área de 1200×630 do canto superior esquerdo e salve em `assets/og/`.
+
 ## Rodar localmente
 
 Os módulos ES precisam de um servidor (não abrem direto pelo arquivo):

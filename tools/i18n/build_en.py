@@ -43,6 +43,18 @@ for p in parts:
 res = ''.join(out_parts)
 res = res.replace('<html lang="pt-BR">', '<html lang="en">', 1)
 res = res.replace('<link rel="canonical" href="https://thiagobrito.is-a.dev/" />', '<link rel="canonical" href="https://thiagobrito.is-a.dev/en/" />', 1)
+# prévia de link e dados estruturados em inglês
+for pt, en in [
+    ('og-pt.jpg', 'og-en.jpg'),
+    ('<meta property="og:locale" content="pt_BR" />', '<meta property="og:locale" content="en_US" />'),
+    ('<meta property="og:locale:alternate" content="en_US" />', '<meta property="og:locale:alternate" content="pt_BR" />'),
+    ('"url": "https://thiagobrito.is-a.dev/",', '"url": "https://thiagobrito.is-a.dev/en/",'),
+    ('"jobTitle": "Desenvolvedor Fullstack",', '"jobTitle": "Full-Stack Developer",'),
+    ('"name": "Universidade Católica de Brasília"', '"name": "Catholic University of Brasília"'),
+    ('"APIs REST"', '"REST APIs"'),
+]:
+    assert pt in res, pt
+    res = res.replace(pt, en)
 # seletor de idioma: em /en/ o PT volta para a raiz e o EN é a página atual
 res = res.replace('''<div class="lang-switch mono" role="group" aria-label="Idioma">
           <a href="./" lang="pt-BR" hreflang="pt-BR" aria-current="page">PT</a>
