@@ -79,9 +79,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
-    rel="stylesheet">
+  <!-- carregamento normal: assíncrono deixava o texto do topo "pular" quando a fonte chegava (CLS) -->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
 
   <link rel="stylesheet" href="../css/style.css" />
 
@@ -1188,7 +1188,7 @@ Opcao: <span class="caret"></span></pre>
     <a href="#topo">Back to top ↑</a>
   </footer>
 
-  <script src="../js/main.js"></script>
+  <script src="../js/main.js" defer></script>
   <script type="module" src="../js/modules/electric-hero.js"></script>
   <script type="module" src="../js/modules/nav-header.js"></script>
   <script type="module" src="../js/modules/particles-bg.js"></script>

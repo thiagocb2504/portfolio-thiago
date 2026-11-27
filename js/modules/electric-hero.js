@@ -2,6 +2,7 @@
    NOME COM EFEITO ELÉTRICO
 ========================= */
 
+import { fontsReady } from './fonts-ready.js';
 import { createElectricLogo } from '../components/electric-logo.js';
 
 const title = document.querySelector('.intro-title');
@@ -31,7 +32,7 @@ async function drawName() {
   const regular = `400 ${size}px "Instrument Serif"`;
   const italic = `italic 400 ${size}px "Instrument Serif"`;
 
-  await Promise.all([document.fonts.load(regular), document.fonts.load(italic)]);
+  await fontsReady(regular, italic);
 
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');

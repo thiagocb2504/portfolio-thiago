@@ -5,7 +5,7 @@
    certificado abre ampliado numa janela.
 ========================= */
 
-import { createFolder } from '../components/folder.js';
+// o componente da pasta (~66 KB) só é baixado quando ela chega perto da tela
 
 const block = document.querySelector('.certs');
 const stage = block?.querySelector('.certs-stage');
@@ -62,7 +62,8 @@ if (stage && links.length) {
   };
 
   let folder = null;
-  const build = () => {
+  const build = async () => {
+    const { createFolder } = await import('../components/folder.js');
     folder = createFolder(stage, {
       items: makeItems(),
       label: EN ? 'Certificates' : 'Certificados',

@@ -10,9 +10,12 @@ background.className = 'particles-bg';
 background.setAttribute('aria-hidden', 'true');
 document.body.prepend(background);
 
+// celular ou processador fraco: menos partículas, mesmo visual
+const light = window.matchMedia('(max-width: 700px)').matches || (navigator.hardwareConcurrency || 8) <= 4;
+
 const particles = createParticles(background, {
   particleColors: ['#ff0000', '#ff0000', '#ff0000'],
-  particleCount: 1600,
+  particleCount: light ? 600 : 1600,
   particleSpread: 10,
   speed: 0.1,
   particleBaseSize: 45,

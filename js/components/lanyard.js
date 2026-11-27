@@ -203,6 +203,8 @@ const traceRoundedRect = (path, x, y, width, height, radius) => {
 
 const loadImage = (cache, url) => {
   if (!url) return Promise.resolve(null);
+  // canvas ou imagem já prontos entram direto, sem codificar/decodificar PNG
+  if (typeof url !== 'string') return Promise.resolve(url);
   const cached = cache.get(url);
   if (cached) return cached;
   const promise = new Promise((resolve) => {

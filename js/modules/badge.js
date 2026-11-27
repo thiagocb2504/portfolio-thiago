@@ -2,7 +2,9 @@
    CRACHÁ 3D (LANYARD)
 ========================= */
 
-import { createLanyard } from '../components/lanyard.js';
+import { fontsReady } from './fonts-ready.js';
+
+// o lanyard (e o three.js, ~300 KB) só é baixado depois que a página pinta o conteúdo
 
 const holder = document.querySelector('.hero-badge');
 const stage = holder?.querySelector('.lanyard-stage');
@@ -70,7 +72,7 @@ function drawFront(photo, logo) {
   ctx.font = '500 34px "Geist Mono"';
   ctx.fillText(T.front, 68, 1360);
 
-  return canvas.toDataURL('image/png');
+  return canvas;
 }
 
 // verso: logo da empresa e os dados do crachá
@@ -122,7 +124,7 @@ function drawBack(logo) {
   ctx.textAlign = 'right';
   ctx.fillText('cdssolutions.com.br', 934, 1330);
 
-  return canvas.toDataURL('image/png');
+  return canvas;
 }
 
 // cordão: logo repetida sobre o azul da marca
@@ -135,17 +137,24 @@ function drawStrap(logo) {
   [130, 830].forEach((x) => ctx.drawImage(logo, x, (200 - height) / 2, width, height));
   ctx.fillStyle = SKY;
   [600, 1300].forEach((x) => ctx.fillRect(x, 92, 16, 16));
-  return canvas.toDataURL('image/png');
+  return canvas;
 }
+
+// espera a página carregar e o navegador ficar livre, para o crachá não atrasar o texto
+const whenIdle = () => new Promise((resolve) => {
+  const idle = () => ('requestIdleCallback' in window
+    ? requestIdleCallback(resolve, { timeout: 2000 })
+    : setTimeout(resolve, 300));
+  if (document.readyState === 'complete') idle();
+  else window.addEventListener('load', idle, { once: true });
+});
 
 async function start() {
   if (!stage) return;
+  await whenIdle();
+  const { createLanyard } = await import('../components/lanyard.js');
 
-  await Promise.all([
-    document.fonts.load('400 128px "Instrument Serif"'),
-    document.fonts.load('500 50px Geist'),
-    document.fonts.load('500 26px "Geist Mono"')
-  ]);
+  await fontsReady('400 128px "Instrument Serif"', '500 50px Geist', '500 26px "Geist Mono"');
   const [photo, logo] = await Promise.all([
     loadImage(new URL('../../assets/img/thiago-cracha.webp', import.meta.url).href),
     loadImage(new URL('../../assets/img/cds-logo.svg', import.meta.url).href)
@@ -164,7 +173,8 @@ async function start() {
   });
 
   // sem WebGL a foto estática aparece no lugar
-  holder.classList.add(lanyard ? 'is-3d' : 'no-3d');
+  holder.classList.toggle('is-3d', Boolean(lanyard));
+  holder.classList.toggle('no-3d', !lanyard);
 }
 
 start().catch(() => holder?.classList.add('no-3d'));
