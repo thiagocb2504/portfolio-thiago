@@ -438,6 +438,10 @@ strong {
   .header.has-gooey {
     /* um véu escuro que some para baixo, para o topo não ficar poluído */
     background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 82%, transparent) 0%, color-mix(in srgb, var(--paper) 40%, transparent) 55%, transparent 100%);
+    /* o degradê cobre a caixa toda e não se repete; senão o início escuro reaparece
+       sob a borda de baixo e vira uma linha preta */
+    background-origin: border-box;
+    background-repeat: no-repeat;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     border-bottom-color: transparent;
