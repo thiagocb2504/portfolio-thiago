@@ -63,6 +63,9 @@ res = res.replace('''<div class="lang-switch mono" role="group" aria-label="Idio
           <a href="./" lang="en" hreflang="en" aria-current="page" data-tip="English">EN</a>''', 1)
 assert 'aria-label="Language"' in res, 'seletor de idioma não encontrado'
 res = res.replace('content="https://thiagobrito.is-a.dev/"', 'content="https://thiagobrito.is-a.dev/en/"', 1)
+# a página de bastidores tem endereço próprio em inglês
+assert res.count('href="como-fiz/"') == 1, 'link para como-fiz/ não encontrado'
+res = res.replace('href="como-fiz/"', 'href="how-i-built/"')
 open(out, 'w', encoding='utf-8').write(res)
 print('sem tradução:', len(missing))
 for x in sorted(missing): print('  -', x)

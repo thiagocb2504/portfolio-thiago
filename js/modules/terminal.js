@@ -161,6 +161,15 @@ const commands = {
       window.open(link('linkedin.com'), '_blank', 'noopener');
     }
   },
+  site: {
+    names: ['comofiz', 'howibuilt', 'bastidores', 'site'],
+    about: EN ? 'how I built this site' : 'como fiz este site',
+    run: (out) => {
+      const page = $('.footer a[href*="como-fiz"], .footer a[href*="how-i-built"]');
+      out(T.opening(clean(page?.textContent) || 'site'), 'muted');
+      if (page) location.href = page.href;
+    }
+  },
   language: {
     names: ['idioma', 'language'],
     about: EN ? 'en | pt  switch language' : 'pt | en  troca o idioma',

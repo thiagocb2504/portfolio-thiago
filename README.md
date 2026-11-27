@@ -3,6 +3,7 @@
 Portfólio pessoal feito em **HTML, CSS e JavaScript puro**, sem framework e sem etapa de build, publicado no GitHub Pages.
 
 **Site:** https://thiagobrito.is-a.dev
+**Bastidores:** [como fiz este site](https://thiagobrito.is-a.dev/como-fiz/): decisões, medições no Lighthouse e bugs que deram trabalho ([em inglês](https://thiagobrito.is-a.dev/en/how-i-built/))
 
 ## O que tem na página
 
@@ -27,8 +28,10 @@ Portfólio pessoal feito em **HTML, CSS e JavaScript puro**, sem framework e sem
 ├── index.html               conteúdo da página (português)
 ├── en/index.html            versão em inglês, gerada por tools/i18n/
 ├── 404.html                 página de erro em neon (PT/EN), servida pelo GitHub Pages
+├── como-fiz/index.html      bastidores do site (em inglês: en/how-i-built/index.html)
 ├── css/
-│   └── style.css            tokens de cor e tipografia, layout e animações
+│   ├── style.css            tokens de cor e tipografia, layout e animações
+│   └── como-fiz.css         estilos só da página de bastidores
 ├── js/
 │   ├── main.js              menu, relógio de Brasília, copiar e-mail, janela de projetos
 │   ├── modules/             o que monta cada parte da página
@@ -39,7 +42,13 @@ Portfólio pessoal feito em **HTML, CSS e JavaScript puro**, sem framework e sem
 │   │   ├── badge.js              desenha e monta o crachá 3D
 │   │   ├── projects-orbit.js     órbita dos projetos
 │   │   ├── certificates.js       pasta de certificados e janela ampliada
-│   │   └── animate-in.js         entrada animada dos blocos
+│   │   ├── animate-in.js         entrada animada dos blocos
+│   │   ├── github-live.js        repositórios e commits recentes pela API do GitHub
+│   │   ├── terminal.js           terminal escondido (Ctrl+K)
+│   │   ├── tooltips.js           balões de dica neon
+│   │   ├── analytics.js          estatísticas de visita sem cookies (GoatCounter)
+│   │   ├── fonts-ready.js        espera as fontes antes de desenhar em canvas
+│   │   └── notes-toc.js          índice da página de bastidores
 │   └── components/          componentes do React Bits em JavaScript puro
 │       ├── electric-logo.js      ElectricLogo (ogl)
 │       ├── gooey-nav.js          GooeyNav

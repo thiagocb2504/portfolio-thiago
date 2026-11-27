@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Como fiz este site · Thiago Brito</title>
+  <meta name="description"
+    content="Os bastidores do portfólio de Thiago Brito: HTML, CSS e JavaScript sem build, efeitos em WebGL, medições no Lighthouse, versão em inglês gerada por script e os bugs que deram trabalho." />
+
+  <meta property="og:title" content="Como fiz este site · Thiago Brito" />
+  <meta property="og:description"
+    content="Sem build, efeitos em WebGL, Lighthouse e os bugs que deram trabalho: as decisões por trás do portfólio." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://thiagobrito.is-a.dev/como-fiz/" />
+  <meta property="og:site_name" content="Thiago Brito" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:image" content="https://thiagobrito.is-a.dev/assets/og/og-pt.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="canonical" href="https://thiagobrito.is-a.dev/como-fiz/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://thiagobrito.is-a.dev/como-fiz/" />
+  <link rel="alternate" hreflang="en" href="https://thiagobrito.is-a.dev/en/how-i-built/" />
+  <link rel="alternate" hreflang="x-default" href="https://thiagobrito.is-a.dev/como-fiz/" />
+
+  <meta name="theme-color" content="#14140f" />
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316150f'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23f3efe6'%3ETb%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/como-fiz.css" />
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body id="topo">
+
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="notes-header">
+    <div class="notes-header-in wrap">
+      <a class="notes-back mono" href="/"><span aria-hidden="true">←</span> Voltar ao portfólio</a>
+      <div class="lang-switch mono" role="group" aria-label="Idioma">
+        <a href="/como-fiz/" lang="pt-BR" hreflang="pt-BR" aria-current="page">PT</a>
+        <a href="/en/how-i-built/" lang="en" hreflang="en">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <section class="notes-hero wrap">
+      <p class="notes-kicker mono">Bastidores</p>
+      <h1 class="notes-title">Como fiz <em>este site</em></h1>
+      <p class="notes-lead">
+        Este portfólio é HTML, CSS e JavaScript puros, sem framework e sem etapa de build. Aqui estão as
+        decisões que tomei, o que medi e os bugs que mais deram trabalho, para quem quer saber como eu
+        penso além do que aparece na tela.
+      </p>
+      <ul class="notes-facts mono">
+        <li>HTML · CSS · JavaScript</li>
+        <li>Sem build, módulos ES nativos</li>
+        <li>GitHub Pages</li>
+        <li><a href="https://github.com/thiagocb2504/portfolio-thiago" target="_blank" rel="noopener">Código no GitHub ↗</a></li>
+      </ul>
+    </section>
+
+    <div class="notes-layout wrap">
+
+      <nav class="notes-toc mono" aria-label="Nesta página">
+        <p>Nesta página</p>
+        <ol>
+          <li><a href="#sem-build"><span>01</span>Sem build</a></li>
+          <li><a href="#componentes"><span>02</span>Efeitos em JS puro</a></li>
+          <li><a href="#webgl"><span>03</span>Limite do WebGL</a></li>
+          <li><a href="#desempenho"><span>04</span>Desempenho medido</a></li>
+          <li><a href="#acessibilidade"><span>05</span>Conteúdo primeiro</a></li>
+          <li><a href="#idiomas"><span>06</span>Dois idiomas</a></li>
+          <li><a href="#detalhes"><span>07</span>Detalhes</a></li>
+          <li><a href="#bugs"><span>08</span>Bugs que ensinaram</a></li>
+          <li><a href="#processo"><span>09</span>Como trabalhei</a></li>
+        </ol>
+      </nav>
+
+      <article class="notes-body">
+
+        <section class="nsec" id="sem-build">
+          <span class="note-index mono">01</span>
+          <h2>Sem etapa de build</h2>
+          <p>
+            Os arquivos são servidos exatamente como estão no repositório. Não tem bundler, transpilador nem
+            <code>node_modules</code>: o navegador carrega os módulos ES direto, e as três bibliotecas que uso vêm
+            de CDN com a versão fixada (<code>ogl@1.0.11</code>, <code>three@0.187.0</code> e <code>gsap@3.15.1</code>).
+          </p>
+          <p>
+            Escolhi assim porque é um site pequeno e quero que qualquer pessoa consiga abrir o código e entender
+            o que roda, sem precisar instalar nada. Para rodar localmente basta um servidor estático
+            (<code>python3 -m http.server</code>).
+          </p>
+          <div class="note-callout">
+            <strong>O custo da escolha:</strong> sem build não existe nome de arquivo com hash. Quando mudo um
+            módulo, o navegador pode continuar usando a versão antiga guardada em cache. Isso já me causou um bug
+            (está na seção 08), e a solução foi versionar a importação, como em <code>lanyard.js?v=2</code>.
+          </div>
+        </section>
+
+        <section class="nsec" id="componentes">
+          <span class="note-index mono">02</span>
+          <h2>Componentes do React Bits, em JavaScript puro</h2>
+          <p>
+            Os efeitos visuais são componentes do <a href="https://reactbits.dev" target="_blank" rel="noopener">React Bits</a>
+            que reescrevi sem React. Cada um vive em <code>js/components/</code> e não sabe nada sobre a página;
+            um módulo em <code>js/modules/</code> importa o componente e o aplica no lugar certo. Assim o efeito
+            pode ser reaproveitado e a página continua legível.
+          </p>
+          <ul class="parts">
+            <li><b>ElectricLogo</b><span>o nome com efeito elétrico no topo (ogl)</span></li>
+            <li><b>Lanyard</b><span>o crachá 3D com física de corda, que dá para arrastar (three.js)</span></li>
+            <li><b>GooeyNav</b><span>a navegação de vidro com a bolinha vermelha que pula</span></li>
+            <li><b>Particles</b><span>as partículas do fundo (ogl)</span></li>
+            <li><b>ElectricBorder</b><span>as bordas elétricas dos cards (WebGL)</span></li>
+            <li><b>OrbitImages</b><span>a órbita dos projetos</span></li>
+            <li><b>Folder</b><span>a pasta de certificados, com acabamento de vidro</span></li>
+            <li><b>AnimatedContent</b><span>a entrada dos blocos ao rolar (GSAP)</span></li>
+          </ul>
+        </section>
+
+        <section class="nsec" id="webgl">
+          <span class="note-index mono">03</span>
+          <h2>O limite de contextos WebGL</h2>
+          <p>
+            Cada borda elétrica é um contexto WebGL próprio, e o navegador só aceita alguns ativos por página.
+            Somando o nome, as partículas, o crachá e uma borda por card, a página passaria do limite e o navegador
+            começaria a derrubar os mais antigos.
+          </p>
+          <p>
+            A solução foi tratar o WebGL como um orçamento. Um <code>IntersectionObserver</code> cria a borda
+            quando o card chega a 150px da tela e a destrói quando ele sai, liberando o contexto. Pelo mesmo
+            motivo, o crachá e o three.js só são baixados depois que a página aparece e o navegador fica livre, e
+            o código da pasta de certificados só carrega quando você chega perto dela.
+          </p>
+        </section>
+
+        <section class="nsec" id="desempenho">
+          <span class="note-index mono">04</span>
+          <h2>Desempenho medido, não estimado</h2>
+          <p>
+            Rodei o Lighthouse 12 no simulador de celular e no de computador. Estas são as notas depois dos
+            ajustes, medidas em novembro de 2026:
+          </p>
+          <div class="scores">
+            <div class="score score--top">
+              <p class="score-label mono">Acessibilidade</p>
+              <div class="score-values"><div><b>100</b><small>celular</small></div><div><b>100</b><small>computador</small></div></div>
+            </div>
+            <div class="score score--top">
+              <p class="score-label mono">Boas práticas</p>
+              <div class="score-values"><div><b>100</b><small>celular</small></div><div><b>100</b><small>computador</small></div></div>
+            </div>
+            <div class="score score--top">
+              <p class="score-label mono">SEO</p>
+              <div class="score-values"><div><b>100</b><small>celular</small></div><div><b>100</b><small>computador</small></div></div>
+            </div>
+            <div class="score">
+              <p class="score-label mono">Desempenho</p>
+              <div class="score-values"><div><b>34</b><small>celular</small></div><div><b>61</b><small>computador</small></div></div>
+            </div>
+          </div>
+
+          <h3>O que mudou no celular</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Métrica</th><th scope="col">Antes</th><th scope="col">Depois</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Primeiro conteúdo na tela</td><td>4,2 s</td><td>3,9 s</td></tr>
+                <tr><td>Maior conteúdo na tela</td><td>7,7 s</td><td>6,9 s</td></tr>
+                <tr><td>Speed Index</td><td>6,8 s</td><td>5,6 s</td></tr>
+                <tr><td>Página utilizável</td><td>11,0 s</td><td>10,3 s</td></tr>
+                <tr><td>Pulo de layout (CLS)</td><td>0</td><td>0</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>O que fez diferença</h3>
+          <ul>
+            <li>
+              <strong>Crachá sem PNG.</strong> A frente e o verso do crachá eram convertidos em PNG de quase 1&nbsp;MB
+              cada antes de ir para o 3D. Só isso custava 5,8&nbsp;s de processador no celular simulado. Agora os
+              desenhos vão direto do canvas para o three.js.
+            </li>
+            <li><strong>Carregar depois.</strong> O three.js e o crachá entram depois da primeira pintura, e a pasta de certificados só quando chega perto.</li>
+            <li><strong>Menos partículas no celular:</strong> 600 em vez de 1.600, com o mesmo visual.</li>
+            <li><strong>Scripts sem bloquear:</strong> o <code>main.js</code> carrega com <code>defer</code>.</li>
+          </ul>
+
+          <h3>O que testei e desfiz</h3>
+          <p>
+            Tentei carregar as fontes sem bloquear a página. O tempo melhorou, mas o texto do topo passou a
+            "pular" quando a fonte chegava, e o pulo de layout foi de 0 para 0,212. Voltei ao carregamento normal:
+            prefiro um site estável a um número melhor.
+          </p>
+          <div class="note-callout">
+            <strong>Por que o desempenho no celular é baixo:</strong> o que sobra é compilar os efeitos em WebGL.
+            O Lighthouse roda sem placa de vídeo e desenha o 3D por software, então num celular de verdade o custo é
+            bem menor. Ainda assim, são efeitos pesados por natureza, e passar disso exigiria desligá-los. Foi uma
+            troca consciente.
+          </div>
+        </section>
+
+        <section class="nsec" id="acessibilidade">
+          <span class="note-index mono">05</span>
+          <h2>Conteúdo primeiro, efeito depois</h2>
+          <p>
+            Todo o texto está no HTML. Se um efeito não carregar, seja porque o navegador não tem WebGL ou porque
+            a CDN caiu, a página mostra a versão estática: o nome em texto, a foto no lugar do crachá e os cards no
+            lugar da órbita.
+          </p>
+          <ul>
+            <li>Dá para navegar só pelo teclado, e existe um link para pular direto ao conteúdo.</li>
+            <li>As janelas de projeto e de certificado usam o <code>&lt;dialog&gt;</code> nativo do navegador.</li>
+            <li>Os balões de dica também aparecem pelo foco do teclado, não só com o mouse.</li>
+            <li>Quem pede menos movimento no sistema (<code>prefers-reduced-motion</code>) recebe a página com as animações desligadas ou reduzidas: cada efeito checa essa preferência.</li>
+          </ul>
+        </section>
+
+        <section class="nsec" id="idiomas">
+          <span class="note-index mono">06</span>
+          <h2>Dois idiomas, um HTML</h2>
+          <p>
+            Eu só edito a versão em português. Um script em Python (<code>tools/i18n/build_en.py</code>) lê o
+            <code>index.html</code>, troca os textos usando um dicionário português → inglês e grava
+            <code>en/index.html</code>. A estrutura e os efeitos continuam idênticos, e o script lista qualquer
+            texto novo que ainda não tenha tradução.
+          </p>
+          <p>
+            Os textos que vêm do JavaScript, como os do terminal e do crachá, leem o <code>lang</code> da página e
+            escolhem o idioma sozinhos. A página de erro 404 decide pelo endereço (<code>/en/…</code>) ou pelo
+            idioma do navegador.
+          </p>
+        </section>
+
+        <section class="nsec" id="detalhes">
+          <span class="note-index mono">07</span>
+          <h2>Detalhes que gostei de fazer</h2>
+          <ul>
+            <li>
+              <strong>Terminal escondido</strong> (<code>Ctrl&nbsp;K</code>). Os comandos são montados a partir do
+              próprio conteúdo da página, então nunca ficam desatualizados. Se você digita errado, ele sugere o
+              comando mais parecido, calculado pela distância de Levenshtein.
+            </li>
+            <li>
+              <strong>GitHub ao vivo.</strong> A seção de projetos mostra meus repositórios atualizados por último
+              e os commits dos últimos 30 dias, direto da API pública do GitHub, sem servidor. A API aceita 60
+              consultas por hora por visitante, então o resultado fica guardado por 30 minutos. Como os eventos do
+              GitHub não informam mais quantos commits cada push tem, a contagem vem da lista de commits de cada
+              repositório mexido no período.
+            </li>
+            <li>
+              <strong>Estatísticas sem cookies.</strong> Uso o GoatCounter, que conta visitas sem guardar dados
+              pessoais, então o site não precisa de aviso de cookies. Acessos do servidor local não contam.
+            </li>
+            <li>
+              <strong>Prévia de link.</strong> A imagem que aparece quando o link é compartilhado no WhatsApp ou no
+              LinkedIn é uma página HTML com as mesmas fontes e cores do site, fotografada em 1200×630.
+            </li>
+          </ul>
+        </section>
+
+        <section class="nsec" id="bugs">
+          <span class="note-index mono">08</span>
+          <h2>Bugs que me ensinaram algo</h2>
+          <ul class="bugs">
+            <li>
+              <h3>O rodapé que nunca aparecia</h3>
+              <dl>
+                <dt>Sintoma</dt>
+                <dd>No site publicado, o rodapé estava no HTML mas ficava invisível.</dd>
+                <dt>Causa</dt>
+                <dd>
+                  A animação de entrada esconde o bloco, o desloca 100px para baixo e só o mostra quando o topo dele
+                  chega a 90% da tela. Como o rodapé é o último elemento, a rolagem acabava antes disso: o gatilho
+                  estava em 6244px e a página parava em 6154px.
+                </dd>
+                <dt>Correção</dt>
+                <dd>Um modo só com fade, sem deslocamento, que dispara assim que o bloco encosta na tela.</dd>
+              </dl>
+            </li>
+            <li>
+              <h3>O crachá em branco</h3>
+              <dl>
+                <dt>Sintoma</dt>
+                <dd>Depois de otimizar o crachá, ele aparecia vazio para quem já tinha visitado o site.</dd>
+                <dt>Causa</dt>
+                <dd>
+                  O navegador misturava o módulo novo com o <code>lanyard.js</code> antigo guardado em cache, que
+                  ainda esperava as imagens em PNG.
+                </dd>
+                <dt>Correção</dt>
+                <dd>Importar com versão (<code>lanyard.js?v=2</code>), para que a mudança chegue junto com quem depende dela.</dd>
+              </dl>
+            </li>
+            <li>
+              <h3>A pasta de vidro só vermelha</h3>
+              <dl>
+                <dt>Sintoma</dt>
+                <dd>O vidro da pasta de certificados às vezes aparecia como um bloco vermelho, sem as folhas por trás.</dd>
+                <dt>Causa</dt>
+                <dd>
+                  As texturas eram desenhadas enquanto a pasta ainda estava escondida (<code>visibility: hidden</code>),
+                  então saíam vazias.
+                </dd>
+                <dt>Correção</dt>
+                <dd>Esperar a pasta ficar visível e tentar de novo antes de desenhar.</dd>
+              </dl>
+            </li>
+            <li>
+              <h3>A linha preta sob a navbar</h3>
+              <dl>
+                <dt>Sintoma</dt>
+                <dd>Uma linha escura fina aparecia embaixo da barra de navegação.</dd>
+                <dt>Causa</dt>
+                <dd>
+                  O degradê do fundo do header se repetia, e o começo escuro dele reaparecia sob a borda de baixo.
+                </dd>
+                <dt>Correção</dt>
+                <dd>Fazer o degradê cobrir a caixa inteira, sem repetir (<code>background-origin: border-box</code> e <code>no-repeat</code>).</dd>
+              </dl>
+            </li>
+          </ul>
+        </section>
+
+        <section class="nsec" id="processo">
+          <span class="note-index mono">09</span>
+          <h2>Como trabalhei</h2>
+          <p>
+            Usei o Claude Code como par de programação, do mesmo jeito que uso no trabalho. Eu defino o que
+            quero, testo cada mudança no navegador, no computador e no celular, e só então decido se ela fica.
+            O que não ficou bom voltou atrás, como o fundo de vidro da pasta e o carregamento assíncrono das fontes.
+          </p>
+          <p>
+            Cada melhoria virou um commit pequeno, com a mensagem dizendo o porquê. O histórico do repositório
+            conta essa história em ordem.
+          </p>
+          <div class="notes-end">
+            <a class="btn btn-solid" href="/#projetos">Ver os projetos</a>
+            <a class="btn btn-line" href="https://github.com/thiagocb2504/portfolio-thiago/commits/main" target="_blank" rel="noopener">Ver o histórico de commits ↗</a>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer wrap mono">
+    <p>Thiago Brito · <span class="year">2026</span></p>
+    <a href="/">Voltar ao portfólio</a>
+    <a href="#topo">Voltar ao topo ↑</a>
+  </footer>
+
+  <script type="module" src="/js/modules/particles-bg.js"></script>
+  <script type="module" src="/js/modules/notes-toc.js"></script>
+  <script type="module" src="/js/modules/analytics.js"></script>
+</body>
+
+</html>
