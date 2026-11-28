@@ -64,7 +64,13 @@ const commands = {
     run: (out) => {
       out('Thiago da Costa Brito', 'accent');
       out(clean($('.intro-text .lead')?.textContent));
-      $$('.now dl > div').forEach((row) => out(`  ${clean($('dt', row)?.textContent).padEnd(10)} ${clean($('dd', row)?.textContent)}`));
+      // no site o <br> separa as duas partes; aqui o textContent juntaria tudo
+      // ("DesenvolvimentoCDS Solutions"), então cada parte é lida separada
+      $$('.now dl > div').forEach((row) => {
+        const dd = $('dd', row);
+        const parts = [...(dd?.childNodes || [])].filter((n) => n.nodeName !== 'BR').map((n) => clean(n.textContent)).filter(Boolean);
+        out(`  ${clean($('dt', row)?.textContent).padEnd(10)} ${parts.join(' · ')}`);
+      });
     }
   },
   experience: {
