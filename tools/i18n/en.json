@@ -207,7 +207,6 @@
  "Respostas HTTP com ResponseEntity": "HTTP responses with ResponseEntity",
  "Testes de integração com MockMvc e documentação com Swagger": "Integration tests with MockMvc and documentation with Swagger",
  "Testar API ao vivo ↗": "Try the live API ↗",
- "Abre a documentação Swagger, onde dá para criar, buscar, atualizar e excluir usuários. O servidor é gratuito e pode levar até um minuto para acordar.": "Opens the Swagger docs, where you can create, find, update and delete users. The server is on a free plan and may take up to a minute to wake up.",
  "2026 · Projeto acadêmico": "2026 · Academic project",
  "A atividade entregava um programa Java que cifrava mensagens sem revelar a chave. Era preciso descobrir a chave e decodificar o texto.": "The assignment provided a Java program that encrypted messages without revealing the key. The task was to find the key and decode the text.",
  "Entender o algoritmo antes de mexer:": "Understand the algorithm before touching anything:",
@@ -266,5 +265,8 @@
  "No GitHub agora": "On GitHub now",
  "Repositórios atualizados por último": "Most recently updated repositories",
  "Carregando atividade…": "Loading activity…",
- "Como fiz este site": "How I built this site"
+ "Como fiz este site": "How I built this site",
+ "Servidor gratuito: se estiver dormindo, leva até 1 minuto para abrir": "Free server: if it's asleep, it takes up to 1 minute to open",
+ "pode levar até 1 min para acordar": "may take up to 1 min to wake up",
+ "Abre a documentação Swagger, onde dá para criar, buscar, atualizar e excluir usuários. Como o servidor é gratuito, ele dorme quando ninguém usa e acorda na primeira visita.": "Opens the Swagger docs, where you can create, find, update and delete users. Since the server is on a free plan, it sleeps when nobody uses it and wakes up on the first visit."
 }

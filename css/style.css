@@ -3835,3 +3835,27 @@ a.channel:hover .channel-arrow {
     --gn-y: 7px;
   }
 }
+
+
+/* botão da API no Render: a segunda linha avisa que o servidor gratuito demora a acordar */
+.btn-wake {
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  line-height: 1.25;
+}
+
+.btn-wake-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .6875rem;
+  font-weight: 400;
+  letter-spacing: .02em;
+  color: rgba(255, 255, 255, .82);
+}
+
+.btn-wake-note svg {
+  flex: none;
+}
