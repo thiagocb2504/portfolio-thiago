@@ -411,3 +411,14 @@ $$('.term-shortcut').forEach((kbd) => { kbd.textContent = mac ? '⌘K' : 'Ctrl K
 $$('.terminal-toggle--icon[data-tip]').forEach((button) => { button.dataset.tip = `Terminal · ${mac ? '⌘K' : 'Ctrl K'}`; });
 
 $$('.terminal-toggle').forEach((button) => button.addEventListener('click', open));
+
+// link direto, usado no perfil do GitHub: /#terminal abre o terminal e /#terminal=projetos já roda o comando
+const openFromLink = () => {
+  const match = location.hash.match(/^#terminal(?:=([a-z?]+))?$/i);
+  if (!match) return;
+  window.history.replaceState(null, '', location.pathname + location.search);
+  open();
+  if (match[1]) setTimeout(() => run(match[1]), reduceMotion ? 0 : 900);
+};
+openFromLink();
+window.addEventListener('hashchange', openFromLink);
