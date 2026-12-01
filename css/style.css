@@ -1373,65 +1373,18 @@ strong {
   align-self: center;
 }
 
-.mock-cifra {
-  display: grid;
-  gap: 2.2cqi;
-  padding: 3cqi;
-  background: rgb(45, 45, 45);
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: max(8px, 1.9cqi);
-  color: #fff;
+/* barra escura: combina com o tema escuro da Cifra de César */
+.frame--swing-dark .frame-bar {
+  background: #0b1222;
+  border-bottom: 1px solid #1e293b;
 }
 
-.cifra-title {
-  text-align: center;
-  font-weight: 700;
-  font-size: max(10px, 2.6cqi);
+.frame--swing-dark .frame-title {
+  color: #cbd5e1;
 }
 
-.cifra-controls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 1.4cqi;
-  font-weight: 700;
-}
-
-.cifra-key {
-  min-width: 7cqi;
-  padding: .3cqi 1cqi;
-  background: #fff;
-  color: #111;
-  font-weight: 400;
-}
-
-.cifra-btn {
-  padding: .8cqi 1.8cqi;
-  background: rgb(70, 130, 180);
-  font-weight: 700;
-}
-
-.cifra-box {
-  position: relative;
-  padding: 2cqi 1.4cqi 1.4cqi;
-  border: 1px solid #8a8a8a;
-}
-
-.cifra-box span {
-  position: absolute;
-  top: -.75em;
-  left: 1.2cqi;
-  padding: 0 .6cqi;
-  background: rgb(45, 45, 45);
-  color: #cfcfcf;
-  font-size: max(8px, 1.6cqi);
-}
-
-.cifra-box p {
-  padding: .8cqi 1.2cqi;
-  background: #fff;
-  color: #111;
-  font-family: Consolas, "Geist Mono", monospace;
+.frame--swing-dark .frame-win i {
+  border-color: #94a3b8;
 }
 
 /* calculadora */

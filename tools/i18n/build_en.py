@@ -2,7 +2,7 @@
 import json, re, sys, html
 src, mapping_path, out = sys.argv[1:4]
 M = json.load(open(mapping_path, encoding='utf-8'))
-ATTRS = ('alt','aria-label','title','content','data-title','data-meta','data-alt','data-label','placeholder','data-tip')
+ATTRS = ('alt','aria-label','title','content','data-title','data-meta','data-alt','data-label','placeholder','data-tip','data-url')
 PATH_ATTRS = ('href','src','data-thumb')
 s = open(src, encoding='utf-8').read()
 missing = set()

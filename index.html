@@ -384,30 +384,21 @@
         <!-- CIFRA DE CÉSAR -->
         <article class="pcard" data-project="cifra">
           <div class="pcard-media">
-            <div class="frame frame--swing" aria-hidden="true">
-              <div class="frame-bar">
+            <div class="frame frame--swing frame--swing-dark">
+              <div class="frame-bar" aria-hidden="true">
                 <span class="frame-title">Cifra de César</span>
                 <span class="frame-win"><i></i><i></i><i></i></span>
               </div>
-              <div class="mock-cifra">
-                <p class="cifra-title">CRIPTOGRAFIA - CIFRA DE CÉSAR</p>
-                <div class="cifra-controls">
-                  <span>Chave:</span>
-                  <span class="cifra-key">3</span>
-                  <span class="cifra-btn">Criptografar</span>
-                  <span class="cifra-btn">Descriptografar</span>
-                </div>
-                <div class="cifra-box"><span>Texto de Entrada</span><p>VENI VIDI VICI</p></div>
-                <div class="cifra-box"><span>Resultado</span><p>YHQL YLGL YLFL</p></div>
-              </div>
+              <img src="assets/projetos/cifra-cifrar.webp" width="1200" height="577" loading="lazy" decoding="async"
+                alt="Modo cifrar e decifrar, com o mapa das letras para a chave 3 e o texto cifrado ao lado">
             </div>
           </div>
           <div class="pcard-body">
             <p class="pcard-meta mono">2026 · Java desktop</p>
             <h3><button type="button" class="pcard-open" aria-haspopup="dialog">Cifra de César</button></h3>
             <p class="pcard-desc">
-              Descobre a chave de uma mensagem cifrada e decodifica. Ganhou uma interface
-              em Swing além do que a atividade pedia.
+              Cifra e decifra ao vivo e descobre a chave de uma mensagem testando as 25
+              possibilidades. Interface em Swing com tema escuro e componentes próprios.
             </p>
             <p class="pcard-tags mono">Java · Swing</p>
             <span class="pcard-more mono" aria-hidden="true">Ver detalhes <b>+</b></span>
@@ -1062,6 +1053,16 @@ Opcao: <span class="caret"></span></pre>
   </template>
 
   <template id="projeto-cifra">
+    <div data-slot="gallery">
+      <figure data-label="Cifrar e decifrar" data-url="Java Swing · cifrar e decifrar">
+        <img loading="lazy" decoding="async" src="assets/projetos/cifra-cifrar.webp" width="1200" height="577"
+          alt="Modo cifrar e decifrar, com o mapa das letras para a chave 3 e o texto cifrado ao lado">
+      </figure>
+      <figure data-label="Descobrir chave" data-url="Java Swing · descobrir chave">
+        <img loading="lazy" decoding="async" src="assets/projetos/cifra-descobrir.webp" width="1200" height="577"
+          alt="Modo descobrir chave: as 25 tentativas ordenadas, com a chave 11 marcada como mais provável">
+      </figure>
+    </div>
     <div data-slot="content">
       <p class="kicker mono">2026 · Projeto acadêmico</p>
       <h2 id="pdialog-title">Cifra de César</h2>
@@ -1074,12 +1075,14 @@ Opcao: <span class="caret"></span></pre>
           <h3 class="case-label mono"><span>02</span>As decisões</h3>
           <ul>
           <li><strong>Entender o algoritmo antes de mexer:</strong> a Cifra de César só desloca as letras por uma quantidade fixa, e é essa lógica que leva à chave.</li>
-          <li><strong>Ir além do pedido:</strong> em vez de parar na resposta, fiz uma interface em Swing para cifrar e decifrar qualquer mensagem com qualquer chave.</li>
+          <li><strong>Automatizar a quebra:</strong> como só existem 25 chaves, o programa testa todas e ordena pela que mais parece português, comparando a frequência das letras (qui-quadrado) e contando palavras comuns.</li>
+          <li><strong>Lógica separada da tela:</strong> a cifra e a quebra ficam numa classe sem nada de interface; a janela só chama essa classe.</li>
+          <li><strong>Ir além do pedido:</strong> uma interface em Swing com tema escuro, componentes desenhados à mão e um mapa que mostra como cada letra vira outra.</li>
           </ul>
         </div>
         <div class="case-step">
           <h3 class="case-label mono"><span>03</span>O resultado</h3>
-          <p>A chave foi descoberta, a mensagem decodificada, e a atividade virou uma ferramenta que qualquer pessoa consegue usar.</p>
+          <p>A atividade virou uma ferramenta com dois modos: cifrar e decifrar ao vivo, enquanto se digita, e descobrir a chave de qualquer mensagem cifrada.</p>
         </div>
       </section>
       <div class="pdialog-cols">
@@ -1087,18 +1090,19 @@ Opcao: <span class="caret"></span></pre>
           <p>
             A atividade era analisar um programa Java que cifrava mensagens sem revelar a
             chave, descobrir qual era a chave e decodificar o texto. Além do que foi
-            pedido, fiz uma interface em Swing para cifrar e decifrar qualquer mensagem.
+            pedido, fiz uma interface em Swing que cifra, decifra e descobre a chave sozinha.
           </p>
           <h3>O que eu pratiquei</h3>
           <ul class="ticks">
-            <li>Lógica de criptografia e descriptografia por deslocamento</li>
-            <li>Manipulação de strings e estruturas de repetição</li>
-            <li>Interface gráfica com Swing</li>
+            <li>Aritmética modular e manipulação de strings</li>
+            <li>Análise de frequência para quebrar a cifra por força bruta</li>
+            <li>Eventos, layout e componentes personalizados no Swing</li>
+            <li>Atalhos de teclado e foco visível</li>
           </ul>
         </div>
         <aside class="pdialog-facts">
           <h3 class="mono">Stack</h3>
-          <p>Java · Swing</p>
+          <p>Java 8+ · Swing</p>
           <div class="pdialog-actions">
             <a class="btn btn-solid" href="https://github.com/thiagocb2504/projeto-cifra-cesar" target="_blank"
               rel="noopener">Ver código ↗</a>

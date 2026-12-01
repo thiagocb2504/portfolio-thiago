@@ -366,29 +366,20 @@
         <!-- CIFRA DE CÉSAR -->
         <article class="pcard" data-project="cifra">
           <div class="pcard-media">
-            <div class="frame frame--swing" aria-hidden="true">
-              <div class="frame-bar">
+            <div class="frame frame--swing frame--swing-dark">
+              <div class="frame-bar" aria-hidden="true">
                 <span class="frame-title">Caesar Cipher</span>
                 <span class="frame-win"><i></i><i></i><i></i></span>
               </div>
-              <div class="mock-cifra">
-                <p class="cifra-title">CRIPTOGRAFIA - CIFRA DE CÉSAR</p>
-                <div class="cifra-controls">
-                  <span>Chave:</span>
-                  <span class="cifra-key">3</span>
-                  <span class="cifra-btn">Criptografar</span>
-                  <span class="cifra-btn">Descriptografar</span>
-                </div>
-                <div class="cifra-box"><span>Texto de Entrada</span><p>VENI VIDI VICI</p></div>
-                <div class="cifra-box"><span>Resultado</span><p>YHQL YLGL YLFL</p></div>
-              </div>
+              <img src="../assets/projetos/cifra-cifrar.webp" width="1200" height="577" loading="lazy" decoding="async"
+                alt="Encrypt and decrypt mode, with the letter map for key 3 and the encrypted text beside it">
             </div>
           </div>
           <div class="pcard-body">
             <p class="pcard-meta mono">2026 · Java desktop</p>
             <h3><button type="button" class="pcard-open" aria-haspopup="dialog">Caesar Cipher</button></h3>
             <p class="pcard-desc">
-              Finds the key of an encrypted message and decodes it. It got a Swing interface beyond what the assignment asked for.
+              Encrypts and decrypts as you type, and finds the key of a message by testing all 25 options. A Swing interface with a dark theme and custom components.
             </p>
             <p class="pcard-tags mono">Java · Swing</p>
             <span class="pcard-more mono" aria-hidden="true">See details <b>+</b></span>
@@ -902,11 +893,11 @@ Opcao: <span class="caret"></span></pre>
 
   <template id="projeto-pagamentos">
     <div data-slot="gallery">
-      <figure data-label="Simulator" data-url="simulador de pagamentos">
+      <figure data-label="Simulator" data-url="payment simulator">
         <img loading="lazy" decoding="async" src="../assets/projetos/pagamentos-simulador.webp" width="1200" height="577"
           alt="Simulator showing an approved PayPal payment and each step it went through">
       </figure>
-      <figure data-label="Slides" data-url="apresentação · 9 slides">
+      <figure data-label="Slides" data-url="presentation · 9 slides">
         <img loading="lazy" decoding="async" src="../assets/projetos/pagamentos-capa.webp" width="1200" height="577"
           alt="Cover of the slide presentation about the four design patterns">
       </figure>
@@ -1030,6 +1021,16 @@ Opcao: <span class="caret"></span></pre>
   </template>
 
   <template id="projeto-cifra">
+    <div data-slot="gallery">
+      <figure data-label="Encrypt and decrypt" data-url="Java Swing · encrypt and decrypt">
+        <img loading="lazy" decoding="async" src="../assets/projetos/cifra-cifrar.webp" width="1200" height="577"
+          alt="Encrypt and decrypt mode, with the letter map for key 3 and the encrypted text beside it">
+      </figure>
+      <figure data-label="Find the key" data-url="Java Swing · find the key">
+        <img loading="lazy" decoding="async" src="../assets/projetos/cifra-descobrir.webp" width="1200" height="577"
+          alt="Find the key mode: the 25 attempts ranked, with key 11 marked as the most likely">
+      </figure>
+    </div>
     <div data-slot="content">
       <p class="kicker mono">2026 · Academic project</p>
       <h2 id="pdialog-title">Caesar Cipher</h2>
@@ -1042,29 +1043,32 @@ Opcao: <span class="caret"></span></pre>
           <h3 class="case-label mono"><span>02</span>The decisions</h3>
           <ul>
           <li><strong>Understand the algorithm before touching anything:</strong> the Caesar cipher only shifts letters by a fixed amount, and that logic is what leads to the key.</li>
-          <li><strong>Go beyond the assignment:</strong> instead of stopping at the answer, I built a Swing interface to encrypt and decrypt any message with any key.</li>
+          <li><strong>Automate the cracking:</strong> since there are only 25 keys, the program tries them all and ranks them by how much they look like Portuguese, comparing letter frequencies (chi-squared) and counting common words.</li>
+          <li><strong>Logic separate from the UI:</strong> the cipher and the cracking live in a class with no UI code; the window only calls that class.</li>
+          <li><strong>Go beyond the assignment:</strong> a Swing interface with a dark theme, hand-drawn components and a map showing how each letter turns into another.</li>
           </ul>
         </div>
         <div class="case-step">
           <h3 class="case-label mono"><span>03</span>The result</h3>
-          <p>The key was found, the message decoded, and the assignment became a tool anyone can use.</p>
+          <p>The assignment became a tool with two modes: encrypt and decrypt live, as you type, and find the key of any encrypted message.</p>
         </div>
       </section>
       <div class="pdialog-cols">
         <div class="pdialog-text">
           <p>
-            The assignment was to analyze a Java program that encrypted messages without revealing the key, find the key and decode the text. Beyond what was asked, I built a Swing interface to encrypt and decrypt any message.
+            The assignment was to analyze a Java program that encrypted messages without revealing the key, find out what the key was and decode the text. Going beyond what was asked, I built a Swing interface that encrypts, decrypts and finds the key on its own.
           </p>
           <h3>What I practiced</h3>
           <ul class="ticks">
-            <li>Shift-based encryption and decryption logic</li>
-            <li>String manipulation and loops</li>
-            <li>Graphical interface with Swing</li>
+            <li>Modular arithmetic and string manipulation</li>
+            <li>Frequency analysis to break the cipher by brute force</li>
+            <li>Events, layout and custom components in Swing</li>
+            <li>Keyboard shortcuts and visible focus</li>
           </ul>
         </div>
         <aside class="pdialog-facts">
           <h3 class="mono">Stack</h3>
-          <p>Java · Swing</p>
+          <p>Java 8+ · Swing</p>
           <div class="pdialog-actions">
             <a class="btn btn-solid" href="https://github.com/thiagocb2504/projeto-cifra-cesar" target="_blank"
               rel="noopener">See code ↗</a>
