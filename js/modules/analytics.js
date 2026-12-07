@@ -50,6 +50,7 @@ if (GOATCOUNTER && !local) {
     else if (href.includes('onrender.com')) send('clique/api-ao-vivo', 'API de Cadastro ao vivo');
     else if (href.includes('github.io/sistema-pagamentos')) send('clique/demo-pagamentos', 'Demo do Sistema de Pagamentos');
     else if (href.includes('vinivinhos.com.br')) send('clique/vinivinhos', 'Site da Vini Vinhos');
+    else if (href.includes('github.io/doces-da-manu')) send('clique/doces-da-manu', 'Site Doces da Manu');
     else if (link.closest('.lang-switch')) send(`idioma/${link.textContent.trim().toLowerCase()}`, `Idioma: ${link.textContent.trim()}`);
   });
 

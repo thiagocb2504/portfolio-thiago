@@ -327,6 +327,30 @@
           </div>
         </article>
 
+        <!-- DOCES DA MANU -->
+        <article class="pcard" data-project="doces">
+          <div class="pcard-media">
+            <div class="frame frame--browser">
+              <div class="frame-bar">
+                <span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="frame-url mono">doces-da-manu</span>
+              </div>
+              <img src="assets/projetos/doces-inicio.webp" width="1200" height="577" loading="lazy" decoding="async"
+                alt="Abertura do site Manu Doces Gourmet, com o título Doces que aquecem o coração e a foto da barraca">
+            </div>
+          </div>
+          <div class="pcard-body">
+            <p class="pcard-meta mono"><span class="pcard-badge">No ar</span>2026 · Site em Next.js</p>
+            <h3><button type="button" class="pcard-open" aria-haspopup="dialog">Doces da Manu</button></h3>
+            <p class="pcard-desc">
+              Site de uma confeitaria de Brasília, com doces em 3D, títulos de chocolate e
+              efeitos de rolagem. O pedido vai direto para o WhatsApp.
+            </p>
+            <p class="pcard-tags mono">Next.js · React · TypeScript · Tailwind · Vitest · Playwright</p>
+            <span class="pcard-more mono" aria-hidden="true">Ver detalhes <b>+</b></span>
+          </div>
+        </article>
+
         <!-- PAGAMENTOS -->
         <article class="pcard" data-project="pagamentos">
           <div class="pcard-media">
@@ -914,6 +938,73 @@ Opcao: <span class="caret"></span></pre>
             <a class="btn btn-solid" href="https://vinivinhos.com.br/" target="_blank" rel="noopener">Ver site no ar ↗</a>
           </div>
           <p class="pdialog-note">O código fica num repositório privado.</p>
+        </aside>
+      </div>
+    </div>
+  </template>
+
+  <template id="projeto-doces">
+    <div data-slot="gallery">
+      <figure data-label="Início" data-url="thiagocb2504.github.io/doces-da-manu">
+        <img loading="lazy" decoding="async" src="assets/projetos/doces-inicio.webp" width="1200" height="577"
+          alt="Abertura do site Manu Doces Gourmet, com o título Doces que aquecem o coração e a foto da barraca">
+      </figure>
+      <figure data-label="A Manu" data-url="thiagocb2504.github.io/doces-da-manu#quem-faz">
+        <img loading="lazy" decoding="async" src="assets/projetos/doces-manu.webp" width="1200" height="577"
+          alt="Seção A Manu por trás de cada doce, com fotos em polaroid da barraca e do quiosque">
+      </figure>
+      <figure data-label="Festas" data-url="thiagocb2504.github.io/doces-da-manu#festas">
+        <img loading="lazy" decoding="async" src="assets/projetos/doces-festas.webp" width="1200" height="577"
+          alt="Seção de festas, com bandeirinhas juninas, uma maçã do amor e um carrossel de fotos dos doces">
+      </figure>
+    </div>
+    <div data-slot="content">
+      <p class="kicker mono">2026 · Site de divulgação</p>
+      <h2 id="pdialog-title">Doces da Manu</h2>
+      <section class="case" aria-label="Estudo de caso">
+        <div class="case-step">
+          <h3 class="case-label mono"><span>01</span>O problema</h3>
+          <p>A Manu vende doces gourmet em barracas de festa junina e num quiosque em Brasília. Faltava um lugar para mostrar os doces, divulgar as encomendas para festas e levar o cliente direto para o WhatsApp.</p>
+        </div>
+        <div class="case-step">
+          <h3 class="case-label mono"><span>02</span>As decisões</h3>
+          <ul>
+          <li><strong>Next.js com exportação estática:</strong> o site vira arquivos prontos e fica no GitHub Pages, sem servidor para manter.</li>
+          <li><strong>Testes antes de publicar:</strong> a cada push, o GitHub Actions roda os testes e só publica se todos passarem.</li>
+          <li><strong>Imagens leves:</strong> um script gera cada foto em AVIF e WebP em três tamanhos, e o navegador baixa só o que precisa.</li>
+          <li><strong>Conteúdo separado do layout:</strong> textos, doces e contatos ficam num lugar só, então dá para mudar o cardápio sem mexer nos componentes.</li>
+          </ul>
+        </div>
+        <div class="case-step">
+          <h3 class="case-label mono"><span>03</span>O resultado</h3>
+          <p>Um site no ar com a cara da confeitaria: doces em 3D, títulos de chocolate, abelhas que reagem ao mouse e um clima de festa junina, sem perder desempenho nem acessibilidade.</p>
+        </div>
+      </section>
+      <div class="pdialog-cols">
+        <div class="pdialog-text">
+          <p>
+            O site da Manu Doces Gourmet, uma confeitaria de Brasília. Apresenta os doces,
+            as encomendas para festas e eventos e leva o cliente direto para o WhatsApp.
+          </p>
+          <h3>O que eu fiz</h3>
+          <ul class="ticks">
+            <li>Doces em 3D, títulos de chocolate que seguem o mouse e uma caixinha que abre com a rolagem</li>
+            <li>Cartões de doces que se empilham ao rolar e um carrossel de fotos da barraca</li>
+            <li>Animações com Motion e WebGL que respeitam quem prefere menos movimento</li>
+            <li>Testes unitários com Vitest e Testing Library e testes de ponta a ponta com Playwright</li>
+            <li>Deploy automático no GitHub Pages com GitHub Actions</li>
+            <li>SEO com dados estruturados de confeitaria, sitemap e imagem para redes sociais</li>
+          </ul>
+        </div>
+        <aside class="pdialog-facts">
+          <h3 class="mono">Stack</h3>
+          <p>Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Motion · WebGL (ogl) · Vitest · Playwright</p>
+          <div class="pdialog-actions">
+            <a class="btn btn-solid" href="https://thiagocb2504.github.io/doces-da-manu/" target="_blank"
+              rel="noopener">Ver site no ar ↗</a>
+            <a class="btn btn-line" href="https://github.com/thiagocb2504/doces-da-manu" target="_blank"
+              rel="noopener">Ver código ↗</a>
+          </div>
         </aside>
       </div>
     </div>
