@@ -9,7 +9,7 @@ Portfólio pessoal feito em **HTML, CSS e JavaScript puro**, sem framework e sem
 
 - **Início:** nome com efeito elétrico em WebGL e crachá 3D com física de corda (dá para arrastar e clicar para virar)
 - **Experiência:** CDS Solutions, FI Group e INSS
-- **Projetos:** órbita interativa com os projetos; cada um abre uma janela com detalhes, telas e links
+- **Projetos:** órbita interativa com os projetos, cada um representado por um objeto 3D que se vira para o cursor; cada projeto abre uma janela com detalhes, telas e links
 - **Stack:** tecnologias e como uso IA (Claude) no dia a dia
 - **Formação e contato:** cursos, pasta com os certificados (clique para ampliar), currículo em PDF, e-mail, WhatsApp, LinkedIn e GitHub
 
@@ -62,10 +62,15 @@ Portfólio pessoal feito em **HTML, CSS e JavaScript puro**, sem framework e sem
     ├── CV_TI_THIAGO_BRITO.pdf    currículo
     ├── img/                      fotos e logo da CDS Solutions usados no crachá
     ├── certificados/             certificados de tecnologia em WebP (miniatura e ampliado)
-    └── projetos/                 capturas de tela dos projetos web
+    └── projetos/                 capturas de tela dos projetos web; em 3d/, as capas 3D
 ```
 
 Cada módulo em `js/modules/` importa um componente de `js/components/` e o aplica na página. Assim, a lógica do efeito fica separada do uso no site.
+
+## Capas 3D
+
+Os objetos da órbita são modelados por código no Blender e renderizados em 33 ângulos, juntados numa sprite.
+Na página, o quadro muda conforme o cursor, sem WebGL. Como gerar: [`tools/3d/README.md`](tools/3d/README.md).
 
 ## Versão em inglês
 

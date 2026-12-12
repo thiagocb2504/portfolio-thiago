@@ -3812,3 +3812,36 @@ a.channel:hover .channel-arrow {
 .btn-wake-note svg {
   flex: none;
 }
+
+/* capa 3D renderizada no Blender: ocupa o item inteiro, sem barra de janela */
+.projects-orbit .orbit-cover {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+/* o render tem folga em volta para o objeto girar; na órbita, aproxima para ele ocupar o item */
+.projects-orbit .orbit-cover > * {
+  transform: scale(1.3);
+}
+
+.projects-orbit .orbit-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* os ângulos do objeto (sprite), por cima da imagem de frente; entram quando baixam */
+.sprite-turn {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity .4s var(--ease);
+  pointer-events: none;
+}
+
+.sprite-turn.is-ready {
+  opacity: 1;
+}

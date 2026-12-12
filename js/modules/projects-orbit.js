@@ -3,11 +3,27 @@
 ========================= */
 
 import { createOrbitImages } from '../components/orbit-images.js';
+import { createSpriteTurn } from '../components/sprite-turn.js';
 
 const section = document.querySelector('#projetos');
 const grid = section?.querySelector('.projects-grid');
 const cards = [...document.querySelectorAll('.projects-grid > .pcard')];
 const EN = document.documentElement.lang === 'en';
+
+// capa 3D renderizada no Blender (tools/3d/): `base`.webp é o quadro de frente e
+// `base`-sprite.webp tem todos os ângulos, usados para o objeto se virar para o cursor
+function coverNode(base) {
+  const media = document.createElement('div');
+  media.className = 'pcard-media orbit-cover';
+  media.dataset.sprite = `${base}-sprite.webp`;
+  const img = document.createElement('img');
+  img.src = `${base}.webp`;
+  img.width = 640;
+  img.height = 337;
+  img.alt = ''; // o item já tem o nome do projeto no aria-label
+  media.append(img);
+  return media;
+}
 
 if (grid && cards.length) {
   const host = document.createElement('div');
@@ -17,7 +33,9 @@ if (grid && cards.length) {
 
   // cada posição da órbita mostra a mesma ilustração do card
   const items = cards.map((card) => {
-    const media = card.querySelector('.pcard-media').cloneNode(true);
+    // capa 3D no lugar da captura, quando o card tiver uma
+    const cover = card.dataset.orbitCover;
+    const media = cover ? coverNode(cover) : card.querySelector('.pcard-media').cloneNode(true);
     // as miniaturas só baixam quando a órbita chega perto da tela
     media.querySelectorAll('img').forEach((img) => {
       img.loading = 'lazy';
@@ -68,6 +86,24 @@ if (grid && cards.length) {
     item.dataset.tip = cards[index].querySelector('.pcard-open').textContent.trim();
   });
   if (small) host.after(hint);
+
+  // com mouse, cada objeto 3D se vira para o cursor; no toque e com movimento reduzido fica
+  // a imagem de frente, e as sprites nem são baixadas
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (finePointer && !reduced) {
+    const covers = [...orbit.root.querySelectorAll('.orbit-cover')];
+    createSpriteTurn(covers.map((el) => ({ el, src: el.dataset.sprite })), {
+      cols: 11,
+      rows: 3,
+      root: host,
+      // sem cursor na página, olham para o centro da órbita
+      rest: () => {
+        const r = host.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      }
+    });
+  }
 
   // a miniatura acompanha o tamanho dos itens, que muda com a largura da tela
   const first = orbit.root.querySelector('.orbit-item');
