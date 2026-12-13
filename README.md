@@ -53,6 +53,8 @@ Portfólio pessoal feito em **HTML, CSS e JavaScript puro**, sem framework e sem
 │   │   ├── board-map.js          mapa da página como placa de circuito, na lateral
 │   │   ├── career.js             a Experiência como estrada 3D que a rolagem percorre
 │   │   ├── neon-cursor.js        cursor neon com rastro e ímã (só com mouse)
+│   │   ├── neon-intro.js         deixa pular a abertura em neon (a animação é só CSS)
+│   │   ├── tour.js               tour guiado: o site rola sozinho pelas partes principais
 │   │   ├── layers.js             arquitetura do Cadastro, que a rolagem da janela anima
 │   │   ├── ctf.js                bandeira do CTF no console
 │   │   ├── hud-probe.js          anota os contextos WebGL para o painel do comando hud
@@ -99,6 +101,7 @@ Cada módulo em `js/modules/` importa um componente de `js/components/` e o apli
 
 ## Para quem gosta de fuçar
 
+- **Tour de 1 min:** o botão no topo (ou o comando `tour`) rola o site sozinho, com uma legenda em cada parte.
 - **Terminal** (`Ctrl K`): além de navegar, roda `pagar 150 pix` (o fluxo do Sistema de Pagamentos), `hud` (painel com
   fps, contextos WebGL e downloads ao vivo), `cofre`, `vcard` e `ctf`.
 - **CTF:** três bandeiras escondidas no site; o terminal confere só o hash SHA-256 delas. Uma está no

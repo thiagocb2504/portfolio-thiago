@@ -185,6 +185,12 @@ if (grid && cards.length) {
     }));
   }
 
+  // o tour guiado (js/modules/tour.js) pede o gesto de um objeto sem abrir a janela
+  document.addEventListener('tour:gesture', (e) => {
+    const cover = items[e.detail.index]?.node;
+    if (cover?.dataset.action) loadAction(cover).then(() => playAction(e.detail.index));
+  });
+
   // a miniatura acompanha o tamanho dos itens, que muda com a largura da tela
   const first = orbit.root.querySelector('.orbit-item');
   new ResizeObserver(() => {

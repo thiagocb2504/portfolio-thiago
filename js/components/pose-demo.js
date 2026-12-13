@@ -193,7 +193,7 @@ export function createPoseDemo(canvas, { labels, layers = {}, reduced = false } 
 
     // quem anda ao fundo (id 7)
     const px = ((t * 0.55) % 6) - 3;
-    const walker = walk(px, t * 5.2).map((p) => project(add(p, v(0, 0, -2.4)), 0, 0.8));
+    const walker = walk(px, t * 5.2).map((p) => project(add(p, v(0, 0, -2.4)), 0, w < 440 ? 0.62 : 0.8));
     if (on.pose) skeleton(walker, 0.45);
     if (on.detect) box(walker, 'rgba(255, 140, 140, .55)', on.track ? `${labels.person} · id 7 · 0.91` : `${labels.person} · 0.91`);
 
@@ -220,6 +220,8 @@ export function createPoseDemo(canvas, { labels, layers = {}, reduced = false } 
     const score = (0.95 + Math.sin(t * 3) * 0.02).toFixed(2);
     if (on.detect) box(pts, '#ff3b3b', on.track ? `${labels.person} · id 3 · ${score}` : `${labels.person} · ${score}`);
 
+    // canvas estreito (celular): os textos de apoio sobem para o canto, longe das pessoas
+    const narrow = w < 440;
     if (on.angle) {
       const knee = Math.round(angleAt(raw[11], raw[13], raw[15]));
       const k = pts[13];
@@ -228,13 +230,17 @@ export function createPoseDemo(canvas, { labels, layers = {}, reduced = false } 
       ctx.beginPath();
       ctx.arc(k.x, k.y, 16, 0, Math.PI * 2);
       ctx.stroke();
-      hud(`${labels.knee} ${knee}°`, k.x + 22, k.y + 4, '#fff');
-      hud(`${labels.reps}: ${reps}`, 14, h - 16, '#ff3b3b');
-      hud(d > 0.5 ? labels.down : labels.up, 14, h - 32, 'rgba(242, 235, 230, .6)');
+      hud(`${narrow ? '' : `${labels.knee} `}${knee}°`, k.x + 22, k.y + 4, '#fff');
+      if (narrow) {
+        hud(`${labels.reps}: ${reps} · ${d > 0.5 ? labels.down : labels.up}`, 14, 40, '#ff3b3b');
+      } else {
+        hud(`${labels.reps}: ${reps}`, 14, h - 16, '#ff3b3b');
+        hud(d > 0.5 ? labels.down : labels.up, 14, h - 32, 'rgba(242, 235, 230, .6)');
+      }
     }
 
     hud('● REC · CAM 02', 14, 22, '#ff3b3b');
-    hud('RTMPose-S · 17 kp', w - 14, 22, 'rgba(242, 235, 230, .6)', 'right');
+    if (!narrow) hud('RTMPose-S · 17 kp', w - 14, 22, 'rgba(242, 235, 230, .6)', 'right');
 
     if (!reduced && visible) raf = requestAnimationFrame(frame);
   }

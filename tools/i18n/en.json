@@ -1,7 +1,5 @@
 {
  "Thiago Brito · Desenvolvedor Fullstack": "Thiago Brito · Full-Stack Developer",
- "Thiago Brito, desenvolvedor fullstack em Brasília. Estagiário na CDS Solutions, integrando APIs bancárias com Python, React, TypeScript e PostgreSQL. Estudante de ADS na Universidade Católica de Brasília.": "Thiago Brito, full-stack developer in Brasília, Brazil. Intern at CDS Solutions, integrating banking APIs with Python, React, TypeScript and PostgreSQL. Systems Analysis and Development student at the Catholic University of Brasília.",
- "Estagiário de desenvolvimento na CDS Solutions: APIs bancárias, React, TypeScript, Python e PostgreSQL. Brasília, DF.": "Software development intern at CDS Solutions: banking APIs, React, TypeScript, Python and PostgreSQL. Brasília, Brazil.",
  "Pular para o conteúdo": "Skip to content",
  "Navegação principal": "Main navigation",
  "Experiência": "Experience",
@@ -36,12 +34,10 @@
  "Universidade Católica de Brasília": "Catholic University of Brasília",
  "Foco": "Focus",
  "Desenvolvimento fullstack": "Full-stack development",
- "Desenvolvimento web, APIs bancárias, segurança, ERP e CRM": "Web development, banking APIs, security, ERP and CRM",
  "Out. 2026": "Oct 2026",
  "Atual": "Present",
  "Estagiário de Desenvolvimento de Software": "Software Development Intern",
  "CDS Solutions · Presencial": "CDS Solutions · On-site",
- "Integração de APIs bancárias, melhorias no front-end dos sistemas ERP e CRM da empresa e testes de segurança, com IA no dia a dia.": "Banking API integrations, front-end improvements to the company's ERP and CRM systems and security testing, with AI in my daily work.",
  "Integração das APIs do Banco Cora, Itaú, Santander e C6 Bank aos sistemas da empresa": "Integration of the Banco Cora, Itaú, Santander and C6 Bank APIs into the company's systems",
  "Melhorias no front-end dos sistemas ERP e CRM, com React e TypeScript": "Front-end improvements to the ERP and CRM systems, with React and TypeScript",
  "Testes de segurança para identificar, apontar e corrigir vulnerabilidades": "Security testing to find, report and fix vulnerabilities",
@@ -422,5 +418,10 @@
  ": estimativa da pose do corpo com IA, em": " project: body pose estimation with AI, in",
  "Flutter e Python": "Flutter and Python",
  "No trabalho, também estou num projeto de": "At work, I'm also on a",
- ", com Flutter, Python, OpenCV e modelos de pose em ONNX.": " project, with Flutter, Python, OpenCV and pose models in ONNX."
+ ", com Flutter, Python, OpenCV e modelos de pose em ONNX.": " project, with Flutter, Python, OpenCV and pose models in ONNX.",
+ "Thiago Brito, desenvolvedor fullstack em Brasília. Estagiário na CDS Solutions, trabalhando com APIs, segurança, Python, React, TypeScript e PostgreSQL. Estudante de ADS na Universidade Católica de Brasília.": "Thiago Brito, full-stack developer in Brasília, Brazil. Intern at CDS Solutions, working with APIs, security, Python, React, TypeScript and PostgreSQL. Systems Analysis and Development student at the Catholic University of Brasília.",
+ "Estagiário de desenvolvimento na CDS Solutions: APIs, segurança, React, TypeScript, Python e PostgreSQL. Brasília, DF.": "Software development intern at CDS Solutions: APIs, security, React, TypeScript, Python and PostgreSQL. Brasília, Brazil.",
+ "Integração de APIs, melhorias no front-end dos sistemas ERP e CRM da empresa e testes de segurança, com IA no dia a dia.": "API integrations, front-end improvements to the company's ERP and CRM systems and security testing, with AI in my daily work.",
+ "Tour de 1 min": "1-min tour",
+ "← deslize para ver o teclado inteiro →": "← swipe to see the whole keyboard →"
 }

@@ -8,11 +8,11 @@
   <title>Thiago Brito · Desenvolvedor Fullstack</title>
 
   <meta name="description"
-    content="Thiago Brito, desenvolvedor fullstack em Brasília. Estagiário na CDS Solutions, integrando APIs bancárias com Python, React, TypeScript e PostgreSQL. Estudante de ADS na Universidade Católica de Brasília." />
+    content="Thiago Brito, desenvolvedor fullstack em Brasília. Estagiário na CDS Solutions, trabalhando com APIs, segurança, Python, React, TypeScript e PostgreSQL. Estudante de ADS na Universidade Católica de Brasília." />
 
   <meta property="og:title" content="Thiago Brito · Desenvolvedor Fullstack" />
   <meta property="og:description"
-    content="Estagiário de desenvolvimento na CDS Solutions: APIs bancárias, React, TypeScript, Python e PostgreSQL. Brasília, DF." />
+    content="Estagiário de desenvolvimento na CDS Solutions: APIs, segurança, React, TypeScript, Python e PostgreSQL. Brasília, DF." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://thiagobrito.is-a.dev/" />
   <meta property="og:site_name" content="Thiago Brito" />
@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Thiago Brito · Desenvolvedor Fullstack" />
   <meta name="twitter:description"
-    content="Estagiário de desenvolvimento na CDS Solutions: APIs bancárias, React, TypeScript, Python e PostgreSQL. Brasília, DF." />
+    content="Estagiário de desenvolvimento na CDS Solutions: APIs, segurança, React, TypeScript, Python e PostgreSQL. Brasília, DF." />
   <meta name="twitter:image" content="https://thiagobrito.is-a.dev/assets/og/og-pt.jpg" />
   <script type="application/ld+json">
   {
@@ -95,6 +95,13 @@
     Próxima dica: abra o console do navegador (F12).
     Confira as bandeiras no terminal do site (Ctrl K): flag <sua bandeira>
   -->
+
+  <!-- abertura: o letreiro acende letra por letra e some sozinho, só com CSS; com movimento
+       reduzido não aparece; js/modules/neon-intro.js só deixa pular com um clique ou tecla -->
+  <div class="neon-intro" aria-hidden="true">
+    <p class="neon-intro-name"><span style="--i:0">T</span><span style="--i:1">h</span><span style="--i:2">i</span><span style="--i:3">a</span><span style="--i:4">g</span><span style="--i:5">o</span> <em><span style="--i:7">B</span><span style="--i:8">r</span><span style="--i:9">i</span><span style="--i:10">t</span><span style="--i:11">o</span></em></p>
+    <p class="neon-intro-meta mono">Dev Fullstack</p>
+  </div>
 
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
@@ -209,6 +216,11 @@
                 Currículo em PDF
               </a>
               <a class="btn btn-line" href="#contato">Entrar em contato</a>
+              <!-- o site rola sozinho pelas partes principais (js/modules/tour.js) -->
+              <button type="button" class="btn btn-line btn-tour" data-tour>
+                <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="currentColor"><path d="M4 2.5v11l9-5.5z" /></svg>
+                Tour de 1 min
+              </button>
             </div>
 
             <button type="button" class="term-invite terminal-toggle mono" aria-haspopup="dialog">
@@ -276,7 +288,7 @@
           </div>
           <div class="ledger-body">
             <p>
-              Integração de APIs bancárias, melhorias no front-end dos sistemas ERP
+              Integração de APIs, melhorias no front-end dos sistemas ERP
               e CRM da empresa e testes de segurança, com IA no dia a dia.
             </p>
             <ul class="ticks">
@@ -639,6 +651,7 @@ Opcao: <span class="caret"></span></pre>
       <!-- teclado 3D (js/modules/stack-keyboard.js): as listas abaixo são a fonte e o que aparece sem JavaScript -->
       <div class="kb" hidden>
         <!-- no celular o teclado mantém um tamanho legível e rola para o lado -->
+        <p class="kb-swipe mono" aria-hidden="true">← deslize para ver o teclado inteiro →</p>
         <div class="kb-scroll">
           <div class="kb-stage">
             <img class="kb-base" alt="" width="1600" height="903" decoding="async" loading="lazy">
@@ -953,7 +966,7 @@ Opcao: <span class="caret"></span></pre>
       <ul class="channels">
         <li class="channel">
           <span class="channel-label mono">E-mail</span>
-          <a href="mailto:thiagodacostab2504@gmail.com" class="channel-value mail-link">thiagodacostab2504@gmail.com</a>
+          <a href="mailto:thiagodacostab2504@gmail.com" class="channel-value mail-link">thiagodacostab2504<wbr>@gmail.com</a>
           <span class="channel-action">
             <button type="button" class="copy-btn mono" data-copy="thiagodacostab2504@gmail.com" data-tip="Copiar e-mail">Copiar</button>
             <span class="copy-status" role="status" aria-live="polite"></span>
@@ -1595,6 +1608,7 @@ Opcao: <span class="caret"></span></pre>
   </footer>
 
   <script src="js/main.js" defer></script>
+  <script type="module" src="js/modules/neon-intro.js"></script>
   <!-- antes dos efeitos: anota os contextos WebGL para o painel do comando hud -->
   <script type="module" src="js/modules/hud-probe.js"></script>
   <script type="module" src="js/modules/electric-hero.js"></script>
@@ -1606,6 +1620,8 @@ Opcao: <span class="caret"></span></pre>
   <script type="module" src="js/modules/courses.js"></script>
   <script type="module" src="js/modules/board-map.js"></script>
   <script type="module" src="js/modules/neon-cursor.js"></script>
+  <script type="module" src="js/modules/tour.js"></script>
+  <script type="module" src="js/modules/reveal-more.js"></script>
   <script type="module" src="js/modules/particles-bg.js"></script>
   <script type="module" src="js/modules/electric-borders.js"></script>
   <script type="module" src="js/modules/badge.js"></script>

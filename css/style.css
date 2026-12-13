@@ -2548,6 +2548,195 @@ html:has(.pdialog[open]) {
 
 /* janela do certificado ampliado */
 /* =========================
+   TOUR GUIADO
+========================= */
+
+.btn-tour {
+  gap: 8px;
+}
+
+/* o botão só faz sentido com JavaScript */
+.btn-tour {
+  display: none;
+}
+
+.js .btn-tour {
+  display: inline-flex;
+}
+
+.tour-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 95;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 16px;
+  width: min(680px, calc(100% - 24px));
+  padding: 14px 16px 14px 18px;
+  border: 1px solid rgba(255, 40, 40, .55);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--paper) 86%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 0 30px -8px rgba(255, 0, 0, .6), 0 20px 40px -20px rgba(0, 0, 0, .8);
+  transform: translateX(-50%);
+  animation: tour-in .35s var(--ease);
+}
+
+@keyframes tour-in {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+}
+
+.tour-progress {
+  grid-column: 1 / -1;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--rule);
+}
+
+.tour-progress span {
+  display: block;
+  height: 100%;
+  background: var(--neon);
+  box-shadow: 0 0 8px var(--neon);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform .5s var(--ease);
+}
+
+.tour-caption {
+  min-height: 1.5em;
+  color: var(--ink);
+  font-size: .9375rem;
+}
+
+.tour-stop {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: .75rem;
+}
+
+.tour-stop:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tour-stop kbd {
+  padding: 1px 5px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  font-size: .6875rem;
+}
+
+/* durante o tour o mapa lateral e o painel hud não disputam atenção */
+.is-touring .board {
+  opacity: .35;
+}
+
+@media (max-width: 600px) {
+  .tour-bar {
+    bottom: 12px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tour-stop {
+    justify-self: end;
+  }
+
+  .tour-stop kbd {
+    display: none;
+  }
+}
+
+
+/* =========================
+   ABERTURA EM NEON
+========================= */
+
+.neon-intro {
+  display: none;
+}
+
+/* só com JavaScript (a classe .js vem do <head>) e sem pedido de movimento reduzido */
+@media (prefers-reduced-motion: no-preference) {
+  .js .neon-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483600;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 14px;
+    background: var(--paper);
+    animation: neon-intro-out .5s ease 1.75s forwards;
+  }
+}
+
+.neon-intro.is-skipped {
+  animation: neon-intro-out .25s ease forwards !important;
+}
+
+@keyframes neon-intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.neon-intro-name {
+  font-family: var(--serif);
+  font-size: clamp(3.4rem, 12vw, 9rem);
+  line-height: 1;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+
+/* cada letra é um tubo: começa apagado e liga piscando, uma depois da outra */
+.neon-intro-name span {
+  display: inline-block;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #ff4040;
+  opacity: .08;
+  animation: neon-tube .6s steps(1) forwards;
+  animation-delay: calc(.2s + var(--i) * .065s);
+}
+
+@keyframes neon-tube {
+  0% { opacity: .08; }
+  20% { opacity: 1; text-shadow: 0 0 10px rgba(255, 0, 0, .9), 0 0 30px rgba(255, 0, 0, .6); }
+  32% { opacity: .2; text-shadow: none; }
+  48% { opacity: 1; text-shadow: 0 0 10px rgba(255, 0, 0, .9), 0 0 30px rgba(255, 0, 0, .6); }
+  60% { opacity: .45; }
+  72%, 100% {
+    opacity: 1;
+    text-shadow: 0 0 10px rgba(255, 0, 0, .9), 0 0 30px rgba(255, 0, 0, .7), 0 0 80px rgba(255, 0, 0, .45);
+  }
+}
+
+.neon-intro-meta {
+  color: var(--accent);
+  font-size: .875rem;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: neon-meta-in .4s ease 1.05s forwards;
+}
+
+@keyframes neon-meta-in {
+  to { opacity: 1; }
+}
+
+
+/* =========================
    CURSOR NEON
 ========================= */
 
@@ -3217,13 +3406,24 @@ html:has(.pdialog[open]) {
   }
 }
 
+.kb-swipe {
+  display: none;
+}
+
 @media (max-width: 700px) {
+  .kb-swipe {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--ink-3);
+    font-size: .75rem;
+    text-align: center;
+  }
+
   .kb-scroll {
     overflow-x: auto;
     overscroll-behavior-x: contain;
     margin-inline: calc(var(--gutter) * -1);
     padding-inline: var(--gutter);
-    scrollbar-width: thin;
   }
 
   .kb-stage {
@@ -4350,8 +4550,6 @@ html[lang="en"] .payflow-log:empty::before {
   overflow-y: auto;
   overscroll-behavior: contain;
   padding-right: 8px;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 40, 40, .5) transparent;
 }
 
 /* uma sombra embaixo avisa que tem mais para rolar */
@@ -4397,8 +4595,9 @@ html[lang="en"] .payflow-log:empty::before {
 }
 
 @media (max-width: 900px) {
+  /* no celular a estrada é mais curta: três paradas não pedem quatro telas de rolagem */
   .career {
-    height: 380vh;
+    height: 260vh;
   }
 
   .career-sticky {
@@ -5795,4 +5994,118 @@ a.channel:hover .channel-arrow {
   background-color: var(--paper);
   background-repeat: no-repeat;
   pointer-events: none;
+}
+
+
+/* =========================
+   AJUSTES DE CELULAR
+========================= */
+
+@media (max-width: 600px) {
+  /* no celular o terminal já tem o botão >_ no cabeçalho; o convite longo só quebrava em duas linhas */
+  .term-invite {
+    display: none;
+  }
+
+  /* os três botões do topo: currículo e contato lado a lado, o tour embaixo */
+  .intro-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .intro-actions .btn {
+    padding-inline: 12px;
+  }
+
+  .intro-actions .btn-tour {
+    grid-column: 1 / -1;
+  }
+
+  /* o e-mail inteiro numa linha: quebra só antes do @, se ainda faltar espaço */
+  .channel .mail-link {
+    font-size: .875rem;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+}
+
+
+/* =========================
+   BARRA DE ROLAGEM NEON
+   Chrome, Edge e Safari: ::-webkit-scrollbar (trilho escuro, barra vermelha com brilho).
+   Firefox não tem esses seletores; lá entram scrollbar-color e scrollbar-width.
+========================= */
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--paper);
+  border-left: 1px solid var(--rule);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--paper);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ff5a5a, #d90f0f 55%, #8a0a10);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ff8080, #ff2a2a 55%, #b3121a);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: #ff2a2a;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--paper);
+}
+
+/* barras dentro de caixas (cartão da estrada, janelas, teclado): mais finas */
+.career-card::-webkit-scrollbar,
+.kb-scroll::-webkit-scrollbar,
+.pdialog::-webkit-scrollbar,
+.payflow-log::-webkit-scrollbar,
+.cv-sheet::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.career-card::-webkit-scrollbar-track,
+.kb-scroll::-webkit-scrollbar-track,
+.pdialog::-webkit-scrollbar-track,
+.payflow-log::-webkit-scrollbar-track,
+.cv-sheet::-webkit-scrollbar-track {
+  background: transparent;
+  border: 0;
+}
+
+.career-card::-webkit-scrollbar-thumb,
+.kb-scroll::-webkit-scrollbar-thumb,
+.pdialog::-webkit-scrollbar-thumb,
+.payflow-log::-webkit-scrollbar-thumb,
+.cv-sheet::-webkit-scrollbar-thumb {
+  border-width: 2px;
+  border-color: transparent;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: #d90f0f var(--paper);
+  }
+
+  .career-card,
+  .kb-scroll,
+  .pdialog,
+  .payflow-log,
+  .cv-sheet {
+    scrollbar-width: thin;
+    scrollbar-color: #d90f0f transparent;
+  }
 }

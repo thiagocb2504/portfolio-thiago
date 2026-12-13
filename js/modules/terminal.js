@@ -216,6 +216,15 @@ const commands = {
       $('a[href$=".vcf"]')?.click();
     }
   },
+  tour: {
+    names: ['tour', 'tour'],
+    about: EN ? 'a 1-minute guided tour of the site' : 'um tour guiado de 1 minuto pelo site',
+    run: (out) => {
+      out(EN ? 'Starting the tour... (Esc stops it)' : 'Começando o tour... (Esc para)', 'muted');
+      close();
+      setTimeout(() => document.dispatchEvent(new CustomEvent('tour:start')), 300);
+    }
+  },
   hud: {
     names: ['hud', 'hud'],
     about: EN ? 'turns the engineering panel on or off' : 'liga ou desliga o painel de engenharia',
