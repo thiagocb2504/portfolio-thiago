@@ -637,10 +637,199 @@ def build_arquitetura():
     return R
 
 
+
+def build_teclado():
+    """O teclado da Stack: uma linha por categoria, legendas nas teclas (PT e EN)."""
+    import json, os
+    script = sys.argv[sys.argv.index("-P") + 1]
+    spec = json.load(open(os.path.join(os.path.dirname(script), "teclado.json"), encoding="utf-8"))
+    R = root("Keyboard", (0, 0, 0))
+    key_mat = mat("Keycap", srgb("#1c1616"), metal=0.2, rough=0.45, emit=RED, strength=0)
+    cat_mat = mat("CatKey", srgb("#3a1010"), metal=0.2, rough=0.4, emit=RED, strength=0.2)
+    legend = mat("Legend", INK, rough=0.5, emit=INK, strength=0.8)
+    cat_legend = mat("CatLegend", INK, rough=0.5, emit=INK, strength=1.2)
+    ANIM.update(keys=[], legends=[], key_mat=key_mat, legend=legend, cat_mat=cat_mat)
+
+    DEPTH, GAP, CAT_W = 0.78, 0.09, 1.8
+    widths = lambda k: max(0.86, 0.32 + 0.125 * max(len(k["pt"]), len(k["en"])))
+    row_w = [CAT_W + sum(widths(k) + GAP for k in r["keys"]) for r in spec["rows"]]
+    total_w = max(row_w)
+    total_d = len(spec["rows"]) * (DEPTH + GAP) - GAP
+    for ri, row in enumerate(spec["rows"]):
+        y = total_d / 2 - DEPTH / 2 - ri * (DEPTH + GAP)
+        x = -total_w / 2
+        items = [row] + row["keys"]
+        for ki, k in enumerate(items):
+            cat = ki == 0
+            w = CAT_W if cat else widths(k)
+            if ki == len(items) - 1:
+                w = total_w / 2 - x  # a última tecla estica até a borda: todas as linhas fecham juntas
+            cap = keep(slab(f"key-{k['id']}", w, DEPTH, 0.32, 0.09, edge=0.02), cat_mat if cat else key_mat, R)
+            cap.location = (x + w / 2, y, 0.2)
+            t = text(k["pt"], 0.18 if cat else 0.19, cat_legend if cat else legend, "mono", extrude=0.004)
+            t.location = (x + w / 2, y, 0.2 + 0.16 + 0.002)
+            t.parent = R
+            ANIM["keys"].append((k["id"], cap, w, DEPTH))
+            ANIM["legends"].append((t, k["pt"], k["en"]))
+            x += w + GAP
+
+    base = keep(slab("Base", total_w + 0.5, total_d + 0.5, 0.24, 0.22), mat("KbBase", srgb("#141010"), metal=0.6, rough=0.35), R)
+    base.location = (0, 0, -0.08)
+    rim = keep(slab("Rim", total_w + 0.56, total_d + 0.56, 0.03, 0.24, edge=0), neon(4), R)
+    rim.location = (0, 0, -0.2)
+    glow = keep(prim("plane", size=1, location=(0, 0, 0.05)), mat("UnderGlow", (0, 0, 0, 1), emit=RED, strength=0), R)
+    glow.scale = (total_w, total_d, 1)
+    ANIM["glow"] = next(n for n in glow.data.materials[0].node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    return R
+
+
+
+def build_carreira():
+    """A estrada da carreira: INSS, FI Group, CDS e visão computacional, em paradas ao longo de Y."""
+    R = root("Career", (0, 0, 0))
+    paper_m = mat("CPaper", INK, rough=0.7, emit=INK, strength=0.15)
+    line_m = mat("CLine", srgb("#8a7f78"), rough=0.7)
+    dark = mat("CDark", srgb("#1c1616"), metal=0.5, rough=0.35)
+
+    # a estrada: faixa escura, bordas em neon e tracejado no meio
+    road = keep(prim("cube", location=(0, 7.5, 0.01)), mat("Road", srgb("#100c0c"), rough=0.5), R)
+    road.scale = (0.8, 10.5, 0.01)
+    for x in (-0.8, 0.8):
+        e = keep(prim("cube", location=(x, 7.5, 0.025)), neon(8), R)
+        e.scale = (0.015, 10.5, 0.01)
+    for i in range(21):
+        d = keep(prim("cube", location=(0, -2 + i * 1.0, 0.025)), neon(3), R)
+        d.scale = (0.02, 0.22, 0.008)
+
+    def pad(x, y):
+        keep(prim("torus", major_radius=0.75, minor_radius=0.012, major_segments=96, minor_segments=8,
+                  location=(x, y, 0.02)), neon(6), R)
+
+    def paper(x, y, z, rz=0, lines=7):
+        p = keep(slab("Doc", 0.6, 0.82, 0.012, 0.02, edge=0), paper_m, R)
+        p.location = (x, y, z)
+        p.rotation_euler = (0, 0, math.radians(rz))
+        for i in range(lines):
+            ln = keep(prim("cube"), line_m, p)
+            w = 0.42 - (i % 3) * 0.07
+            ln.location = (-0.22 + w / 2, 0.28 - i * 0.08, 0.008)
+            ln.scale = (w / 2, 0.009, 0.002)
+        return p
+
+    STOPS = [(-1.8, 2.0), (1.8, 8.5), (-1.8, 15.0)]
+
+    # 1. INSS: pilha de documentos e um carimbo
+    x, y = STOPS[0]
+    pad(x, y)
+    for i in range(6):
+        paper(x, y, 0.03 + i * 0.025, rz=random.uniform(-8, 8))
+    stamp_base = keep(prim("cylinder", radius=0.2, depth=0.08, location=(x + 0.05, y - 0.05, 0.55)), neon(4), R)
+    bevel(stamp_base, 0.015)
+    keep(prim("cylinder", radius=0.07, depth=0.34, location=(x + 0.05, y - 0.05, 0.76)), dark, R)
+    keep(smooth(prim("uv_sphere", radius=0.12, location=(x + 0.05, y - 0.05, 0.98))), dark, R)
+
+    # 2. FI Group: relatório e lupa
+    x, y = STOPS[1]
+    pad(x, y)
+    rep = paper(x, y, 0.04, rz=-10, lines=9)
+    rep.scale = (1.3, 1.3, 1)
+    lens = R
+    ring = keep(prim("torus", major_radius=0.34, minor_radius=0.035, major_segments=64, minor_segments=12,
+                     location=(x - 0.1, y - 0.1, 0.5)), INK_METAL, R)
+    ring.rotation_euler = (math.radians(55), 0, math.radians(20))
+    glass = keep(prim("cylinder", radius=0.33, depth=0.02, vertices=64, location=ring.location), 
+                 mat("CLens", (1, 1, 1, 1), rough=0.02, transmission=1.0, ior=1.45), R)
+    glass.rotation_euler = ring.rotation_euler
+    handle = keep(prim("cylinder", radius=0.04, depth=0.5, location=(x + 0.25, y - 0.3, 0.22)), dark, R)
+    handle.rotation_euler = (math.radians(55), math.radians(-35), math.radians(20))
+
+    # 3. CDS: um monitor com uma IDE, e o código rola conforme a câmera chega
+    x, y = STOPS[2]
+    pad(x, y)
+    W, H = 2.1, 1.3
+    sx, sz = x + 0.1, 1.25
+    bezel = keep(slab("Monitor", W + 0.12, H + 0.12, 0.07, 0.06), dark, R)
+    bezel.rotation_euler = (math.radians(90), 0, math.radians(-8))
+    bezel.location = (sx, y, sz)
+    neck = keep(prim("cylinder", radius=0.05, depth=0.55, location=(sx, y + 0.08, 0.35)), dark, R)
+    foot = keep(slab("Foot", 0.6, 0.35, 0.03, 0.08), dark, R)
+    foot.location = (sx, y + 0.08, 0.04)
+    screen_m = mat("Screen", srgb("#0d0a0a"), rough=0.3, emit=srgb("#1a0c0c"), strength=0.6)
+    scr = keep(slab("Screen", W, H, 0.004, 0.02, edge=0), screen_m, bezel)
+    scr.location = (0, 0, 0.04)
+    # tudo o que é da tela fica preso ao monitor, no plano dele (x para a direita, y para cima)
+    def ui(name, x0, y0, w, h, m):
+        ob = keep(prim("cube"), m, bezel)
+        ob.location = (x0 + w / 2 - W / 2, H / 2 - y0 - h / 2, 0.046)
+        ob.scale = (w / 2, h / 2, 0.002)
+        return ob
+    gray = mat("IdeGray", srgb("#2a2222"), rough=0.6)
+    side_m = mat("IdeSide", srgb("#141010"), rough=0.6)
+    ui("Tabs", 0, 0, W, 0.1, side_m)
+    ui("Tab", 0.42, 0.02, 0.36, 0.08, gray)
+    ui("TabLine", 0.42, 0.09, 0.36, 0.012, neon(6))
+    ui("Side", 0, 0.1, 0.4, H - 0.1, side_m)
+    for i in range(9):
+        ui("File", 0.06 + (i % 3) * 0.04, 0.18 + i * 0.1, 0.2 - (i % 4) * 0.03, 0.025, gray)
+    palette = [mat("TokInk", INK, emit=INK, strength=0.9), neon(5), mat("TokPink", srgb("#ff8a8a"), emit=srgb("#ff8a8a"), strength=1.2),
+               mat("TokDim", srgb("#8a7f78"), emit=srgb("#8a7f78"), strength=0.6)]
+    ROWS_V, ROW_H, X0 = 15, 0.074, 0.62
+    # um "arquivo" de 64 linhas: cada linha tem recuo e de 1 a 4 palavras
+    doc = []
+    for _ in range(64):
+        indent = random.choice([0, 0, 1, 1, 2, 2, 3])
+        toks = [(random.uniform(0.06, 0.24), random.randrange(4)) for _ in range(random.choice([0, 1, 2, 2, 3, 4]))]
+        doc.append((indent, toks))
+    slots = []
+    for r in range(ROWS_V):
+        num = ui("Num", 0.46, 0.16 + r * ROW_H, 0.07, 0.022, gray)
+        toks = [ui("Tok", 0, 0.16 + r * ROW_H, 0.1, 0.026, palette[0]) for _ in range(4)]
+        slots.append((num, toks))
+    caret = ui("Caret", 0, 0, 0.012, 0.05, neon(14))
+    glow = bpy.data.lights.new("ScreenGlow", "AREA")
+    glow.energy, glow.color, glow.size = 60, (1, 0.35, 0.3), 1.6
+    gl = bpy.data.objects.new("ScreenGlow", glow)
+    bpy.context.collection.objects.link(gl)
+    gl.parent = R
+    gl.location = (sx, y - 1.0, sz)
+    gl.rotation_euler = (math.radians(90), 0, 0)
+
+    def scroll(f):
+        """Mostra o arquivo a partir da linha f: o código rola um pouco a cada quadro."""
+        for r, (num, toks) in enumerate(slots):
+            indent, words = doc[(r + f) % len(doc)]
+            yy = 0.16 + r * ROW_H
+            x = X0 + indent * 0.09
+            for k, ob in enumerate(toks):
+                if k < len(words):
+                    w, c = words[k]
+                    ob.scale = (w / 2, 0.013, 0.002)
+                    ob.location = (x + w / 2 - W / 2, H / 2 - yy - 0.013, 0.046)
+                    ob.active_material = palette[c]
+                    x += w + 0.04
+                else:
+                    ob.scale = (0.0001, 0.0001, 0.0001)
+        # o cursor pisca no fim da última linha visível
+        caret.location = (min(x, W - 0.1) + 0.02 - W / 2, H / 2 - (0.16 + (ROWS_V - 1) * ROW_H) - 0.02, 0.046)
+        caret.scale = (0.006, 0.025, 0.002) if f % 4 < 2 else (0.0001, 0.0001, 0.0001)
+    ANIM["scroll"] = scroll
+
+    # luz em cada parada
+    for i, (sx, sy) in enumerate(STOPS):
+        d = bpy.data.lights.new(f"Stop{i}", "POINT")
+        d.energy, d.color, d.shadow_soft_size = 90, (1, 0.25, 0.2), 0.6
+        o = bpy.data.objects.new(f"Stop{i}", d)
+        bpy.context.collection.objects.link(o)
+        o.parent = R
+        o.location = (sx * 0.7, sy - 1.2, 2.2)
+    ANIM["stops"] = STOPS
+    return R
+
+
 BUILDERS = {
     "vinivinhos": build_vinivinhos, "doces": build_doces, "pagamentos": build_pagamentos,
     "cadastro": build_cadastro, "cifra": build_cifra, "calculadora": build_calculadora,
-    "campo": build_campo, "banco": build_banco, "cofre": build_cofre, "mina": build_mina, "arquitetura": build_arquitetura,
+    "campo": build_campo, "banco": build_banco, "cofre": build_cofre, "mina": build_mina, "arquitetura": build_arquitetura, "teclado": build_teclado, "carreira": build_carreira,
 }
 
 # ---------------------------------------------------------------- cena comum
@@ -672,13 +861,14 @@ for ob in PARTS:
         lo = Vector(map(min, lo, w))
         hi = Vector(map(max, hi, w))
 size, center = hi - lo, (hi + lo) / 2
-k = min(3.6 / size.x, 2.5 / size.z)
+k = 1.0 if PROJECT == "carreira" else min(3.6 / size.x, 2.5 / size.z)
 pivot = bpy.data.objects.new("Pivot", None)
 bpy.context.collection.objects.link(pivot)
 obj_root.parent = pivot
-obj_root.location = obj_root.location - center
+if PROJECT != "carreira":  # a estrada fica no lugar em que foi montada
+    obj_root.location = obj_root.location - center
 pivot.scale = (k, k, k)
-pivot.location = (0, 0, 1.7)
+pivot.location = (0, 0, 0 if PROJECT == "carreira" else 1.7)
 print(f"{PROJECT}: tamanho {tuple(round(v, 2) for v in size)} escala {k:.2f}")
 
 # luzes de contorno vermelhas só no objeto (light linking): o chão fica limpo
@@ -736,6 +926,193 @@ def shot(path, yaw, pitch):
     bpy.ops.render.render(write_still=True)
 
 
+# ---------------------------------------------------------------- ações da órbita
+# Um gesto curto de cada objeto ao ser clicado, em ACTION_FRAMES quadros vistos de frente.
+# As peças são achadas pelo nome ou pelo material, e cada gesto parte da pose da imagem de
+# frente: o quadro 0 é igual à capa estática.
+ACTION_FRAMES = 20
+
+
+def parts_by(test):
+    return [ob for ob in PARTS if test(ob)]
+
+
+def mat_name(ob):
+    return ob.data.materials[0].name if getattr(ob.data, "materials", None) and len(ob.data.materials) else ""
+
+
+def rotator(objs, center, axis):
+    """Gira objetos (no espaço do objeto raiz) em volta de um ponto e eixo."""
+    orig = {ob: (ob.location.copy(), ob.rotation_euler.copy()) for ob in objs}
+    c = Vector(center)
+
+    def apply(deg):
+        m = Matrix.Rotation(math.radians(deg), 4, axis)
+        for ob, (loc, rot) in orig.items():
+            ob.location = (m @ (loc - c)) + c
+            ob.rotation_euler = (m @ rot.to_matrix().to_4x4()).to_euler()
+    return apply
+
+
+def emission(material_prefix):
+    # só os materiais das peças do objeto: a linha neon do chão fica de fora
+    mats = {m for ob in PARTS for m in getattr(ob.data, "materials", []) or [] if m and m.name.startswith(material_prefix)}
+    nodes = [next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED") for m in mats]
+    base = [n.inputs["Emission Strength"].default_value for n in nodes]
+
+    def apply(k):
+        for n, b in zip(nodes, base):
+            n.inputs["Emission Strength"].default_value = b * k
+    return apply
+
+
+def bounce(f, start, end, height=1.0):
+    """0 fora do intervalo; um arco de 0 a 1 e de volta dentro dele."""
+    if f <= start or f >= end:
+        return 0.0
+    t = (f - start) / (end - start)
+    return math.sin(math.pi * t) * height
+
+
+def action_setup(project):
+    """Devolve uma função f -> None que posiciona tudo no quadro f."""
+    if project == "vinivinhos":
+        wine = parts_by(lambda o: o.name.startswith("WineLiquid"))[0]
+        z0 = wine.location.z
+        bottle = parts_by(lambda o: o.name.startswith(("Bottle", "Foil", "Label", "Stripe")))
+        tilt = rotator(bottle, (-0.62, 0.25, 1.45), "Y")
+        # o filete de vinho que cai do gargalo enquanto a taça enche
+        stream = keep(prim("cylinder", radius=0.022, depth=1, vertices=16, location=(0.55, 0.0, 1.8)),
+                      wine.data.materials[0], obj_root)
+        stream.scale.z = 0.001
+        def act(f):
+            # um gole, e a garrafa se inclina sobre a taça e serve de novo
+            a = keyed(f, [(3, 0), (7, 80), (14, 80), (18, 0)])
+            tilt(a)
+            lift = a / 80
+            for ob in bottle:
+                ob.location += Vector((-0.26 * lift, 0, 0.6 * lift))
+            s = keyed(f, [(0, 1), (3, 0.15), (8, 0.15), (14, 1)])
+            wine.scale.z = max(0.02, s)
+            wine.location.z = z0 + 1.08 * (1 - wine.scale.z)
+            top, bottom = 2.28, 1.08 + 0.42 * wine.scale.z
+            pouring = 8 <= f <= 14
+            stream.scale.z = (top - bottom) if pouring else 0.001
+            stream.location.z = (top + bottom) / 2
+        return act
+
+    if project == "doces":
+        ball = parts_by(lambda o: o.name == "Ball2")[0]
+        z0, r0 = ball.location.z, ball.rotation_euler.z
+        def act(f):
+            up = bounce(f, 1, 15, 0.75)
+            ball.location.z = z0 + up
+            ball.rotation_euler.z = r0 + math.radians(keyed(f, [(1, 0), (15, 360)]))
+            squash = bounce(f, 14, 19, 0.18)
+            ball.scale = (1 + squash * 0.6, 1 + squash * 0.6, 1 - squash)
+        return act
+
+    if project == "pagamentos":
+        root_ob = obj_root
+        rx0 = root_ob.rotation_euler.x
+        arcs = parts_by(lambda o: o.name.startswith("Arc"))
+        arc_nodes = [next(n for n in a.data.materials[0].node_tree.nodes if n.type == "BSDF_PRINCIPLED") for a in arcs]
+        # um "check" em neon que aparece quando o pagamento é aprovado
+        cu = bpy.data.curves.new("check", "CURVE")
+        cu.dimensions = "3D"
+        cu.bevel_depth = 0.035
+        sp = cu.splines.new("POLY")
+        sp.points.add(2)
+        for i, (x, y) in enumerate(((-0.28, 0.0), (-0.08, -0.22), (0.34, 0.28))):
+            sp.points[i].co = (x, y, 0, 1)
+        check = bpy.data.objects.new("Check", cu)
+        bpy.context.collection.objects.link(check)
+        check_mat = neon(0)
+        check.data.materials.append(check_mat)
+        check.parent = root_ob
+        check.location = (2.05, 0.35, 0.05)
+        check_node = next(n for n in check_mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        def act(f):
+            root_ob.rotation_euler.x = rx0 + math.radians(bounce(f, 1, 9, 14))
+            for i, n in enumerate(arc_nodes):
+                n.inputs["Emission Strength"].default_value = 25 * (1 + 3 * bounce(f, 2 + i * 2, 8 + i * 2))
+            check_node.inputs["Emission Strength"].default_value = keyed(f, [(9, 0), (13, 30)])
+            check.scale = [keyed(f, [(9, 0.01), (13, 1)])] * 3
+        return act
+
+    if project == "cadastro":
+        braces = parts_by(lambda o: o.type == "FONT" and o.data.body in "{}")
+        orig = {b: b.location.x for b in braces}
+        ring = parts_by(lambda o: o.name.startswith("Torus"))
+        glow = emission("Neon")
+        def act(f):
+            k = bounce(f, 1, 13, 0.32)
+            for b in braces:
+                b.location.x = orig[b] + (k if orig[b] > 0 else -k)
+            for r in ring:
+                r.scale = [1 + bounce(f, 3, 17, 0.14)] * 3
+            glow(1 + bounce(f, 2, 18, 1.6))
+        return act
+
+    if project == "cifra":
+        inner = parts_by(lambda o: (o.type == "FONT" and Vector(o.location[:2]).length < 0.8)
+                         or o.name.startswith(("Inner", "Hub")))
+        turn = rotator(inner, (0, 0, 0), "Z")
+        def act(f):
+            # o disco de dentro anda 3 letras e volta: a chave da cifra
+            turn(keyed(f, [(1, 0), (9, -3 * 360 / 26), (13, -3 * 360 / 26), (19, 0)]))
+        return act
+
+    if project == "calculadora":
+        disp = parts_by(lambda o: o.type == "FONT" and o.data.body == "120,5")[0]
+        presses = [(1, "AC", "0"), (4, "1", "1"), (7, "2", "12"), (10, "0", "120"), (13, ",", "120,"), (16, "5", "120,5")]
+        keys = {}
+        for _, lab, _ in presses:
+            keys[lab] = parts_by(lambda o, lab=lab: o.name.startswith(f"Key{lab}") and o.type == "MESH") + \
+                parts_by(lambda o, lab=lab: o.type == "FONT" and o.data.body == lab)
+        orig = {ob: ob.location.z for objs in keys.values() for ob in objs}
+        def act(f):
+            body = "120,5"
+            for start, lab, shown in presses:
+                down = 1 if start <= f < start + 2 else 0
+                for ob in keys[lab]:
+                    ob.location.z = orig[ob] - 0.03 * down
+                if f >= start:
+                    body = shown
+            disp.data.body = body
+        return act
+
+    if project == "campo":
+        mine = parts_by(lambda o: mat_name(o).startswith(("Mine", "Spike")))
+        orig = {ob: ob.location.copy() for ob in mine}
+        flag = parts_by(lambda o: o.name.startswith("Flag"))
+        frot = {ob: ob.rotation_euler.z for ob in flag}
+        boom = emission("TileBoom")
+        def act(f):
+            shake = bounce(f, 1, 14, 1)
+            for ob, p in orig.items():
+                ob.location = p + Vector((math.sin(f * 2.7) * 0.03 * shake, 0, math.sin(f * 3.9) * 0.02 * shake))
+            boom(1 + 5 * abs(math.sin(f * 1.3)) * shake)
+            for ob, r in frot.items():
+                ob.rotation_euler.z = r + math.radians(math.sin(f * 0.9) * 18)
+        return act
+
+    if project == "banco":
+        dial = parts_by(lambda o: mat_name(o).startswith(("Dial", "Tick", "Knob")))
+        dial_turn = rotator(dial, (-0.2, 0, 0.12), "Y")
+        handle = parts_by(lambda o: mat_name(o).startswith("InkMetal")
+                          and Vector((o.location.x - 0.42, o.location.z + 0.18)).length < 0.4)
+        handle_turn = rotator(handle, (0.42, 0, -0.18), "Y")
+        glow = emission("Neon")
+        def act(f):
+            dial_turn(keyed(f, [(0, 0), (6, 300), (10, 140), (14, 240)]))
+            handle_turn(keyed(f, [(13, 0), (18, -90)]))
+            glow(1 + bounce(f, 14, 20, 2.5))
+        return act
+
+    raise SystemExit(f"sem ação para {project}")
+
+
 sep = "\\" if "\\" in OUT else "/"
 
 
@@ -751,7 +1128,94 @@ def keyed(f, keys):
     return keys[-1][1]
 
 
-if PROJECT == "arquitetura":
+if PROJECT == "carreira":
+    # a câmera anda pela estrada e para de frente para cada parada
+    line.hide_render = True
+    stops = ANIM["stops"]
+    CAREER_FRAMES = 48
+    holds = [8, 24, 40]  # quadro em que a câmera chega em cada parada
+    kx, ky = [(0, 0.0)], [(0, stops[0][1] - 3.0)]
+    for (sx, sy), f in zip(stops, holds):
+        kx += [(f - 2, sx * 0.55), (f + 2, sx * 0.55)]
+        ky += [(f - 2, sy), (f + 2, sy)]
+    cam_d.lens = 32
+    cam_d.dof.use_dof = True
+    cam_d.dof.aperture_fstop = 3.2
+    scene.render.resolution_x, scene.render.resolution_y = 960, 540
+    scene.cycles.samples = 48 if not PREVIEW else 64
+    for f in ([0, 8, 24, 40, 47] if PREVIEW else range(CAREER_FRAMES)):
+        ANIM["scroll"](f)
+        tx, ty = keyed(f, kx), keyed(f, ky)
+        target = Vector((tx, ty, 0.7))
+        cam.location = Vector((tx * -0.35, ty - 4.2, 1.9))
+        cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
+        cam_d.dof.focus_distance = (target - cam.location).length
+        scene.render.filepath = f"{OUT}{sep}carreira{sep}f_{f:02d}.png"
+        bpy.ops.render.render(write_still=True)
+elif "acao" in ARGS[4:]:
+    act = action_setup(PROJECT)
+    scene.render.resolution_x, scene.render.resolution_y = FRAME_W, FRAME_H
+    for f in ([0, 5, 10, 16] if PREVIEW else range(ACTION_FRAMES)):
+        act(f)
+        shot(f"{OUT}{sep}{PROJECT}-acao{sep}f_{f:02d}.png", 0, 0)
+elif PROJECT == "teclado":
+    # vista de cima levemente inclinada, câmera ortográfica girada só no eixo X: o topo de cada
+    # tecla vira um retângulo exato na imagem, e a página acende tecla por tecla recortando a versão acesa
+    import json
+    from bpy_extras.object_utils import world_to_camera_view
+    floor.hide_render = True
+    line.hide_render = True
+    bpy.context.view_layer.update()
+    lo, hi = Vector((1e9,) * 3), Vector((-1e9,) * 3)
+    for ob in PARTS:
+        for c in ob.bound_box:
+            wpt = ob.matrix_world @ Vector(c)
+            lo = Vector(map(min, lo, wpt))
+            hi = Vector(map(max, hi, wpt))
+    center = (lo + hi) / 2
+    tilt = math.radians(26)
+    cam_d.type = "ORTHO"
+    cam_d.dof.use_dof = False
+    view = Vector((0, math.sin(tilt), -math.cos(tilt)))
+    cam.rotation_euler = (tilt, 0, 0)
+    cam.location = center - view * 20
+    proj_w = hi.x - lo.x
+    proj_h = (hi.y - lo.y) * math.cos(tilt) + (hi.z - lo.z) * math.sin(tilt)
+    cam_d.ortho_scale = proj_w * 1.05
+    scene.render.resolution_x = 1600
+    scene.render.resolution_y = int(1600 * proj_h * 1.12 / (proj_w * 1.05))
+    bpy.context.view_layer.update()
+
+    rects = {}
+    for kid, cap, w, d in ANIM["keys"]:
+        pts = [world_to_camera_view(scene, cam, cap.matrix_world @ Vector((sx * w / 2, sy * d / 2, 0.16)))
+               for sx in (-1, 1) for sy in (-1, 1)]
+        x0, x1 = min(p.x for p in pts), max(p.x for p in pts)
+        y0, y1 = min(p.y for p in pts), max(p.y for p in pts)
+        rects[kid] = [round(x0, 4), round(1 - y1, 4), round(x1 - x0, 4), round(y1 - y0, 4)]
+    with open(f"{OUT}{sep}teclado{sep}teclado-rects.json", "w") as fh:
+        json.dump({"width": scene.render.resolution_x, "height": scene.render.resolution_y, "keys": rects}, fh)
+
+    def look(lit):
+        set_ = lambda b, k, v: b.inputs[k].__setattr__("default_value", v)
+        kb = next(n for n in ANIM["key_mat"].node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        lb = next(n for n in ANIM["legend"].node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        cb = next(n for n in ANIM["cat_mat"].node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        set_(kb, "Emission Strength", 0.55 if lit else 0)
+        set_(lb, "Emission Color", (1, 1, 1, 1) if lit else INK)
+        set_(lb, "Emission Strength", 4 if lit else 0.8)
+        set_(cb, "Emission Strength", 1.1 if lit else 0.2)
+
+    for lang in ("pt", "en"):
+        for t, pt, en in ANIM["legends"]:
+            t.data.body = pt if lang == "pt" else en
+        for lit in (False, True):
+            look(lit)
+            scene.render.filepath = f"{OUT}{sep}teclado{sep}teclado-{lang}-{'aceso' if lit else 'apagado'}.png"
+            bpy.ops.render.render(write_still=True)
+        if PREVIEW:
+            break
+elif PROJECT == "arquitetura":
     # vista isométrica sem chão; 36 quadros: a requisição desce e acende cada camada
     floor.hide_render = True
     line.hide_render = True

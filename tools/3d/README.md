@@ -60,6 +60,14 @@ Acrescente `preview` no fim do comando do Blender para renderizar só o quadro d
   gira, a manivela vira e a porta abre. Na página, `js/modules/vault.js` escolhe o quadro pela rolagem.
 - **Arquitetura** (`arquitetura`): as camadas do Cadastro em vista isométrica; em 36 quadros, a requisição
   `POST /usuario` desce do controller ao banco H2 e acende cada camada. `js/modules/layers.js` liga à rolagem da janela.
+- **Teclado** (`teclado`): a Stack como teclado, a partir de `teclado.json`. Sai em duas versões, apagada e acesa,
+  em PT e EN, com câmera ortográfica girada só no eixo X: o topo de cada tecla vira um retângulo exato na imagem, e a
+  posição de cada um vai para `assets/stack/teclado.json`. A página acende uma tecla mostrando o recorte dela na versão acesa.
+- **Gestos da órbita** (`<projeto> ... acao`): 20 quadros de frente de cada objeto fazendo uma ação curta (o cofre gira o
+  segredo, a garrafa serve a taça, o cartão é aprovado, a calculadora digita...). O quadro 0 é igual à capa.
+- **Carreira** (`carreira`): a estrada com as três paradas (INSS, FI Group e CDS, com uma IDE cujo código rola a cada
+  quadro); 48 quadros da câmera andando por ela. `js/modules/career.js` liga à rolagem da Experiência.
+- `render-acoes.sh` renderiza os gestos e a estrada de uma vez (uns 40 minutos na CPU).
 - **Mina** (`mina`): a mina do campo minado com fundo transparente, que vira o 0 da página 404
   (`assets/img/mina.webp`, recortada depois do render).
 - **Vitrine**: depois das sprites prontas,

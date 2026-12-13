@@ -1,0 +1,69 @@
+{
+  "_sobre": "Teclas do teclado 3D da Stack. O render.py desenha uma linha por categoria; a 1ª tecla de cada linha é a categoria. As mesmas ids estão no index.html (data-key) com o 'onde usei' (data-used).",
+  "rows": [
+    {
+      "id": "cat-backend", "pt": "Back-end", "en": "Back-end",
+      "keys": [
+        { "id": "java", "pt": "Java", "en": "Java" },
+        { "id": "spring-boot", "pt": "Spring Boot", "en": "Spring Boot" },
+        { "id": "jpa", "pt": "JPA", "en": "JPA" },
+        { "id": "python", "pt": "Python", "en": "Python" },
+        { "id": "apis-rest", "pt": "REST", "en": "REST" },
+        { "id": "maven", "pt": "Maven", "en": "Maven" },
+        { "id": "c", "pt": "C", "en": "C" }
+      ]
+    },
+    {
+      "id": "cat-frontend", "pt": "Front-end", "en": "Front-end",
+      "keys": [
+        { "id": "react", "pt": "React", "en": "React" },
+        { "id": "typescript", "pt": "TS", "en": "TS" },
+        { "id": "javascript", "pt": "JS", "en": "JS" },
+        { "id": "angular", "pt": "Angular", "en": "Angular" },
+        { "id": "html-css", "pt": "HTML/CSS", "en": "HTML/CSS" },
+        { "id": "swing", "pt": "Swing", "en": "Swing" }
+      ]
+    },
+    {
+      "id": "cat-dados", "pt": "Dados", "en": "Data",
+      "keys": [
+        { "id": "sql", "pt": "SQL", "en": "SQL" },
+        { "id": "postgresql", "pt": "Postgres", "en": "Postgres" },
+        { "id": "mysql", "pt": "MySQL", "en": "MySQL" },
+        { "id": "mongodb", "pt": "MongoDB", "en": "MongoDB" },
+        { "id": "h2", "pt": "H2", "en": "H2" }
+      ]
+    },
+    {
+      "id": "cat-ferramentas", "pt": "Ferramentas", "en": "Tools",
+      "keys": [
+        { "id": "git", "pt": "Git", "en": "Git" },
+        { "id": "docker", "pt": "Docker", "en": "Docker" },
+        { "id": "linux", "pt": "Linux", "en": "Linux" },
+        { "id": "postman", "pt": "Postman", "en": "Postman" },
+        { "id": "ide", "pt": "IDE", "en": "IDE" },
+        { "id": "claude-code", "pt": "Claude", "en": "Claude" }
+      ]
+    },
+    {
+      "id": "cat-ia", "pt": "IA e visão", "en": "AI & vision",
+      "keys": [
+        { "id": "flutter", "pt": "Flutter", "en": "Flutter" },
+        { "id": "onnx", "pt": "ONNX", "en": "ONNX" },
+        { "id": "opencv", "pt": "OpenCV", "en": "OpenCV" },
+        { "id": "numpy", "pt": "NumPy", "en": "NumPy" },
+        { "id": "rtmpose", "pt": "RTMPose", "en": "RTMPose" }
+      ]
+    },
+    {
+      "id": "cat-metodo", "pt": "Método", "en": "Method",
+      "keys": [
+        { "id": "scrum", "pt": "Scrum", "en": "Scrum" },
+        { "id": "code-review", "pt": "Review", "en": "Review" },
+        { "id": "testes-integracao", "pt": "Testes", "en": "Tests" },
+        { "id": "testes-seguranca", "pt": "Segurança", "en": "Security" },
+        { "id": "documentacao", "pt": "Docs", "en": "Docs" }
+      ]
+    }
+  ]
+}

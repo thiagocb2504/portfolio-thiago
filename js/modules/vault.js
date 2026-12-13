@@ -37,6 +37,8 @@ if (section && stage && !reduced) {
   function update() {
     raf = 0;
     const r = section.getBoundingClientRect();
+    if (r.bottom < -600 || r.top > window.innerHeight + 600) return;
+    scrub.load();
     const travel = r.height - window.innerHeight;
     const p = travel > 0 ? -r.top / travel : 0;
     // a porta termina de abrir aos 85% da seção; o resto da rolagem fica com o cofre aberto
@@ -52,17 +54,9 @@ if (section && stage && !reduced) {
     if (!raf) raf = requestAnimationFrame(update);
   };
 
-  // só escuta a rolagem com a seção perto da tela; a sprite baixa um pouco antes
-  const io = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) {
-      scrub.load();
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll);
-      onScroll();
-    } else {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    }
-  }, { rootMargin: '600px 0px' });
-  io.observe(section);
+  // ouve a rolagem sempre (no máximo um cálculo por quadro): abrir a página direto num
+  // link (#contato, por exemplo) nem sempre dispara um IntersectionObserver a tempo
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
 }

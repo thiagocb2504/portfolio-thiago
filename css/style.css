@@ -806,11 +806,133 @@ strong {
   color: var(--ink) !important;
 }
 
+/* etiquetas do topo: sem JavaScript, uma lista com cada área e seu detalhe */
+.intro-tags {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+  list-style: none;
+}
+
+.intro-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: .875rem;
+  transition: border-color .2s, color .2s, box-shadow .3s, background-color .2s;
+}
+
+.intro-tag:hover,
+.intro-tag:focus-visible {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+/* o projeto novo ganha um selo */
+.intro-tag--new::after {
+  content: "novo";
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-strong);
+  color: #fff;
+  font-size: .6875rem;
+  letter-spacing: .04em;
+}
+
+html[lang="en"] .intro-tag--new::after {
+  content: "new";
+}
+
+.intro-tag-detail {
+  margin-top: 8px;
+}
+
+/* com JavaScript: as etiquetas numa linha e um detalhe por vez, sempre embaixo delas */
+.intro-tags.is-interactive {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.intro-tags.is-interactive > li {
+  display: contents;
+}
+
+.intro-tags.is-interactive .intro-tag-detail {
+  display: none;
+  order: 1;
+  flex-basis: 100%;
+  min-height: 3.2em;
+  margin-top: 4px;
+  padding-left: 14px;
+  border-left: 2px solid var(--accent);
+  animation: fade-in .3s ease;
+}
+
+.intro-tags.is-interactive .is-active .intro-tag-detail {
+  display: block;
+}
+
+.intro-tags.is-interactive .is-active .intro-tag {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+  box-shadow: var(--glow-box);
+}
+
+/* o texto completo fica guardado, a um clique */
+.intro-more {
+  margin-top: 20px;
+}
+
+.intro-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-3);
+  font-size: .8125rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.intro-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.intro-more summary::before {
+  content: "+";
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition: transform .3s var(--ease);
+}
+
+.intro-more[open] summary::before {
+  transform: rotate(45deg);
+}
+
+.intro-more summary:hover {
+  color: var(--ink);
+}
+
+.intro-more p {
+  margin-top: 14px;
+  animation: fade-in .3s ease;
+}
+
 .intro-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 36px;
+  margin-top: 32px;
 }
 
 .now {
@@ -821,7 +943,7 @@ strong {
 
 .now dl {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 32px;
 }
 
@@ -1153,6 +1275,48 @@ strong {
   margin-top: 14px;
   display: grid;
   gap: 6px;
+}
+
+/* atividades além das principais, a um clique (mesmo desenho do "Mais sobre mim") */
+.ledger-more {
+  margin-top: 12px;
+}
+
+.ledger-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-3);
+  font-size: .8125rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.ledger-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.ledger-more summary::before {
+  content: "+";
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition: transform .3s var(--ease);
+}
+
+.ledger-more[open] summary::before {
+  transform: rotate(45deg);
+}
+
+.ledger-more summary:hover {
+  color: var(--ink);
+}
+
+.ledger-more .ticks {
+  animation: fade-in .3s ease;
 }
 
 .ticks li {
@@ -2384,6 +2548,855 @@ html:has(.pdialog[open]) {
 
 /* janela do certificado ampliado */
 /* =========================
+   CURSOR NEON
+========================= */
+
+.cursor-dot,
+.cursor-ring,
+.cursor-trail {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+
+.has-neon-cursor .cursor-dot,
+.has-neon-cursor .cursor-ring,
+.has-neon-cursor .cursor-trail {
+  opacity: 1;
+}
+
+/* com o cursor neon visível, o do sistema some (menos em campos de texto) */
+.has-neon-cursor,
+.has-neon-cursor * {
+  cursor: none !important;
+}
+
+.has-neon-cursor :is(input, textarea, select, [contenteditable="true"]) {
+  cursor: auto !important;
+}
+
+.cursor-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px #fff, 0 0 12px var(--neon), 0 0 22px var(--neon);
+}
+
+.cursor-ring {
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(255, 59, 59, .75);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(255, 0, 0, .35), inset 0 0 8px rgba(255, 0, 0, .25);
+  transition: opacity .2s ease, border-color .2s, background-color .2s;
+}
+
+.cursor-ring.is-magnetic {
+  border-color: var(--neon);
+  background: rgba(255, 0, 0, .08);
+}
+
+.cursor-ring.is-down {
+  background: rgba(255, 0, 0, .2);
+}
+
+.cursor-trail {
+  width: 100vw;
+  height: 100vh;
+}
+
+
+/* =========================
+   MAPA DA PÁGINA (PLACA DE CIRCUITO)
+========================= */
+
+.board {
+  display: none;
+}
+
+/* só em telas largas, onde sobra margem ao lado do conteúdo */
+@media (min-width: 1360px) {
+  .board {
+    position: fixed;
+    right: 22px;
+    top: 50%;
+    z-index: 40;
+    display: block;
+    transform: translateY(-50%);
+  }
+}
+
+.board::before,
+.board-fill {
+  content: "";
+  position: absolute;
+  right: 6px;
+  top: 7px;
+  bottom: 7px;
+  width: 1px;
+  background: var(--rule);
+}
+
+.board-fill {
+  background: var(--neon);
+  box-shadow: 0 0 8px var(--neon);
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform .15s linear;
+}
+
+.board ol {
+  position: relative;
+  display: grid;
+  gap: 22px;
+  list-style: none;
+}
+
+.board-chip {
+  position: relative;
+  display: block;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  background: var(--paper);
+  transition: background-color .2s, box-shadow .2s;
+}
+
+/* os "pinos" do chip */
+.board-chip::before,
+.board-chip::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  width: 4px;
+  height: 5px;
+  border-top: 1px solid var(--accent);
+  border-bottom: 1px solid var(--accent);
+}
+
+.board-chip::before { left: -5px; }
+.board-chip::after { right: -5px; }
+
+.board-chip.is-current,
+.board-chip:hover,
+.board-chip:focus-visible {
+  background: var(--neon);
+  box-shadow: 0 0 10px var(--neon), 0 0 22px rgba(255, 0, 0, .5);
+}
+
+.board-name {
+  position: absolute;
+  right: calc(100% + 14px);
+  top: 50%;
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 40, 40, .5);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  color: var(--ink);
+  font-size: .6875rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(6px, -50%);
+  transition: opacity .2s, transform .2s var(--ease);
+  pointer-events: none;
+}
+
+.board-chip:hover .board-name,
+.board-chip:focus-visible .board-name {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+
+/* =========================
+   FORMAÇÃO EM NÚMEROS
+========================= */
+
+/* semestres: os cursados acesos, o atual pulsando */
+.semesters {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-top: 18px;
+  list-style: none;
+}
+
+.semesters li {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  color: var(--ink-3);
+  font-size: .8125rem;
+}
+
+.semesters li + li {
+  margin-left: 28px;
+}
+
+.semesters li + li::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 28px;
+  height: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--neon);
+}
+
+.semesters .is-done {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.semesters .is-now {
+  border-color: var(--neon);
+  background: var(--accent-strong);
+  color: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 0, 0, .15), 0 0 20px rgba(255, 0, 0, .6);
+  animation: semester-pulse 2s ease-in-out infinite;
+}
+
+.semesters small {
+  position: absolute;
+  top: calc(100% + 6px);
+  color: var(--accent);
+  font-size: .6875rem;
+  white-space: nowrap;
+}
+
+@keyframes semester-pulse {
+  50% { box-shadow: 0 0 0 8px rgba(255, 0, 0, .06), 0 0 28px rgba(255, 0, 0, .8); }
+}
+
+/* horas de cursos: um pedaço da barra por curso */
+.hours {
+  margin: 18px 0 8px;
+}
+
+.hours-track {
+  display: flex;
+  gap: 3px;
+  height: 18px;
+}
+
+.hours-seg {
+  flex-basis: 0;
+  min-width: 6px;
+  border-radius: 4px;
+  background: rgba(255, 40, 40, calc(.25 + var(--shade, 1) * .55));
+  transition: background-color .2s, box-shadow .2s, transform .2s var(--ease);
+}
+
+.hours-seg.is-on,
+.hours-seg:hover,
+.hours-seg:focus-visible {
+  background: var(--neon);
+  box-shadow: 0 0 14px var(--neon);
+  transform: scaleY(1.25);
+}
+
+.hours-label {
+  margin-top: 12px;
+  min-height: 1.5em;
+  color: var(--ink-2);
+}
+
+.hours-label b {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-weight: 500;
+  text-shadow: var(--glow);
+}
+
+.courses-more {
+  margin-top: 14px;
+}
+
+.courses-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-3);
+  font-size: .8125rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.courses-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.courses-more summary::before {
+  content: "+";
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition: transform .3s var(--ease);
+}
+
+.courses-more[open] summary::before {
+  transform: rotate(45deg);
+}
+
+.courses-more table {
+  margin-top: 14px;
+  animation: fade-in .3s ease;
+}
+
+/* com JavaScript a tabela abre sozinha na rolagem: some o "Ver os 7 cursos" e as linhas
+   entram uma a uma */
+.courses.is-auto .courses-more summary {
+  display: none;
+}
+
+.courses.is-auto .courses-more table {
+  margin-top: 6px;
+  animation: none;
+}
+
+.courses.is-auto tbody tr {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .45s var(--ease), transform .45s var(--ease), background-color .2s;
+  transition-delay: calc(var(--i, 0) * 70ms), calc(var(--i, 0) * 70ms), 0s;
+}
+
+.courses.is-revealed tbody tr {
+  opacity: 1;
+  transform: none;
+}
+
+.courses tbody tr.is-on {
+  background: var(--accent-soft);
+}
+
+.courses tbody tr.is-on td:first-child {
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .courses.is-auto tbody tr {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .semesters .is-now {
+    animation: none;
+  }
+}
+
+
+/* =========================
+   JANELA DE PROJETO: RESUMO, OBJETO 3D E ABAS
+========================= */
+
+.pd-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px 24px;
+  margin-bottom: 8px;
+}
+
+.pd-head-text .kicker {
+  margin-bottom: 6px;
+}
+
+.pd-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+  list-style: none;
+}
+
+.pd-summary li {
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: .75rem;
+}
+
+.pd-summary li.is-accent {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* o objeto 3D do projeto: arrastar gira */
+.pd3d {
+  position: relative;
+  width: clamp(180px, 26vw, 280px);
+  aspect-ratio: 640 / 337;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 60%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 60%, transparent 100%);
+}
+
+.pd3d.is-dragging {
+  cursor: grabbing;
+}
+
+.pd3d:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pd3d-sprite {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  transform: scale(1.3);
+}
+
+.pd3d-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  color: var(--ink-3);
+  font-size: .6875rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* estudo de caso em abas */
+.case.has-tabs {
+  display: block;
+}
+
+.case-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.case-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--ink-3);
+  font-size: .8125rem;
+  transition: color .2s, border-color .2s, background-color .2s;
+}
+
+.case-tab span {
+  color: var(--accent);
+}
+
+.case-tab:hover {
+  color: var(--ink);
+}
+
+.case-tab[aria-selected="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.case.has-tabs .case-step {
+  animation: fade-in .25s ease;
+}
+
+/* o título de cada parte virou a aba; o painel fechado some de vez */
+.case.has-tabs .case-label,
+.case.has-tabs .case-step[hidden] {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .pd-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pd3d {
+    justify-self: center;
+    width: min(100%, 300px);
+  }
+}
+
+
+/* =========================
+   STACK COMO TECLADO 3D
+========================= */
+
+/* com o teclado montado, as listas saem de cena (continuam no HTML como fonte) */
+#stack.has-kb .stack-grid {
+  display: none;
+}
+
+.kb {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px clamp(24px, 4vw, 48px);
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+
+.kb[hidden] {
+  display: none;
+}
+
+.kb-stage {
+  position: relative;
+}
+
+.kb-base {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.kb-key {
+  position: absolute;
+  padding: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.kb-key:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* o recorte da versão acesa: aparece quando a tecla acende */
+.kb-lit {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity .18s ease;
+  pointer-events: none;
+}
+
+.kb-key.is-on .kb-lit {
+  opacity: 1;
+}
+
+.kb-key.is-on {
+  box-shadow: 0 0 22px -4px rgba(255, 0, 0, .7);
+}
+
+.kb-panel {
+  min-height: 220px;
+  padding: 20px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--paper-2);
+}
+
+.kb-panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kb-hint {
+  color: var(--ink-3);
+  font-size: .75rem;
+}
+
+.kb-sound {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--ink-3);
+  font-size: .75rem;
+  transition: border-color .2s, color .2s, background-color .2s;
+}
+
+.kb-sound .kb-sound-wave {
+  opacity: .25;
+}
+
+.kb-sound[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.kb-sound[aria-pressed="true"] .kb-sound-wave {
+  opacity: 1;
+}
+
+.kb-title {
+  margin: 10px 0 16px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1;
+  color: var(--ink);
+}
+
+.kb-label {
+  color: var(--accent);
+  font-size: .75rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.kb-used {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  list-style: none;
+}
+
+.kb-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: .8125rem;
+  transition: border-color .2s, color .2s, box-shadow .3s;
+}
+
+.kb-chip:hover,
+.kb-chip:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: var(--glow-box);
+}
+
+.kb-none {
+  color: var(--ink-2);
+  font-size: .9375rem;
+}
+
+.kb-scroll {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .kb {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kb-panel {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .kb-scroll {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    scrollbar-width: thin;
+  }
+
+  .kb-stage {
+    width: 640px;
+  }
+}
+
+
+/* =========================
+   EM ANDAMENTO: VISÃO COMPUTACIONAL
+========================= */
+
+.wip {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 24px clamp(24px, 4vw, 56px);
+  margin-bottom: clamp(40px, 6vw, 72px);
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid rgba(255, 40, 40, .35);
+  border-radius: 14px;
+  background:
+    radial-gradient(80% 100% at 100% 0%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 65%),
+    var(--paper-2);
+  box-shadow: 0 0 40px -18px rgba(255, 0, 0, .5);
+}
+
+.wip-copy h3 {
+  margin: 10px 0 12px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+.wip-copy > p {
+  color: var(--ink-2);
+  max-width: 52ch;
+}
+
+.wip-copy .kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--accent);
+}
+
+.wip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--neon);
+  animation: vault-blink 1.6s steps(1) infinite;
+}
+
+.wip-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+  list-style: none;
+}
+
+.wip-tags li {
+  padding: 5px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: .8125rem;
+}
+
+.wip-facts {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+  list-style: none;
+}
+
+.wip-facts li {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  font-size: .9375rem;
+}
+
+.wip-facts b {
+  color: var(--accent);
+  font-weight: 400;
+  font-size: .8125rem;
+}
+
+.wip-facts span {
+  color: var(--ink-2);
+}
+
+.wip-stack {
+  margin-top: 16px;
+  color: var(--ink-3);
+  font-size: .8125rem;
+}
+
+/* o canvas só existe com JavaScript */
+.wip-demo {
+  display: none;
+  gap: 10px;
+}
+
+.js .wip-demo {
+  display: grid;
+}
+
+.pose-canvas {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .018) 0 1px, transparent 1px 3px),
+    #070505;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.pose-canvas:active {
+  cursor: grabbing;
+}
+
+.pose-layers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pose-layer {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--ink-3);
+  font-size: .75rem;
+  transition: border-color .2s, color .2s, background-color .2s;
+}
+
+.pose-layer[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.wip-demo figcaption {
+  color: var(--ink-3);
+  font-size: .75rem;
+}
+
+@media (max-width: 900px) {
+  .wip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wip-facts li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}
+
+
+/* =========================
    PAGAMENTO AO VIVO
 ========================= */
 
@@ -3252,6 +4265,153 @@ html[lang="en"] .payflow-log:empty::before {
   object-fit: cover;
   pointer-events: none;
   -webkit-user-drag: none;
+}
+
+
+/* =========================
+   LINHA DO TEMPO 3D DA CARREIRA
+========================= */
+
+/* com a estrada no ar, a lista sai de cena (continua no HTML como fonte) */
+#experiencia.has-career .ledger {
+  display: none;
+}
+
+.career {
+  height: 420vh;
+}
+
+.career-sticky {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px clamp(24px, 4vw, 48px);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: 92px 24px; /* 92px: o cabeçalho fixo */
+}
+
+.career-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, #000 62%, transparent 100%);
+}
+
+.career-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.career-steps {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+  list-style: none;
+}
+
+.career-steps li {
+  flex: 1;
+}
+
+.career-steps button {
+  width: 100%;
+  padding: 10px 0 0;
+  border-top: 2px solid var(--rule);
+  color: var(--ink-3);
+  font-size: .75rem;
+  text-align: left;
+  transition: color .2s, border-color .2s;
+}
+
+.career-steps .is-past button {
+  border-color: rgba(255, 40, 40, .5);
+}
+
+.career-steps .is-current button {
+  border-color: var(--neon);
+  color: var(--ink);
+  box-shadow: 0 -6px 12px -8px var(--neon);
+}
+
+/* o cartão nunca passa da altura da tela: com as atividades abertas, ele rola por dentro,
+   e a rolagem sobre ele não mexe na estrada */
+.career-card {
+  min-height: 300px;
+  max-height: calc(100vh - 200px);
+  max-height: calc(100svh - 200px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 40, 40, .5) transparent;
+}
+
+/* uma sombra embaixo avisa que tem mais para rolar */
+.career-card.has-more {
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 48px), transparent);
+}
+
+.career-card.is-in {
+  animation: career-in .4s var(--ease);
+}
+
+@keyframes career-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+.career-when {
+  color: var(--accent);
+  font-size: .8125rem;
+  text-shadow: var(--glow);
+}
+
+.career-card h3 {
+  margin: 8px 0 4px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  line-height: 1.05;
+}
+
+.career-card .ledger-what h3 {
+  font-family: var(--serif);
+}
+
+.career-card .ledger-body {
+  margin-top: 14px;
+  color: var(--ink-2);
+}
+
+.career-text {
+  color: var(--ink-2);
+  margin-bottom: 18px;
+}
+
+@media (max-width: 900px) {
+  .career {
+    height: 380vh;
+  }
+
+  .career-sticky {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    padding-top: 84px;
+  }
+
+  .career-card {
+    min-height: 0;
+    max-height: 42vh;
+    overflow: auto;
+  }
 }
 
 
@@ -4625,4 +5785,14 @@ a.channel:hover .channel-arrow {
 
 .sprite-turn.is-ready {
   opacity: 1;
+}
+
+/* o gesto do objeto ao ser clicado, por cima dos ângulos */
+.sprite-action {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: var(--paper);
+  background-repeat: no-repeat;
+  pointer-events: none;
 }

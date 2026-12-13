@@ -150,19 +150,59 @@
 
           <div class="intro-text">
             <p class="lead">
-              Trabalho dos dois lados de uma aplicação. No dia a dia uso
-              <strong>Python, TypeScript e React</strong>, com Docker; nos estudos,
-              me aprofundo em <strong>Java e Spring Boot</strong>.
+              Construo os dois lados de uma aplicação, <strong>da API à tela</strong>, com segurança
+              desde o começo e, agora, <strong>IA de visão computacional</strong>.
             </p>
-            <p>
-              Hoje sou estagiário de desenvolvimento na <strong>CDS Solutions</strong>,
-              onde integro as <strong>APIs do Cora, Itaú, Santander e C6 Bank</strong>,
-              faço melhorias no front-end dos <strong>sistemas ERP e CRM</strong> e
-              testes de segurança, com o Claude Code no dia a dia. Também curso Análise
-              e Desenvolvimento de Sistemas na Católica de Brasília.
-              Gosto de código organizado em camadas, de entender por que um padrão
-              existe antes de usá-lo e de terminar o que começo.
-            </p>
+
+            <!-- etiquetas: cada uma abre uma linha de detalhe (js/modules/intro-tags.js); sem JS, todas aparecem -->
+            <ul class="intro-tags" aria-label="Áreas em que trabalho">
+              <li>
+                <button type="button" class="intro-tag mono" aria-expanded="true" aria-controls="tag-fullstack">Dev Fullstack</button>
+                <p class="intro-tag-detail" id="tag-fullstack">
+                  <strong>Python, TypeScript e React</strong> no dia a dia, com Docker e PostgreSQL;
+                  nos estudos, <strong>Java e Spring Boot</strong>.
+                </p>
+              </li>
+              <li>
+                <button type="button" class="intro-tag mono" aria-expanded="false" aria-controls="tag-apis">APIs</button>
+                <p class="intro-tag-detail" id="tag-apis">
+                  Integrações REST nos <strong>sistemas ERP e CRM</strong> da CDS Solutions e APIs próprias
+                  em Spring Boot, com testes de integração e Swagger.
+                </p>
+              </li>
+              <li>
+                <button type="button" class="intro-tag mono" aria-expanded="false" aria-controls="tag-seguranca">Segurança</button>
+                <p class="intro-tag-detail" id="tag-seguranca">
+                  <strong>Testes de segurança</strong> para encontrar, apontar e corrigir vulnerabilidades
+                  nos sistemas da empresa.
+                </p>
+              </li>
+              <li>
+                <button type="button" class="intro-tag intro-tag--new mono" aria-expanded="false" aria-controls="tag-visao">Visão computacional</button>
+                <p class="intro-tag-detail" id="tag-visao">
+                  No trabalho, estou num projeto de <strong>visão computacional</strong>: estimativa da pose
+                  do corpo com IA, em <strong>Flutter e Python</strong>.
+                </p>
+              </li>
+            </ul>
+
+            <details class="intro-more">
+              <summary class="mono">Mais sobre mim</summary>
+              <p>
+                Hoje sou estagiário de desenvolvimento na <strong>CDS Solutions</strong>, onde integro APIs
+                aos <strong>sistemas ERP e CRM</strong>, faço melhorias no front-end e testes de segurança,
+                com o Claude Code no dia a dia. Também curso Análise e Desenvolvimento de Sistemas na
+                Católica de Brasília.
+              </p>
+              <p>
+                No trabalho, também estou num projeto de <strong>visão computacional</strong>, com Flutter,
+                Python, OpenCV e modelos de pose em ONNX.
+              </p>
+              <p>
+                Gosto de código organizado em camadas, de entender por que um padrão existe antes de usá-lo e
+                de terminar o que começo.
+              </p>
+            </details>
 
             <div class="intro-actions">
               <a class="btn btn-solid" href="assets/CV_TI_THIAGO_BRITO.pdf" target="_blank" rel="noopener">
@@ -202,7 +242,11 @@
           </div>
           <div>
             <dt>Foco</dt>
-            <dd>Desenvolvimento fullstack<br><span>Desenvolvimento web, APIs bancárias, segurança, ERP e CRM</span></dd>
+            <dd>Desenvolvimento fullstack<br><span>APIs, segurança, ERP e CRM</span></dd>
+          </div>
+          <div>
+            <dt>Projeto</dt>
+            <dd>Visão computacional com IA<br><span>Flutter, Python e modelos de pose em ONNX</span></dd>
           </div>
         </dl>
       </aside>
@@ -239,12 +283,18 @@
               <li>Integração das APIs do Banco Cora, Itaú, Santander e C6 Bank aos sistemas da empresa</li>
               <li>Melhorias no front-end dos sistemas ERP e CRM, com React e TypeScript</li>
               <li>Testes de segurança para identificar, apontar e corrigir vulnerabilidades</li>
+            </ul>
+            <!-- o essencial à vista; o restante a um clique -->
+            <details class="ledger-more">
+              <summary class="mono">Mais 5 atividades</summary>
+              <ul class="ticks">
               <li>Claude Code na implementação, depuração e revisão de código</li>
               <li>Criação e manutenção de bancos PostgreSQL</li>
               <li>Integrações com serviços de terceiros e automações com workflows e webhooks</li>
               <li>Testes funcionais e de integração, correção de bugs e refatoração</li>
               <li>Documentação técnica, revisões de código e reuniões técnicas</li>
-            </ul>
+              </ul>
+            </details>
           </div>
         </li>
 
@@ -305,6 +355,38 @@
           <span class="github-cta-arrow" aria-hidden="true">↗</span>
         </a>
       </header>
+
+      <!-- EM ANDAMENTO: o projeto de visão computacional, com uma demonstração em canvas (js/modules/vision.js) -->
+      <article class="wip" id="visao" aria-labelledby="wip-title" data-animate>
+        <div class="wip-copy">
+          <p class="kicker mono"><span class="wip-dot" aria-hidden="true"></span>Em andamento · no trabalho</p>
+          <h3 id="wip-title">Visão computacional</h3>
+          <p>
+            Estou trabalhando num projeto da empresa com visão computacional: estimativa da pose do corpo
+            com IA, no celular e em servidores com câmeras.
+          </p>
+          <ul class="wip-tags mono" aria-label="Tecnologias">
+            <li>Flutter</li>
+            <li>Dart</li>
+            <li>Python</li>
+            <li>OpenCV</li>
+            <li>ONNX Runtime</li>
+            <li>RTMPose</li>
+            <li>GitHub Actions</li>
+          </ul>
+        </div>
+        <figure class="wip-demo">
+          <canvas class="pose-canvas" role="img"
+            aria-label="Ilustração: um esqueleto de 17 pontos faz agachamentos dentro de uma caixa de detecção, com o ângulo do joelho e a contagem de repetições; ao fundo, outra pessoa passa com outro ID de rastreamento"></canvas>
+          <div class="pose-layers" role="group" aria-label="Camadas da demonstração">
+            <button type="button" class="pose-layer mono" data-layer="detect" aria-pressed="true">Detecção</button>
+            <button type="button" class="pose-layer mono" data-layer="pose" aria-pressed="true">Pose</button>
+            <button type="button" class="pose-layer mono" data-layer="track" aria-pressed="true">Rastreamento</button>
+            <button type="button" class="pose-layer mono" data-layer="angle" aria-pressed="true">Ângulo</button>
+          </div>
+          <figcaption class="mono">Ilustração animada no navegador, sem câmera e sem IA rodando aqui. Arraste para girar.</figcaption>
+        </figure>
+      </article>
 
       <div class="projects-grid" data-animate="stagger">
 
@@ -554,63 +636,100 @@ Opcao: <span class="caret"></span></pre>
         <h2>Stack</h2>
       </header>
 
+      <!-- teclado 3D (js/modules/stack-keyboard.js): as listas abaixo são a fonte e o que aparece sem JavaScript -->
+      <div class="kb" hidden>
+        <!-- no celular o teclado mantém um tamanho legível e rola para o lado -->
+        <div class="kb-scroll">
+          <div class="kb-stage">
+            <img class="kb-base" alt="" width="1600" height="903" decoding="async" loading="lazy">
+          </div>
+        </div>
+        <aside class="kb-panel">
+          <div class="kb-panel-top">
+            <p class="kb-hint mono">Passe o mouse ou toque numa tecla</p>
+            <!-- desligado por padrão: o som das teclas e o zumbido do neon do topo -->
+            <button type="button" class="kb-sound mono" aria-pressed="false" data-tip="Som das teclas e do neon">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z" /><path class="kb-sound-wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" /></svg>
+              <span>Som</span>
+            </button>
+          </div>
+          <div class="kb-info" aria-live="polite">
+          <h3 class="kb-title"></h3>
+          <p class="kb-label mono">Onde usei</p>
+          <ul class="kb-used"></ul>
+          </div>
+        </aside>
+      </div>
+
       <div class="stack-grid" data-animate="stagger">
 
-        <div class="stack-col">
+        <div class="stack-col" data-cat="cat-backend">
           <h3 class="mono">Back-end</h3>
           <ul>
-            <li>Java</li>
-            <li>Spring Boot</li>
-            <li>JPA / Hibernate</li>
-            <li>Python</li>
-            <li>APIs REST</li>
-            <li>Lombok · Maven</li>
+            <li data-key="java" data-used="pagamentos cadastro cifra calculadora campo-minado">Java</li>
+            <li data-key="spring-boot" data-used="pagamentos cadastro">Spring Boot</li>
+            <li data-key="jpa" data-used="cadastro">JPA / Hibernate</li>
+            <li data-key="python" data-used="cds visao">Python</li>
+            <li data-key="apis-rest" data-used="cds pagamentos cadastro">APIs REST</li>
+            <li data-key="maven" data-used="cadastro pagamentos">Lombok · Maven</li>
+            <li data-key="c" data-used="banco">C</li>
           </ul>
         </div>
 
-        <div class="stack-col">
+        <div class="stack-col" data-cat="cat-frontend">
           <h3 class="mono">Front-end</h3>
           <ul>
-            <li>Angular</li>
-            <li>React</li>
-            <li>TypeScript</li>
-            <li>JavaScript</li>
-            <li>HTML · CSS</li>
-            <li>Java Swing</li>
+            <li data-key="angular" data-used="cursos">Angular</li>
+            <li data-key="react" data-used="cds doces pagamentos">React</li>
+            <li data-key="typescript" data-used="cds doces pagamentos">TypeScript</li>
+            <li data-key="javascript" data-used="vinivinhos portfolio">JavaScript</li>
+            <li data-key="html-css" data-used="vinivinhos portfolio">HTML · CSS</li>
+            <li data-key="swing" data-used="cifra calculadora campo-minado">Java Swing</li>
           </ul>
         </div>
 
-        <div class="stack-col">
+        <div class="stack-col" data-cat="cat-dados">
           <h3 class="mono">Dados</h3>
           <ul>
-            <li>SQL</li>
-            <li>PostgreSQL</li>
-            <li>MySQL</li>
-            <li>MongoDB</li>
-            <li>H2</li>
+            <li data-key="sql" data-used="cds cadastro">SQL</li>
+            <li data-key="postgresql" data-used="cds">PostgreSQL</li>
+            <li data-key="mysql" data-used="">MySQL</li>
+            <li data-key="mongodb" data-used="">MongoDB</li>
+            <li data-key="h2" data-used="cadastro">H2</li>
           </ul>
         </div>
 
-        <div class="stack-col">
+        <div class="stack-col" data-cat="cat-ferramentas">
           <h3 class="mono">Ferramentas</h3>
           <ul>
-            <li>Git · GitHub</li>
-            <li>Docker</li>
-            <li>Linux</li>
-            <li>Postman</li>
-            <li>IntelliJ · VS Code</li>
-            <li>Claude Code</li>
+            <li data-key="git" data-used="todos">Git · GitHub</li>
+            <li data-key="docker" data-used="cds">Docker</li>
+            <li data-key="linux" data-used="cds">Linux</li>
+            <li data-key="postman" data-used="">Postman</li>
+            <li data-key="ide" data-used="todos">IntelliJ · VS Code</li>
+            <li data-key="claude-code" data-used="cds portfolio">Claude Code</li>
           </ul>
         </div>
 
-        <div class="stack-col">
-          <h3 class="mono">Jeito de trabalhar</h3>
+        <div class="stack-col" data-cat="cat-ia">
+          <h3 class="mono">IA e visão</h3>
           <ul>
-            <li>Scrum · Kanban</li>
-            <li>Code review</li>
-            <li>Testes de integração</li>
-            <li>Testes de segurança</li>
-            <li>Documentação técnica</li>
+            <li data-key="flutter" data-used="visao">Flutter · Dart</li>
+            <li data-key="onnx" data-used="visao">ONNX Runtime</li>
+            <li data-key="opencv" data-used="visao">OpenCV</li>
+            <li data-key="numpy" data-used="visao">NumPy</li>
+            <li data-key="rtmpose" data-used="visao">RTMPose</li>
+          </ul>
+        </div>
+
+        <div class="stack-col" data-cat="cat-metodo">
+          <h3 class="mono">Método</h3>
+          <ul>
+            <li data-key="scrum" data-used="">Scrum · Kanban</li>
+            <li data-key="code-review" data-used="cds">Code review</li>
+            <li data-key="testes-integracao" data-used="cadastro cds">Testes de integração</li>
+            <li data-key="testes-seguranca" data-used="cds">Testes de segurança</li>
+            <li data-key="documentacao" data-used="cds">Documentação técnica</li>
             <li><a href="#ia" class="stack-ai-link">IA no dia a dia</a></li>
           </ul>
         </div>
@@ -665,6 +784,13 @@ Opcao: <span class="caret"></span></pre>
         <p class="kicker mono">Graduação · EAD · em andamento</p>
         <h3>Análise e Desenvolvimento de Sistemas</h3>
         <p>Universidade Católica de Brasília, 4º semestre</p>
+        <!-- semestres já cursados e o atual (sem afirmar o total do curso) -->
+        <ol class="semesters mono" aria-label="Semestres: três concluídos, cursando o quarto">
+          <li class="is-done">1º</li>
+          <li class="is-done">2º</li>
+          <li class="is-done">3º</li>
+          <li class="is-now">4º <small>agora</small></li>
+        </ol>
       </div>
 
       <div class="courses" data-animate>
@@ -674,6 +800,10 @@ Opcao: <span class="caret"></span></pre>
           <p class="courses-total"><span class="serif-num">216</span> horas concluídas</p>
         </div>
 
+        <!-- a barra das horas é montada pelo js/modules/courses.js a partir desta tabela -->
+        <div class="hours" hidden></div>
+        <details class="courses-more">
+          <summary class="mono">Ver os 7 cursos</summary>
         <table>
           <caption class="sr-only">Cursos complementares concluídos</caption>
           <thead>
@@ -721,6 +851,7 @@ Opcao: <span class="caret"></span></pre>
             </tr>
           </tbody>
         </table>
+        </details>
 
       </div>
 
@@ -1468,11 +1599,19 @@ Opcao: <span class="caret"></span></pre>
   <script type="module" src="js/modules/hud-probe.js"></script>
   <script type="module" src="js/modules/electric-hero.js"></script>
   <script type="module" src="js/modules/nav-header.js"></script>
+  <script type="module" src="js/modules/intro-tags.js"></script>
+  <script type="module" src="js/modules/vision.js"></script>
+  <script type="module" src="js/modules/stack-keyboard.js"></script>
+  <script type="module" src="js/modules/project-extras.js"></script>
+  <script type="module" src="js/modules/courses.js"></script>
+  <script type="module" src="js/modules/board-map.js"></script>
+  <script type="module" src="js/modules/neon-cursor.js"></script>
   <script type="module" src="js/modules/particles-bg.js"></script>
   <script type="module" src="js/modules/electric-borders.js"></script>
   <script type="module" src="js/modules/badge.js"></script>
   <script type="module" src="js/modules/projects-orbit.js"></script>
   <script type="module" src="js/modules/vault.js"></script>
+  <script type="module" src="js/modules/career.js"></script>
   <script type="module" src="js/modules/cv-viewer.js"></script>
   <script type="module" src="js/modules/payflow.js"></script>
   <script type="module" src="js/modules/layers.js"></script>

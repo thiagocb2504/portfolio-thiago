@@ -8,9 +8,9 @@ Portfólio pessoal feito em **HTML, CSS e JavaScript puro**, sem framework e sem
 ## O que tem na página
 
 - **Início:** nome com efeito elétrico em WebGL e crachá 3D com física de corda (dá para arrastar e clicar para virar)
-- **Experiência:** CDS Solutions, FI Group e INSS
-- **Projetos:** órbita interativa com os projetos, cada um representado por um objeto 3D que se vira para o cursor; cada projeto abre uma janela com detalhes, telas e links
-- **Stack:** tecnologias e como uso IA (Claude) no dia a dia
+- **Experiência:** uma estrada neon em 3D que a rolagem percorre: INSS, FI Group e CDS Solutions, onde uma IDE mostra o código rolando
+- **Projetos:** órbita interativa com os projetos, cada um representado por um objeto 3D que se vira para o cursor e faz um gesto ao ser clicado; cada projeto abre uma janela com detalhes, telas e links
+- **Stack:** um teclado 3D: cada tecla acende e mostra onde usei aquela tecnologia; e como uso IA (Claude) no dia a dia
 - **Currículo:** um cofre que abre conforme a rolagem, com o currículo lá dentro; ele abre numa janela do site, com botão de baixar
 - **Formação e contato:** cursos, pasta com os certificados (clique para ampliar), currículo em PDF, e-mail, WhatsApp, LinkedIn e GitHub
 
@@ -45,6 +45,14 @@ Portfólio pessoal feito em **HTML, CSS e JavaScript puro**, sem framework e sem
 │   │   ├── vault.js              cofre do currículo, que abre com a rolagem
 │   │   ├── cv-viewer.js          currículo numa janela do site, com botão de baixar
 │   │   ├── payflow.js            pagamento ao vivo no estudo de caso, com a esteira dos padrões
+│   │   ├── intro-tags.js         etiquetas do topo, uma linha de detalhe por vez
+│   │   ├── vision.js             demonstração do projeto de visão computacional
+│   │   ├── stack-keyboard.js     a Stack como teclado 3D, com onde usei cada tecnologia
+│   │   ├── project-extras.js     janela de projeto: resumo, objeto 3D que gira arrastando e abas
+│   │   ├── courses.js            barra das horas de cursos
+│   │   ├── board-map.js          mapa da página como placa de circuito, na lateral
+│   │   ├── career.js             a Experiência como estrada 3D que a rolagem percorre
+│   │   ├── neon-cursor.js        cursor neon com rastro e ímã (só com mouse)
 │   │   ├── layers.js             arquitetura do Cadastro, que a rolagem da janela anima
 │   │   ├── ctf.js                bandeira do CTF no console
 │   │   ├── hud-probe.js          anota os contextos WebGL para o painel do comando hud
@@ -68,6 +76,8 @@ Portfólio pessoal feito em **HTML, CSS e JavaScript puro**, sem framework e sem
 │       ├── sprite-turn.js        objeto 3D pré-renderizado que se vira para o cursor (ou giroscópio)
 │       ├── sprite-scrub.js       animação pré-renderizada controlada pela rolagem
 │       ├── payment-flow.js       o fluxo do Sistema de Pagamentos, portado do Java
+│       ├── pose-demo.js          esqueleto de 17 pontos em canvas (ilustração, sem IA rodando)
+│       ├── sound.js              som de tecla mecânica e zumbido de neon, sintetizados (Web Audio)
 │       ├── ctf.js                conferência das bandeiras do CTF (só hashes)
 │       ├── hud.js                painel de engenharia (comando hud)
 │       └── folder.js             Folder
@@ -78,6 +88,8 @@ Portfólio pessoal feito em **HTML, CSS e JavaScript puro**, sem framework e sem
     ├── cofre/                    a porta do cofre abrindo (sprite) e as imagens fechada e aberta
     ├── cv/                       o currículo em imagem, para a janela no celular (veja tools/cv/)
     ├── arquitetura/              a requisição descendo pelas camadas do Cadastro (sprite)
+    ├── stack/                    teclado 3D apagado e aceso (PT e EN) e a posição de cada tecla
+    ├── carreira/                 a estrada da carreira (sprite de 48 quadros)
     ├── thiago-brito.vcf          contato para salvar na agenda
     ├── 3d/                       vitrine dos objetos 3D em vídeo e WebP animado
     └── projetos/                 capturas de tela dos projetos web; em 3d/, as capas 3D

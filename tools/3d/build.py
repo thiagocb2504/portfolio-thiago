@@ -57,8 +57,48 @@ def build_sequence(name, frames, cols, dest, first, last, quality=72):
 SEQUENCES = {
     "cofre": dict(frames=48, cols=8, dest="cofre", first="cofre-fechado", last="cofre-aberto"),
     "arquitetura": dict(frames=36, cols=6, dest="arquitetura", first="arquitetura-inicio", last="arquitetura-fim", quality=60),
+    "carreira": dict(frames=48, cols=8, dest="carreira", first="carreira-inicio", last="carreira-fim", quality=52),
 }
 
 
+def build_teclado():
+    """Teclado da Stack: versões apagada e acesa (PT e EN) e a posição de cada tecla."""
+    import shutil
+    src = HERE / "out" / "teclado"
+    dest = HERE.parent.parent / "assets" / "stack"
+    dest.mkdir(parents=True, exist_ok=True)
+    paper = Image.new("RGB", (1, 1), (11, 9, 9))
+    for lang in ("pt", "en"):
+        for state in ("apagado", "aceso"):
+            im = Image.open(src / f"teclado-{lang}-{state}.png").convert("RGB")
+            im = ImageChops.lighter(im, paper.resize(im.size))
+            im.save(dest / f"teclado-{lang}-{state}.webp", quality=82, method=6)
+    shutil.copy(src / "teclado-rects.json", dest / "teclado.json")
+    for f in sorted(dest.iterdir()):
+        print(f"{f.name}: {round(f.stat().st_size / 1024, 1)} KB")
+
+
+def build_action(project, frames=20, cols=5):
+    """O gesto de um objeto ao ser clicado: 20 quadros de frente, cols por linha."""
+    src = HERE / "out" / f"{project}-acao"
+    ims = [Image.open(src / f"f_{f:02d}.png").convert("RGB") for f in range(frames)]
+    w, h = ims[0].size
+    rows = -(-frames // cols)
+    sheet = Image.new("RGB", (w * cols, h * rows))
+    for f, im in enumerate(ims):
+        sheet.paste(im, ((f % cols) * w, (f // cols) * h))
+    name = NAMES.get(project, project)
+    out = DEST / f"{name}-acao.webp"
+    sheet.save(out, quality=72, method=6)
+    print(f"{out.name}: {round(out.stat().st_size / 1024, 1)} KB")
+
+
 for p in sys.argv[1:]:
-    build_sequence(p, **SEQUENCES[p]) if p in SEQUENCES else build(p)
+    if p.endswith("-acao"):
+        build_action(p[:-5])
+    elif p == "teclado":
+        build_teclado()
+    elif p in SEQUENCES:
+        build_sequence(p, **SEQUENCES[p])
+    else:
+        build(p)

@@ -340,6 +340,29 @@
               <strong>A hidden CTF.</strong> Three flags around the site, and the terminal checks each one by its
               SHA-256 hash: reading the JavaScript doesn't give the answers away. Type <code>ctf</code> to start.
             </li>
+            <li>
+              <strong>The stack as a keyboard.</strong> The keyboard was rendered twice, off and lit, with the camera
+              rotated on a single axis so the top of each key becomes an exact rectangle. Lighting a key shows its crop of
+              the lit version, and each technology says where it was used; when there's no project on the site, it says so.
+            </li>
+            <li>
+              <strong>Computer vision in canvas.</strong> The new project's block has a 17-point skeleton, in RTMPose's
+              format, drawn on a 2D canvas with a simple 3D projection. It's an illustration: no camera or model runs in
+              the browser, and the page says so.
+            </li>
+            <li>
+              <strong>The career as a road.</strong> In the Experience section, scrolling drives the camera down a neon
+              road with one stop per job, rendered in 48 frames; at CDS, an IDE shows code scrolling by. The card beside it is built from the job list itself,
+              which stays in the HTML for anyone without JavaScript.
+            </li>
+            <li>
+              <strong>Synthesized sound.</strong> The key "clack" and the neon hum are generated on the fly with Web Audio,
+              with no sound file. It starts off, and the sign only hums while it's on screen.
+            </li>
+            <li>
+              <strong>Neon cursor.</strong> A dot, a ring and a trail drawn over the page. Dialogs opened with
+              <code>showModal()</code> sit in a layer above everything, so the system cursor comes back while one is open.
+            </li>
           </ul>
         </section>
 

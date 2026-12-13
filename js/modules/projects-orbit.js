@@ -16,6 +16,7 @@ function coverNode(base) {
   const media = document.createElement('div');
   media.className = 'pcard-media orbit-cover';
   media.dataset.sprite = `${base}-sprite.webp`;
+  media.dataset.action = `${base}-acao.webp`;
   const img = document.createElement('img');
   img.src = `${base}.webp`;
   img.width = 640;
@@ -73,8 +74,8 @@ if (grid && cards.length) {
     pathColor: 'rgba(255, 40, 40, 0.35)',
     // no celular a dica fica abaixo da órbita, onde os itens não a cobrem
     centerContent: small ? undefined : hint,
-    // abre a mesma janela de detalhes do card
-    onItemClick: (index) => cards[index].querySelector('.pcard-open').click()
+    // o objeto faz o gesto dele e depois abre a mesma janela de detalhes do card
+    onItemClick: (index) => playAction(index).then(() => cards[index].querySelector('.pcard-open').click())
   });
 
   // com a órbita no ar, a grade de cards sai de cena; ela continua no HTML como fonte
@@ -118,6 +119,70 @@ if (grid && cards.length) {
     } else {
       startTilt();
     }
+  }
+
+  /* ---------- gesto ao clicar ----------
+     Cada objeto tem 20 quadros de uma ação curta, vistos de frente (tools/3d/render.py,
+     modo "acao"): o cofre gira o segredo, a taça enche, a calculadora digita... A sprite
+     baixa quando o mouse passa pelo objeto; no toque, no primeiro toque. */
+  const ACTION_FRAMES = 20;
+  const ACTION_COLS = 5;
+  const loaded = new Map();
+  const loadAction = (cover) => {
+    if (!loaded.has(cover)) {
+      loaded.set(cover, new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(true);
+        img.onerror = () => resolve(false);
+        img.src = cover.dataset.action;
+      }));
+    }
+    return loaded.get(cover);
+  };
+  orbit.root.querySelectorAll('.orbit-item').forEach((item, index) => {
+    const cover = items[index].node;
+    if (cover.dataset.action) item.addEventListener('pointerenter', () => loadAction(cover), { once: true });
+  });
+
+  let playing = false;
+  function playAction(index) {
+    const cover = items[index].node;
+    if (reduced || playing || !cover.dataset.action) return Promise.resolve();
+    playing = true;
+    // se a sprite demorar, não segura a janela: no máximo 400 ms de espera
+    const ready = Promise.race([loadAction(cover), new Promise((r) => setTimeout(() => r(false), 400))]);
+    return ready.then((ok) => new Promise((resolve) => {
+      if (!ok) {
+        playing = false;
+        resolve();
+        return;
+      }
+      const rows = Math.ceil(ACTION_FRAMES / ACTION_COLS);
+      const layer = document.createElement('div');
+      layer.className = 'sprite-action';
+      layer.setAttribute('aria-hidden', 'true');
+      layer.style.backgroundImage = `url("${cover.dataset.action}")`;
+      layer.style.backgroundSize = `${ACTION_COLS * 100}% ${rows * 100}%`;
+      cover.append(layer);
+      const start = performance.now();
+      const step = (now) => {
+        const f = Math.min(ACTION_FRAMES - 1, Math.floor((now - start) / 34)); // ~30 quadros por segundo
+        const col = f % ACTION_COLS;
+        const row = Math.floor(f / ACTION_COLS);
+        layer.style.backgroundPosition = `${(col / (ACTION_COLS - 1)) * 100}% ${(row / (rows - 1)) * 100}%`;
+        if (f < ACTION_FRAMES - 1) {
+          requestAnimationFrame(step);
+          return;
+        }
+        // segura o último quadro um instante, abre a janela e volta ao normal por trás dela
+        setTimeout(() => {
+          playing = false;
+          resolve();
+          setTimeout(() => layer.remove(), 300);
+        }, 180);
+      };
+      requestAnimationFrame(step);
+    }));
   }
 
   // a miniatura acompanha o tamanho dos itens, que muda com a largura da tela
