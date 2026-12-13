@@ -755,6 +755,29 @@ Opcao: <span class="caret"></span></pre>
 
 
     <!-- CONTATO -->
+    <!-- COFRE: o currículo guardado; rolando, o segredo gira e a porta abre (js/modules/vault.js) -->
+    <section id="cofre" class="vault" aria-labelledby="vault-title">
+      <div class="vault-sticky wrap">
+        <div class="vault-copy">
+          <p class="section-index mono">Résumé</p>
+          <h2 id="vault-title" class="vault-title">Everything I've done, <em>locked away in a safe.</em></h2>
+          <p class="vault-status mono" aria-hidden="true">
+            <span class="vault-led"></span><span class="vault-status-text">Scroll to open the safe</span>
+          </p>
+          <a class="btn btn-solid vault-cta" href="../assets/CV_TI_THIAGO_BRITO.pdf" target="_blank" rel="noopener">
+            View résumé
+          </a>
+        </div>
+        <div class="vault-stage">
+          <img class="vault-poster" src="../assets/cofre/cofre-aberto.webp" width="960" height="640" loading="lazy"
+            decoding="async" alt="Open safe with Thiago Brito's résumé on the shelf">
+          <!-- o papel dentro do cofre também abre o PDF (para o mouse; no teclado, o botão ao lado) -->
+          <a class="vault-paper" href="../assets/CV_TI_THIAGO_BRITO.pdf" target="_blank" rel="noopener"
+            tabindex="-1" aria-hidden="true" data-tip="View résumé"></a>
+        </div>
+      </div>
+    </section>
+
     <section id="contato" class="contact wrap" data-animate="stagger">
 
       <div class="contact-intro">
@@ -804,7 +827,7 @@ Opcao: <span class="caret"></span></pre>
         <li>
           <a class="channel" href="../assets/CV_TI_THIAGO_BRITO.pdf" target="_blank" rel="noopener">
             <span class="channel-label mono">Résumé</span>
-            <span class="channel-value">Download PDF (Portuguese)</span>
+            <span class="channel-value">View or download PDF</span>
             <span class="channel-arrow" aria-hidden="true">↗</span>
           </a>
         </li>
@@ -827,6 +850,28 @@ Opcao: <span class="caret"></span></pre>
       <div class="pdialog-media"></div>
       <div class="pdialog-content"></div>
     </div>
+  </dialog>
+
+  <!-- CURRÍCULO: abre dentro do site, com opção de baixar (js/modules/cv-viewer.js) -->
+  <dialog class="pdialog cv-dialog" id="cv-dialog" aria-labelledby="cv-dialog-title">
+    <div class="cv-bar">
+      <h2 class="cv-title mono" id="cv-dialog-title">Résumé · Thiago Brito</h2>
+      <div class="cv-actions">
+        <a class="btn btn-solid cv-download" href="../assets/CV_TI_THIAGO_BRITO.pdf" download="Thiago-Brito-Curriculo.pdf">
+          Download PDF (Portuguese)
+        </a>
+        <a class="btn btn-line cv-newtab" href="../assets/CV_TI_THIAGO_BRITO.pdf" target="_blank" rel="noopener">
+          New tab <span aria-hidden="true">↗</span>
+        </a>
+        <button type="button" class="pdialog-close cv-close" aria-label="Close résumé">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor"
+            stroke-width="1.6" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="cv-sheet"></div>
   </dialog>
 
   <dialog class="pdialog cert-dialog" id="cert-dialog" aria-labelledby="cert-dialog-title">
@@ -1322,6 +1367,8 @@ Opcao: <span class="caret"></span></pre>
   <script type="module" src="../js/modules/electric-borders.js"></script>
   <script type="module" src="../js/modules/badge.js"></script>
   <script type="module" src="../js/modules/projects-orbit.js"></script>
+  <script type="module" src="../js/modules/vault.js"></script>
+  <script type="module" src="../js/modules/cv-viewer.js"></script>
   <script type="module" src="../js/modules/certificates.js"></script>
   <script type="module" src="../js/modules/tooltips.js"></script>
   <script type="module" src="../js/modules/terminal.js"></script>

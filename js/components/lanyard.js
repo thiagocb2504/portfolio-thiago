@@ -1263,6 +1263,20 @@ export function createLanyard(container, {
   resize();
 
   return {
+    /** empurrão de fora (a rolagem da página, por exemplo): soma velocidade ao crachá e à fita */
+    nudge(x = 0, y = 0, z = 0) {
+      if (!alive || sim.grab) return;
+      for (let i = 1; i < JOINTS; i++) {
+        const k = i / (JOINTS - 1); // a fita mexe menos perto de onde está presa
+        sim.velocities[i].x += x * k;
+        sim.velocities[i].y += y * k;
+        sim.velocities[i].z += z * k;
+      }
+      sim.body.velocity.x += x;
+      sim.body.velocity.y += y;
+      sim.body.velocity.z += z;
+      start();
+    },
     destroy() {
       alive = false;
       cancelAnimationFrame(raf);

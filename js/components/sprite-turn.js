@@ -12,6 +12,8 @@
               rangeX, rangeY   — distância (px) do cursor ao objeto que dá o giro máximo
               rest()           — ponto {x, y} para onde olham quando o cursor sai da página
               root             — elemento observado: as sprites só baixam e animam perto da tela
+              tilt             — no celular: segue a inclinação do aparelho (giroscópio) em
+                                 vez do cursor; as sprites só baixam quando chega a 1ª leitura
 ========================= */
 
 export function createSpriteTurn(items, {
@@ -20,7 +22,8 @@ export function createSpriteTurn(items, {
   rangeX = 460,
   rangeY = 320,
   rest = null,
-  root = document.body
+  root = document.body,
+  tilt = false
 } = {}) {
   const state = items.map(({ el, src }) => {
     const layer = document.createElement('div');
@@ -34,10 +37,13 @@ export function createSpriteTurn(items, {
   let pointer = null;
   let visible = false;
   let raf = 0;
+  let tilted = null; // {x, y} de -1 a 1, vindo do giroscópio
+  let level = null; // inclinação "neutra": acompanha devagar como a pessoa segura o celular
 
   const clamp = (v) => Math.max(-1, Math.min(1, v));
 
   function load() {
+    if (tilt && !tilted) return; // sem leitura do giroscópio, não vale baixar
     state.forEach((s) => {
       if (s.loaded) return;
       s.loaded = true;
@@ -55,13 +61,20 @@ export function createSpriteTurn(items, {
   function frame() {
     raf = 0;
     if (!visible) return;
-    const target = pointer || (rest && rest());
+    const target = tilt ? tilted : pointer || (rest && rest());
     let moving = false;
 
     state.forEach((s) => {
-      const r = s.el.getBoundingClientRect();
-      const tx = target ? clamp((target.x - (r.left + r.width / 2)) / rangeX) : 0;
-      const ty = target ? clamp((target.y - (r.top + r.height / 2)) / rangeY) : 0;
+      let tx = 0;
+      let ty = 0;
+      if (tilt && target) {
+        tx = target.x;
+        ty = target.y;
+      } else if (target) {
+        const r = s.el.getBoundingClientRect();
+        tx = clamp((target.x - (r.left + r.width / 2)) / rangeX);
+        ty = clamp((target.y - (r.top + r.height / 2)) / rangeY);
+      }
       // suaviza a virada: o objeto alcança o cursor em alguns quadros, sem saltos
       s.x += (tx - s.x) * 0.14;
       s.y += (ty - s.y) * 0.14;
@@ -94,8 +107,27 @@ export function createSpriteTurn(items, {
     wake();
   };
 
-  window.addEventListener('pointermove', onMove, { passive: true });
-  document.documentElement.addEventListener('pointerleave', onLeave);
+  // giroscópio: gamma inclina para os lados, beta para frente e para trás
+  const onOrient = (e) => {
+    if (e.gamma == null || e.beta == null) return;
+    const angle = (screen.orientation && screen.orientation.angle) || 0;
+    let side = e.gamma;
+    let front = e.beta;
+    if (angle === 90) [side, front] = [e.beta, -e.gamma];
+    else if (angle === 270 || angle === -90) [side, front] = [-e.beta, e.gamma];
+    level = level == null ? front : level + (front - level) * 0.02;
+    const first = !tilted;
+    tilted = { x: clamp(side / 25), y: clamp((front - level) / 18) };
+    if (first) load();
+    wake();
+  };
+
+  if (tilt) {
+    window.addEventListener('deviceorientation', onOrient);
+  } else {
+    window.addEventListener('pointermove', onMove, { passive: true });
+    document.documentElement.addEventListener('pointerleave', onLeave);
+  }
 
   const io = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
@@ -111,6 +143,7 @@ export function createSpriteTurn(items, {
       io.disconnect();
       cancelAnimationFrame(raf);
       window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('deviceorientation', onOrient);
       document.documentElement.removeEventListener('pointerleave', onLeave);
       state.forEach((s) => s.layer.remove());
     }

@@ -87,13 +87,16 @@ if (grid && cards.length) {
   });
   if (small) host.after(hint);
 
-  // com mouse, cada objeto 3D se vira para o cursor; no toque e com movimento reduzido fica
-  // a imagem de frente, e as sprites nem são baixadas
+  // com mouse, cada objeto 3D se vira para o cursor; no celular, segue a inclinação do
+  // aparelho. Com movimento reduzido ou economia de dados fica a imagem de frente, sem sprite
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (finePointer && !reduced) {
-    const covers = [...orbit.root.querySelectorAll('.orbit-cover')];
-    createSpriteTurn(covers.map((el) => ({ el, src: el.dataset.sprite })), {
+  const saveData = navigator.connection && navigator.connection.saveData;
+  const covers = [...orbit.root.querySelectorAll('.orbit-cover')];
+  const spriteItems = () => covers.map((el) => ({ el, src: el.dataset.sprite }));
+
+  if (!reduced && finePointer) {
+    createSpriteTurn(spriteItems(), {
       cols: 11,
       rows: 3,
       root: host,
@@ -103,6 +106,18 @@ if (grid && cards.length) {
         return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
       }
     });
+  } else if (!reduced && !saveData && 'DeviceOrientationEvent' in window) {
+    const startTilt = () => createSpriteTurn(spriteItems(), { cols: 11, rows: 3, root: host, tilt: true });
+    if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+      // iPhone: o sensor só libera depois de um toque, e o Safari pergunta uma vez
+      section.addEventListener('touchend', () => {
+        DeviceOrientationEvent.requestPermission()
+          .then((answer) => answer === 'granted' && startTilt())
+          .catch(() => {});
+      }, { once: true });
+    } else {
+      startTilt();
+    }
   }
 
   // a miniatura acompanha o tamanho dos itens, que muda com a largura da tela

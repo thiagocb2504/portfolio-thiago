@@ -66,7 +66,8 @@ PARTS = []  # tudo o que pertence ao objeto do projeto
 def keep(ob, material=None, parent=None):
     if material:
         ob.data.materials.append(material)
-    PARTS.append(ob)
+    if ob not in PARTS:
+        PARTS.append(ob)
     if parent:
         ob.parent = parent
     return ob
@@ -456,10 +457,134 @@ def build_banco():
     return R
 
 
+ANIM = {}  # partes que mudam a cada quadro na animação do cofre
+
+
+def child(ob, parent, loc, material=None):
+    """Prende ob a parent, com loc relativo a ele."""
+    keep(ob, material, parent)
+    ob.location = loc
+    return ob
+
+
+def empty(name, parent, loc):
+    ob = bpy.data.objects.new(name, None)
+    bpy.context.collection.objects.link(ob)
+    ob.parent = parent
+    ob.location = loc
+    return ob
+
+
+def build_cofre():
+    """O cofre da seção de currículo: oco, com a porta numa dobradiça e o currículo dentro."""
+    R = root("Vault", (0, 0, 10))
+    steel = mat("Steel", srgb("#1f1919"), metal=0.6, rough=0.35)
+    body = keep(prim("cube", location=(0, 0.1, 0)), steel, R)
+    body.scale = (0.95, 0.8, 0.95)
+    cavity = prim("cube", location=(0, 0, 0))
+    cavity.scale = (0.78, 0.8, 0.78)
+    cavity.parent = R
+    cavity.hide_render = True
+    cut = body.modifiers.new("Cavity", "BOOLEAN")
+    cut.operation = "DIFFERENCE"
+    cut.object = cavity
+    bevel(body, 0.04, 3)
+    for sx in (-0.75, 0.75):
+        for sy in (-0.5, 0.65):
+            f = keep(prim("cube", location=(sx, sy, -1.0)), steel, R)
+            f.scale = (0.1, 0.1, 0.06)
+
+    # neon na boca do cofre: aparece pela fresta com a porta fechada
+    rim = neon(6)
+    for loc, sc in (((0, -0.66, 0.77), (0.78, 0.01, 0.012)), ((0, -0.66, -0.77), (0.78, 0.01, 0.012)),
+                    ((0.77, -0.66, 0), (0.012, 0.01, 0.78)), ((-0.77, -0.66, 0), (0.012, 0.01, 0.78))):
+        b = keep(prim("cube", location=loc), rim, R)
+        b.scale = sc
+
+    # dentro: prateleira, o currículo e uma luz que acende quando a porta abre
+    shelf = keep(prim("cube", location=(0, 0.25, -0.52)), mat("Shelf", srgb("#141010"), metal=0.4, rough=0.4), R)
+    shelf.scale = (0.74, 0.5, 0.02)
+    paper = keep(slab("Paper", 0.8, 1.06, 0.012, 0.02, edge=0), mat("Paper", INK, rough=0.7, emit=INK, strength=0.5), R)
+    paper.location = (0, 0.38, 0.03)
+    paper.rotation_euler = (math.radians(80), 0, 0)
+    t = text("Thiago Brito", 0.11, mat("PaperInk", srgb("#141010"), rough=0.6), "serif", extrude=0.002)
+    child(t, paper, (0, 0.33, 0.008))
+    t = text("CURRÍCULO", 0.06, neon(4), "mono", extrude=0.002)
+    child(t, paper, (0, 0.44, 0.008))
+    gray = mat("PaperLine", srgb("#8a7f78"), rough=0.7)
+    for i, w in enumerate((0.58, 0.5, 0.6, 0.44, 0.56, 0.48, 0.36, 0.54, 0.4)):
+        ln = child(prim("cube"), paper, (-0.3 + w / 2, 0.19 - i * 0.075, 0.008), gray)
+        ln.scale = (w / 2, 0.01, 0.002)
+    d = bpy.data.lights.new("Inside", "AREA")
+    d.size, d.color, d.energy = 1.2, (1, 0.12, 0.08), 0
+    lamp = bpy.data.objects.new("Inside", d)
+    bpy.context.collection.objects.link(lamp)
+    lamp.parent = R
+    lamp.location = (0, 0.55, 0.6)
+    lamp.rotation_euler = (math.radians(-120), 0, 0)
+    ANIM["lamp"] = d
+
+    # porta, presa na dobradiça da esquerda; segredo e manivela giram sobre ela
+    H = empty("Hinge", R, (-0.78, -0.73, 0))
+    door = child(prim("cube"), H, (0.78, 0, 0), mat("Door", srgb("#2a2222"), metal=0.6, rough=0.3))
+    door.scale = (0.77, 0.04, 0.77)
+    bevel(door, 0.03, 3)
+    D = empty("Dial", H, (0.58, -0.08, 0.12))
+    dial = child(prim("cylinder", radius=0.3, depth=0.1, vertices=64), D, (0, 0, 0), mat("Dial", INK, metal=0.9, rough=0.25))
+    dial.rotation_euler = (math.radians(90), 0, 0)
+    bevel(dial, 0.02)
+    tick_mat = mat("Tick", srgb("#1c1616"), rough=0.5)
+    for i in range(24):
+        a = math.tau * i / 24
+        tk = child(prim("cube"), D, (0.25 * math.cos(a), -0.055, 0.25 * math.sin(a)), tick_mat)
+        tk.scale = (0.006, 0.004, 0.03 if i % 6 else 0.05)
+        tk.rotation_euler = (0, -a + math.pi / 2, 0)
+    knob = child(prim("cylinder", radius=0.1, depth=0.12, vertices=32), D, (0, -0.07, 0), mat("Knob", srgb("#141010"), metal=0.5, rough=0.3))
+    knob.rotation_euler = (math.radians(90), 0, 0)
+    grip = child(prim("cube"), D, (0, -0.135, 0), INK_METAL)  # marca no botão: mostra o giro
+    grip.scale = (0.012, 0.006, 0.07)
+    mark = child(prim("cube"), H, (0.58, -0.13, 0.43), neon(16))
+    mark.scale = (0.015, 0.01, 0.03)
+    W = empty("Wheel", H, (1.2, -0.09, -0.18))
+    hub = child(prim("cylinder", radius=0.07, depth=0.12, vertices=32), W, (0, 0, 0), INK_METAL)
+    hub.rotation_euler = (math.radians(90), 0, 0)
+    for i in range(3):
+        a = math.radians(90 + 120 * i)
+        v = Vector((math.cos(a), 0, math.sin(a)))
+        sp = child(prim("cylinder", radius=0.022, depth=0.3, vertices=16), W, Vector((0, -0.04, 0)) + v * 0.15, INK_METAL)
+        sp.rotation_euler = v.to_track_quat("Z", "Y").to_euler()
+        child(smooth(prim("uv_sphere", radius=0.045)), W, Vector((0, -0.04, 0)) + v * 0.3, INK_METAL)
+    cv = text("CV", 0.26, neon(12), "serif", extrude=0.01)
+    child(cv, H, (1.2, -0.04, 0.45))
+    cv.rotation_euler = (math.radians(90), 0, 0)
+    ANIM.update(hinge=H, dial=D, wheel=W)
+    return R
+
+
+
+def build_mina():
+    """A mina do campo minado, sozinha e com fundo transparente: vira o 0 da página 404."""
+    R = root("Mine", (12, 0, 18))
+    black = mat("MineBody", srgb("#0b0909"), metal=0.7, rough=0.22)
+    keep(smooth(prim("uv_sphere", radius=0.5, segments=64, ring_count=32)), black, R)
+    golden = math.pi * (3 - math.sqrt(5))
+    for i in range(18):  # espinhos espalhados por igual (espiral de Fibonacci)
+        z = 1 - 2 * (i + 0.5) / 18
+        r = math.sqrt(1 - z * z)
+        v = Vector((r * math.cos(golden * i), r * math.sin(golden * i), z))
+        base = keep(prim("cylinder", radius=0.05, depth=0.22, vertices=16, location=v * 0.58), black, R)
+        base.rotation_euler = v.to_track_quat("Z", "Y").to_euler()
+        tip = keep(smooth(prim("uv_sphere", radius=0.065, segments=16, ring_count=8, location=v * 0.7)),
+                   mat("Tip", srgb("#2a2222"), metal=0.8, rough=0.3), R)
+    belt = keep(prim("torus", major_radius=0.51, minor_radius=0.025, major_segments=96, minor_segments=12),
+                neon(8), R)
+    return R
+
+
 BUILDERS = {
     "vinivinhos": build_vinivinhos, "doces": build_doces, "pagamentos": build_pagamentos,
     "cadastro": build_cadastro, "cifra": build_cifra, "calculadora": build_calculadora,
-    "campo": build_campo, "banco": build_banco,
+    "campo": build_campo, "banco": build_banco, "cofre": build_cofre, "mina": build_mina,
 }
 
 # ---------------------------------------------------------------- cena comum
@@ -556,7 +681,49 @@ def shot(path, yaw, pitch):
 
 
 sep = "\\" if "\\" in OUT else "/"
-if PREVIEW:
+
+
+def keyed(f, keys):
+    """Valor no quadro f, com transição suave entre os pares (quadro, valor)."""
+    if f <= keys[0][0]:
+        return keys[0][1]
+    for (f0, v0), (f1, v1) in zip(keys, keys[1:]):
+        if f <= f1:
+            t = (f - f0) / (f1 - f0)
+            t = t * t * (3 - 2 * t)
+            return v0 + (v1 - v0) * t
+    return keys[-1][1]
+
+
+if PROJECT == "mina":
+    # sem chão e com fundo transparente, para pousar sobre o fundo da 404
+    floor.hide_render = True
+    line.hide_render = True
+    scene.render.film_transparent = True
+    scene.render.image_settings.color_mode = "RGBA"
+    cam.location = (0, -9.5, 1.7)
+    cam.rotation_euler = (Vector((0, 0, 1.7)) - cam.location).to_track_quat("-Z", "Y").to_euler()
+    cam_d.lens = 75
+    cam_d.dof.use_dof = False
+    scene.render.resolution_x = scene.render.resolution_y = 640
+    shot(f"{OUT}{sep}mina.png", 0, 0)
+elif PROJECT == "cofre":
+    # a animação que a rolagem controla: o segredo gira, a manivela vira e a porta abre
+    VAULT_FRAMES = 48
+    cam.location = (1.1, -8.8, 2.3)
+    cam.rotation_euler = (Vector((0.1, 0, 1.6)) - cam.location).to_track_quat("-Z", "Y").to_euler()
+    cam_d.lens = 55
+    cam_d.dof.aperture_fstop = 4
+    scene.render.resolution_x, scene.render.resolution_y = 960, 640
+    frames = [0, 16, 28, 47] if PREVIEW else range(VAULT_FRAMES)
+    for f in frames:
+        ANIM["dial"].rotation_euler.y = math.radians(keyed(f, [(0, 0), (6, 360), (10, 250), (14, 330)]))
+        ANIM["wheel"].rotation_euler.y = math.radians(keyed(f, [(12, 0), (20, -100)]))
+        ANIM["hinge"].rotation_euler.z = math.radians(keyed(f, [(18, 0), (44, -108)]))
+        ANIM["lamp"].energy = keyed(f, [(18, 0), (32, 180)])
+        scene.render.filepath = f"{OUT}{sep}cofre{sep}f_{f:02d}.png"
+        bpy.ops.render.render(write_still=True)
+elif PREVIEW:
     scene.render.resolution_x, scene.render.resolution_y = 1140, 600
     shot(f"{OUT}{sep}{PROJECT}-preview.png", 0, 0)
 else:

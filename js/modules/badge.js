@@ -152,9 +152,9 @@ const whenIdle = () => new Promise((resolve) => {
 async function start() {
   if (!stage) return;
   await whenIdle();
-  // a versão no endereço garante que um lanyard.js antigo em cache (que só aceitava
-  // imagens por URL) não seja usado com este badge.js, que entrega canvas
-  const { createLanyard } = await import('../components/lanyard.js?v=2');
+  // a versão no endereço garante que um lanyard.js antigo em cache não seja usado com este
+  // badge.js (v2: imagens em canvas; v3: nudge(), o empurrão da rolagem)
+  const { createLanyard } = await import('../components/lanyard.js?v=3');
 
   await fontsReady('400 128px "Instrument Serif"', '500 50px Geist', '500 26px "Geist Mono"');
   const [photo, logo] = await Promise.all([
@@ -177,6 +177,32 @@ async function start() {
   // sem WebGL a foto estática aparece no lugar
   holder.classList.toggle('is-3d', Boolean(lanyard));
   holder.classList.toggle('no-3d', !lanyard);
+  if (lanyard && lanyard.nudge) swayOnScroll(lanyard);
+}
+
+/* a rolagem dá um tranco no crachá: rolando rápido, ele quica e balança, como se a página
+   tivesse sido puxada. O empurrão é proporcional à velocidade e tem teto, para não voar */
+function swayOnScroll(lanyard) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let lastY = window.scrollY;
+  let lastT = performance.now();
+  let raf = 0;
+  const onScroll = () => {
+    if (raf) return;
+    raf = requestAnimationFrame((t) => {
+      raf = 0;
+      const dy = window.scrollY - lastY;
+      const dt = Math.max(16, t - lastT);
+      lastY = window.scrollY;
+      lastT = t;
+      if (window.scrollY > window.innerHeight * 1.2) return; // crachá fora da tela
+      const speed = Math.max(-1, Math.min(1, dy / dt / 4)); // px/ms, normalizado
+      if (Math.abs(speed) < 0.05) return;
+      // descendo a página, o conteúdo sobe e o crachá "fica para trás": cai e tomba para frente
+      lanyard.nudge(speed * 3, -speed * 14, speed * 6);
+    });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
 }
 
 start().catch(() => holder?.classList.add('no-3d'));

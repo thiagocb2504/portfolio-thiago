@@ -11,6 +11,7 @@ Portfólio pessoal feito em **HTML, CSS e JavaScript puro**, sem framework e sem
 - **Experiência:** CDS Solutions, FI Group e INSS
 - **Projetos:** órbita interativa com os projetos, cada um representado por um objeto 3D que se vira para o cursor; cada projeto abre uma janela com detalhes, telas e links
 - **Stack:** tecnologias e como uso IA (Claude) no dia a dia
+- **Currículo:** um cofre que abre conforme a rolagem, com o currículo lá dentro; ele abre numa janela do site, com botão de baixar
 - **Formação e contato:** cursos, pasta com os certificados (clique para ampliar), currículo em PDF, e-mail, WhatsApp, LinkedIn e GitHub
 
 ## Decisões técnicas
@@ -41,6 +42,8 @@ Portfólio pessoal feito em **HTML, CSS e JavaScript puro**, sem framework e sem
 │   │   ├── electric-borders.js   bordas elétricas dos cards
 │   │   ├── badge.js              desenha e monta o crachá 3D
 │   │   ├── projects-orbit.js     órbita dos projetos
+│   │   ├── vault.js              cofre do currículo, que abre com a rolagem
+│   │   ├── cv-viewer.js          currículo numa janela do site, com botão de baixar
 │   │   ├── certificates.js       pasta de certificados e janela ampliada
 │   │   ├── animate-in.js         entrada animada dos blocos
 │   │   ├── github-live.js        repositórios e commits recentes pela API do GitHub
@@ -57,11 +60,16 @@ Portfólio pessoal feito em **HTML, CSS e JavaScript puro**, sem framework e sem
 │       ├── lanyard.js            Lanyard (three.js)
 │       ├── animated-content.js   AnimatedContent (GSAP)
 │       ├── orbit-images.js       OrbitImages
+│       ├── sprite-turn.js        objeto 3D pré-renderizado que se vira para o cursor (ou giroscópio)
+│       ├── sprite-scrub.js       animação pré-renderizada controlada pela rolagem
 │       └── folder.js             Folder
 └── assets/
     ├── CV_TI_THIAGO_BRITO.pdf    currículo
     ├── img/                      fotos e logo da CDS Solutions usados no crachá
     ├── certificados/             certificados de tecnologia em WebP (miniatura e ampliado)
+    ├── cofre/                    a porta do cofre abrindo (sprite) e as imagens fechada e aberta
+    ├── cv/                       o currículo em imagem, para a janela no celular (veja tools/cv/)
+    ├── 3d/                       vitrine dos objetos 3D em vídeo e WebP animado
     └── projetos/                 capturas de tela dos projetos web; em 3d/, as capas 3D
 ```
 
@@ -70,7 +78,8 @@ Cada módulo em `js/modules/` importa um componente de `js/components/` e o apli
 ## Capas 3D
 
 Os objetos da órbita são modelados por código no Blender e renderizados em 33 ângulos, juntados numa sprite.
-Na página, o quadro muda conforme o cursor, sem WebGL. Como gerar: [`tools/3d/README.md`](tools/3d/README.md).
+Na página, o quadro muda conforme o cursor (no celular, pelo giroscópio), sem WebGL. O cofre do currículo usa a
+mesma técnica com a rolagem, e a mina da página 404 também saiu do Blender. Como gerar: [`tools/3d/README.md`](tools/3d/README.md).
 
 ## Versão em inglês
 
@@ -89,6 +98,7 @@ Os textos que vêm do JavaScript leem o `<html lang>` da página e escolhem o id
 `assets/og/og-pt.jpg` e `og-en.jpg` (1200×630) aparecem quando o link é compartilhado no WhatsApp, LinkedIn etc.
 Elas são desenhadas em `tools/og/og.html` com as mesmas fontes e cores do site: abra a página (com `?lang=en` para a
 versão em inglês) no servidor local, fotografe a área de 1200×630 do canto superior esquerdo e salve em `assets/og/`.
+A página Como fiz tem a sua própria (`og-como-fiz-pt.jpg` e `-en.jpg`), com os objetos 3D, gerada por `tools/3d/vitrine.py`.
 
 ## Rodar localmente
 

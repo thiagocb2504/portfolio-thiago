@@ -148,7 +148,23 @@ const commands = {
     about: EN ? 'open my résumé (PDF)' : 'abre meu currículo (PDF)',
     run: (out) => {
       out(T.opening('CV'), 'muted');
-      window.open(link('CV_TI_THIAGO_BRITO.pdf'), '_blank', 'noopener');
+      close();
+      // o clique no link abre a janela do currículo (cv-viewer.js); sem ela, abre o PDF numa aba
+      $('a[href*="CV_TI_THIAGO_BRITO.pdf"]:not([tabindex="-1"])')?.click();
+    }
+  },
+  vault: {
+    names: ['cofre', 'vault'],
+    about: EN ? 'open the safe where my résumé is' : 'abre o cofre onde está meu currículo',
+    run: (out) => {
+      const vault = $('#cofre');
+      if (!vault) return;
+      out(EN ? 'combination: 36 · 12 · 48' : 'segredo: 36 · 12 · 48', 'accent');
+      out(EN ? 'turning the dial...' : 'girando o segredo...', 'muted');
+      close();
+      // rolar até o fim da seção é o que abre a porta (js/modules/vault.js)
+      const end = vault.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
+      window.scrollTo({ top: Math.max(0, end), behavior: 'smooth' });
     }
   },
   github: {

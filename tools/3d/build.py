@@ -8,7 +8,7 @@ Lê tools/3d/out/<projeto>/r{linha}_c{coluna}.png e grava em assets/projetos/3d/
 """
 import sys
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageChops
 
 COLS, ROWS = 11, 3
 HERE = Path(__file__).resolve().parent
@@ -33,5 +33,26 @@ def build(project):
     print(f"{name}: frente {sizes[0]} KB, sprite {sizes[1]} KB ({w * COLS}×{h * ROWS})")
 
 
+def build_cofre(frames=48, cols=8):
+    """A porta do cofre abrindo: quadros em ordem, cols por linha."""
+    src = HERE / "out" / "cofre"
+    # o preto puro do render vira a cor do fundo da página (#0b0909), para não aparecer o retângulo
+    paper = Image.new("RGB", (1, 1), (11, 9, 9))
+    ims = [ImageChops.lighter(im, paper.resize(im.size))
+           for im in (Image.open(src / f"f_{f:02d}.png").convert("RGB") for f in range(frames))]
+    w, h = ims[0].size
+    rows = -(-frames // cols)
+    sheet = Image.new("RGB", (w * cols, h * rows))
+    for f, im in enumerate(ims):
+        sheet.paste(im, ((f % cols) * w, (f // cols) * h))
+    dest = HERE.parent.parent / "assets" / "cofre"
+    dest.mkdir(parents=True, exist_ok=True)
+    ims[0].save(dest / "cofre-fechado.webp", quality=80, method=6)
+    ims[-1].save(dest / "cofre-aberto.webp", quality=80, method=6)
+    sheet.save(dest / "cofre-sprite.webp", quality=72, method=6)
+    for f in ("cofre-fechado.webp", "cofre-aberto.webp", "cofre-sprite.webp"):
+        print(f"{f}: {round((dest / f).stat().st_size / 1024, 1)} KB")
+
+
 for p in sys.argv[1:]:
-    build(p)
+    build_cofre() if p == "cofre" else build(p)

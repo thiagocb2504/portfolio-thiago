@@ -322,5 +322,16 @@
  "Testes unitários com Vitest e Testing Library e testes de ponta a ponta com Playwright": "Unit tests with Vitest and Testing Library, and end-to-end tests with Playwright",
  "Deploy automático no GitHub Pages com GitHub Actions": "Automatic deploy to GitHub Pages with GitHub Actions",
  "SEO com dados estruturados de confeitaria, sitemap e imagem para redes sociais": "SEO with bakery structured data, a sitemap and a social sharing image",
- "Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Motion · WebGL (ogl) · Vitest · Playwright": "Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Motion · WebGL (ogl) · Vitest · Playwright"
+ "Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Motion · WebGL (ogl) · Vitest · Playwright": "Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · Motion · WebGL (ogl) · Vitest · Playwright",
+ "Tudo o que eu fiz,": "Everything I've done,",
+ "guardado a sete chaves.": "locked away in a safe.",
+ "Role para abrir o cofre": "Scroll to open the safe",
+ "Baixar currículo em PDF": "Download résumé (PDF)",
+ "Cofre aberto, com o currículo de Thiago Brito na prateleira": "Open safe with Thiago Brito's résumé on the shelf",
+ "Abrir currículo (PDF)": "Open résumé (PDF)",
+ "Currículo · Thiago Brito": "Résumé · Thiago Brito",
+ "Nova aba": "New tab",
+ "Fechar currículo": "Close résumé",
+ "Ver currículo": "View résumé",
+ "Ver ou baixar PDF": "View or download PDF"
 }

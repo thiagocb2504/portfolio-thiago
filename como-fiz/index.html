@@ -16,7 +16,7 @@
   <meta property="og:url" content="https://thiagobrito.is-a.dev/como-fiz/" />
   <meta property="og:site_name" content="Thiago Brito" />
   <meta property="og:locale" content="pt_BR" />
-  <meta property="og:image" content="https://thiagobrito.is-a.dev/assets/og/og-pt.jpg" />
+  <meta property="og:image" content="https://thiagobrito.is-a.dev/assets/og/og-como-fiz-pt.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -79,12 +79,13 @@
           <li><a href="#sem-build"><span>01</span>Sem build</a></li>
           <li><a href="#componentes"><span>02</span>Efeitos em JS puro</a></li>
           <li><a href="#webgl"><span>03</span>Limite do WebGL</a></li>
-          <li><a href="#desempenho"><span>04</span>Desempenho medido</a></li>
-          <li><a href="#acessibilidade"><span>05</span>Conteúdo primeiro</a></li>
-          <li><a href="#idiomas"><span>06</span>Dois idiomas</a></li>
-          <li><a href="#detalhes"><span>07</span>Detalhes</a></li>
-          <li><a href="#bugs"><span>08</span>Bugs que ensinaram</a></li>
-          <li><a href="#processo"><span>09</span>Como trabalhei</a></li>
+          <li><a href="#objetos-3d"><span>04</span>Objetos 3D</a></li>
+          <li><a href="#desempenho"><span>05</span>Desempenho medido</a></li>
+          <li><a href="#acessibilidade"><span>06</span>Conteúdo primeiro</a></li>
+          <li><a href="#idiomas"><span>07</span>Dois idiomas</a></li>
+          <li><a href="#detalhes"><span>08</span>Detalhes</a></li>
+          <li><a href="#bugs"><span>09</span>Bugs que ensinaram</a></li>
+          <li><a href="#processo"><span>10</span>Como trabalhei</a></li>
         </ol>
       </nav>
 
@@ -106,7 +107,7 @@
           <div class="note-callout">
             <strong>O custo da escolha:</strong> sem build não existe nome de arquivo com hash. Quando mudo um
             módulo, o navegador pode continuar usando a versão antiga guardada em cache. Isso já me causou um bug
-            (está na seção 08), e a solução foi versionar a importação, como em <code>lanyard.js?v=2</code>.
+            (está na seção 09), e a solução foi versionar a importação, como em <code>lanyard.js?v=2</code>.
           </div>
         </section>
 
@@ -147,8 +148,44 @@
           </p>
         </section>
 
-        <section class="nsec" id="desempenho">
+        <section class="nsec" id="objetos-3d">
           <span class="note-index mono">04</span>
+          <h2>Objetos 3D sem WebGL</h2>
+          <p>
+            Cada projeto da órbita virou um objeto 3D: garrafa e taça para a loja de vinhos, um cartão com o
+            número de teste <code>4242</code> para o sistema de pagamentos, um cofre para o banco em C. Eles são
+            modelados por código, em Python, dentro do Blender (<code>tools/3d/render.py</code>), com as cores e
+            as fontes do site, e renderizados em Cycles.
+          </p>
+          <p>
+            O caminho óbvio seria carregar os modelos com three.js, mas seriam mais oito cenas 3D numa página que
+            já vive no limite de contextos WebGL (seção 03). Então o 3D acontece antes, no Blender: cada objeto
+            é renderizado em 33 ângulos (11 na horizontal × 3 na vertical), juntados numa única imagem. Na
+            página, o <code>sprite-turn.js</code> só escolhe o ângulo que aponta para o cursor. Cada quadro custa
+            um <code>background-position</code>.
+          </p>
+          <ul class="parts">
+            <li><b>51 KB</b><span>as 8 imagens de frente, que todo mundo baixa</span></li>
+            <li><b>1,3 MB</b><span>os 33 ângulos dos 8 objetos, só com mouse e quando a órbita chega perto da tela</span></li>
+            <li><b>20 min</b><span>para renderizar tudo na CPU, uma vez só</span></li>
+          </ul>
+          <p>
+            No celular, os objetos seguem a inclinação do aparelho pelo giroscópio; no iPhone, o Safari pede
+            permissão no primeiro toque. Com economia de dados ou movimento reduzido, fica só a imagem de frente.
+          </p>
+          <p>
+            O cofre antes do contato usa a mesma ideia com outro controle: 48 quadros da porta abrindo,
+            escolhidos pela rolagem. O segredo gira, a manivela vira, a porta abre e o currículo aparece lá dentro.
+          </p>
+          <div class="note-callout">
+            <strong>Por que pré-renderizar:</strong> o visual de um render com luz de verdade (a luz vermelha de
+            contorno ilumina só os objetos, com <em>light linking</em>) pelo custo de uma imagem comum, sem
+            depender da placa de vídeo de quem visita.
+          </div>
+        </section>
+
+        <section class="nsec" id="desempenho">
+          <span class="note-index mono">05</span>
           <h2>Desempenho medido, não estimado</h2>
           <p>
             Rodei o Lighthouse 12 no simulador de celular e no de computador. Estas são as notas depois dos
@@ -216,7 +253,7 @@
         </section>
 
         <section class="nsec" id="acessibilidade">
-          <span class="note-index mono">05</span>
+          <span class="note-index mono">06</span>
           <h2>Conteúdo primeiro, efeito depois</h2>
           <p>
             Todo o texto está no HTML. Se um efeito não carregar, seja porque o navegador não tem WebGL ou porque
@@ -232,7 +269,7 @@
         </section>
 
         <section class="nsec" id="idiomas">
-          <span class="note-index mono">06</span>
+          <span class="note-index mono">07</span>
           <h2>Dois idiomas, um HTML</h2>
           <p>
             Eu só edito a versão em português. Um script em Python (<code>tools/i18n/build_en.py</code>) lê o
@@ -248,7 +285,7 @@
         </section>
 
         <section class="nsec" id="detalhes">
-          <span class="note-index mono">07</span>
+          <span class="note-index mono">08</span>
           <h2>Detalhes que gostei de fazer</h2>
           <ul>
             <li>
@@ -271,11 +308,24 @@
               <strong>Prévia de link.</strong> A imagem que aparece quando o link é compartilhado no WhatsApp ou no
               LinkedIn é uma página HTML com as mesmas fontes e cores do site, fotografada em 1200×630.
             </li>
+            <li>
+              <strong>Circuito na experiência.</strong> A trilha neon que desce pela lista e acende cada emprego é só
+              CSS: <code>animation-timeline: view()</code> e uma porcentagem registrada com <code>@property</code>
+              para poder ser animada. Navegadores sem suporte mostram a trilha inteira.
+            </li>
+            <li>
+              <strong>Crachá que sente a rolagem.</strong> Rolando rápido, o crachá leva um empurrão proporcional à
+              velocidade, com teto, e a física de corda faz o resto.
+            </li>
+            <li>
+              <strong>404 com mina.</strong> O zero da página de erro é a mina do campo minado, renderizada com
+              fundo transparente. Clicar nela dá um susto.
+            </li>
           </ul>
         </section>
 
         <section class="nsec" id="bugs">
-          <span class="note-index mono">08</span>
+          <span class="note-index mono">09</span>
           <h2>Bugs que me ensinaram algo</h2>
           <ul class="bugs">
             <li>
@@ -334,11 +384,41 @@
                 <dd>Fazer o degradê cobrir a caixa inteira, sem repetir (<code>background-origin: border-box</code> e <code>no-repeat</code>).</dd>
               </dl>
             </li>
+            <li>
+              <h3>Os cantos que viraram dentes</h3>
+              <dl>
+                <dt>Sintoma</dt>
+                <dd>O cartão e as teclas da calculadora saíram do Blender com os cantos recortados para dentro.</dd>
+                <dt>Causa</dt>
+                <dd>
+                  Dois erros juntos. A placa de partida tinha um vértice no meio, que o chanfro transformou numa cruz
+                  em cada tecla. E o chanfro por código (<code>bmesh.ops.bevel</code>) usa perfil 0 por padrão, que
+                  deixa o canto côncavo; o botão Bevel da interface usa 0,5.
+                </dd>
+                <dt>Correção</dt>
+                <dd>Placa com só 4 vértices e <code>profile=0.5</code> explícito.</dd>
+              </dl>
+            </li>
+            <li>
+              <h3>O retângulo em volta do cofre</h3>
+              <dl>
+                <dt>Sintoma</dt>
+                <dd>Um retângulo um pouco mais escuro aparecia em volta do cofre animado.</dd>
+                <dt>Causa</dt>
+                <dd>
+                  O fundo do render é preto puro, e o da página é <code>#0b0909</code>. Tentei
+                  <code>mix-blend-mode: lighten</code>, que não resolveu: o fundo do <code>body</code> é pintado no
+                  canvas da página, e o canvas não entra na mistura.
+                </dd>
+                <dt>Correção</dt>
+                <dd>O <code>build.py</code> clareia o preto até <code>#0b0909</code> antes de montar a sprite.</dd>
+              </dl>
+            </li>
           </ul>
         </section>
 
         <section class="nsec" id="processo">
-          <span class="note-index mono">09</span>
+          <span class="note-index mono">10</span>
           <h2>Como trabalhei</h2>
           <p>
             Usei o Claude Code como par de programação, do mesmo jeito que uso no trabalho. Eu defino o que

@@ -23,6 +23,10 @@ Cores e fontes são as do site (`css/style.css`, Geist Mono e Instrument Serif).
 - `render.py`: modela o objeto e renderiza os quadros (roda dentro do Blender)
 - `render-all.sh`: renderiza e monta todos os projetos de uma vez (uns 20 minutos na CPU)
 - `build.py`: junta os quadros e grava em `assets/projetos/3d/` o quadro de frente e a sprite
+  (com `cofre`, grava em `assets/cofre/` a porta abrindo)
+- `vitrine.py`: os 8 objetos em duas prateleiras, feitos das sprites: quadros do vídeo, o WebP
+  animado (`assets/3d/vitrine.webp`, para o README do GitHub) e a prévia de link da página Como fiz
+- `encode.py`: junta os quadros da vitrine em MP4 com o ffmpeg que vem dentro do Blender
 - `fonts/`: fontes do Google Fonts (licença OFL), usadas nos textos em relevo
 - `out/`: quadros renderizados (não vão para o git)
 
@@ -49,6 +53,19 @@ python3 build.py banco
 
 Acrescente `preview` no fim do comando do Blender para renderizar só o quadro de frente, em
 1140×600, e conferir o modelo antes de renderizar os 33 ângulos.
+
+## Outros renders
+
+- **Cofre do currículo** (`cofre`): o cofre oco, com a porta numa dobradiça. São 48 quadros: o segredo
+  gira, a manivela vira e a porta abre. Na página, `js/modules/vault.js` escolhe o quadro pela rolagem.
+- **Mina** (`mina`): a mina do campo minado com fundo transparente, que vira o 0 da página 404
+  (`assets/img/mina.webp`, recortada depois do render).
+- **Vitrine**: depois das sprites prontas,
+
+```bash
+python3 tools/3d/vitrine.py
+cd tools/3d && "$B" -b -P "$(w encode.py)" -- "$(w out/vitrine)" "$(w ../../assets/3d)\\vitrine.mp4"
+```
 
 ## Na página
 

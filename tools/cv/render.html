@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Currículo em imagem</title>
+  <!--
+    Desenha a 1ª página do currículo num canvas do tamanho da janela, para o Chrome sem janela
+    fotografar (veja tools/cv/README.md). O site mostra essa imagem no celular, onde PDF dentro
+    da página costuma não funcionar. O PDF.js fica só aqui, não no site.
+  -->
+  <style>
+    html, body { margin: 0; background: #fff; overflow: hidden; }
+    canvas { display: block; }
+  </style>
+</head>
+
+<body>
+  <canvas></canvas>
+  <script type="module">
+    window.addEventListener('error', (e) => { document.title = 'erro: ' + e.message; });
+    window.addEventListener('unhandledrejection', (e) => { document.title = 'erro: ' + (e.reason && e.reason.message); });
+    import * as pdfjs from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.min.mjs';
+    pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.worker.min.mjs';
+
+    const pdf = await pdfjs.getDocument({ url: '/assets/CV_TI_THIAGO_BRITO.pdf' }).promise;
+    const page = await pdf.getPage(1);
+    const base = page.getViewport({ scale: 1 });
+    const viewport = page.getViewport({ scale: window.innerWidth / base.width });
+    const canvas = document.querySelector('canvas');
+    canvas.width = Math.round(viewport.width);
+    canvas.height = Math.round(viewport.height);
+    await page.render({ canvas, viewport }).promise;
+    document.title = 'pronto';
+  </script>
+</body>
+
+</html>

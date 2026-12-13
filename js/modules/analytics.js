@@ -42,7 +42,8 @@ if (GOATCOUNTER && !local) {
     const link = event.target.closest('a');
     if (!link) return;
     const href = link.getAttribute('href') || '';
-    if (href.includes('CV_TI_THIAGO_BRITO.pdf')) send('clique/curriculo', 'Currículo aberto');
+    if (href.includes('CV_TI_THIAGO_BRITO.pdf') && link.hasAttribute('download')) send('clique/curriculo-baixar', 'Currículo baixado');
+    else if (href.includes('CV_TI_THIAGO_BRITO.pdf')) send('clique/curriculo', 'Currículo aberto');
     else if (href.startsWith('mailto:')) send('clique/email', 'E-mail');
     else if (href.includes('wa.me')) send('clique/whatsapp', 'WhatsApp');
     else if (href.includes('linkedin.com')) send('clique/linkedin', 'LinkedIn');

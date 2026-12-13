@@ -43,8 +43,35 @@
       animation: neon-on 1.1s steps(1) both, neon-faulty 5.8s steps(1) 1.1s infinite;
     }
 
-    .lost-code em {
-      font-style: italic;
+    /* a mina do campo minado (renderizada no Blender) no lugar do 0 */
+    .lost-code {
+      display: flex;
+      align-items: center;
+    }
+
+    .lost-mine {
+      width: .9em;
+      height: .9em;
+      margin: 0 -.04em;
+      cursor: pointer;
+      filter: drop-shadow(0 0 24px rgba(255, 0, 0, .45));
+      animation: mine-float 4.5s ease-in-out infinite;
+    }
+
+    .lost-mine.is-boom {
+      animation: mine-boom .6s steps(2) both;
+    }
+
+    @keyframes mine-float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-.05em) rotate(8deg); }
+    }
+
+    @keyframes mine-boom {
+      0% { transform: scale(1); filter: drop-shadow(0 0 24px rgba(255, 0, 0, .45)); }
+      30% { transform: scale(1.18) rotate(-6deg); filter: brightness(2.4) drop-shadow(0 0 60px #ff2a2a); }
+      60% { transform: scale(.94) rotate(5deg); }
+      100% { transform: scale(1); filter: drop-shadow(0 0 24px rgba(255, 0, 0, .45)); }
     }
 
     .lost-kicker {
@@ -76,7 +103,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .lost-code {
+      .lost-code,
+      .lost-mine {
         animation: none;
       }
     }
@@ -86,10 +114,10 @@
 <body>
   <main class="lost">
     <p class="lost-kicker mono" data-en="Error 404">Erro 404</p>
-    <p class="lost-code" aria-hidden="true">4<em>0</em>4</p>
-    <h1 class="lost-title" data-en="This page doesn't exist">Essa página não existe</h1>
-    <p class="lost-text" data-en="The link may be broken or the page may have moved. The portfolio is still right here.">
-      O link pode estar quebrado ou a página mudou de lugar. O portfólio continua aqui.
+    <p class="lost-code" aria-hidden="true">4<img class="lost-mine" src="/assets/img/mina.webp" width="480" height="480" alt="">4</p>
+    <h1 class="lost-title" data-en="You stepped on a mine">Você pisou numa mina</h1>
+    <p class="lost-text" data-en="This page doesn't exist: the link may be broken or the page may have moved. The portfolio is still in one piece.">
+      Essa página não existe: o link pode estar quebrado ou ela mudou de lugar. O portfólio continua inteiro.
     </p>
     <div class="lost-actions">
       <a class="btn btn-solid" href="/" data-en="Back to home" data-en-href="/en/">Voltar ao início</a>
@@ -107,6 +135,21 @@
       document.querySelectorAll('[data-en]').forEach(function (el) {
         el.textContent = el.getAttribute('data-en');
         if (el.hasAttribute('data-en-href')) el.setAttribute('href', el.getAttribute('data-en-href'));
+      });
+    })();
+  </script>
+  <script>
+    // clicar na mina faz ela "explodir" (só um susto)
+    (function () {
+      var mine = document.querySelector('.lost-mine');
+      if (!mine) return;
+      mine.addEventListener('click', function () {
+        mine.classList.remove('is-boom');
+        void mine.offsetWidth;
+        mine.classList.add('is-boom');
+      });
+      mine.addEventListener('animationend', function (e) {
+        if (e.animationName === 'mine-boom') mine.classList.remove('is-boom');
       });
     })();
   </script>

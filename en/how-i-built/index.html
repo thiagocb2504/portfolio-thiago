@@ -16,7 +16,7 @@
   <meta property="og:url" content="https://thiagobrito.is-a.dev/en/how-i-built/" />
   <meta property="og:site_name" content="Thiago Brito" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:image" content="https://thiagobrito.is-a.dev/assets/og/og-en.jpg" />
+  <meta property="og:image" content="https://thiagobrito.is-a.dev/assets/og/og-como-fiz-en.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -79,12 +79,13 @@
           <li><a href="#sem-build"><span>01</span>No build</a></li>
           <li><a href="#componentes"><span>02</span>Effects in plain JS</a></li>
           <li><a href="#webgl"><span>03</span>The WebGL limit</a></li>
-          <li><a href="#desempenho"><span>04</span>Measured performance</a></li>
-          <li><a href="#acessibilidade"><span>05</span>Content first</a></li>
-          <li><a href="#idiomas"><span>06</span>Two languages</a></li>
-          <li><a href="#detalhes"><span>07</span>Details</a></li>
-          <li><a href="#bugs"><span>08</span>Bugs that taught me</a></li>
-          <li><a href="#processo"><span>09</span>How I worked</a></li>
+          <li><a href="#objetos-3d"><span>04</span>3D objects</a></li>
+          <li><a href="#desempenho"><span>05</span>Measured performance</a></li>
+          <li><a href="#acessibilidade"><span>06</span>Content first</a></li>
+          <li><a href="#idiomas"><span>07</span>Two languages</a></li>
+          <li><a href="#detalhes"><span>08</span>Details</a></li>
+          <li><a href="#bugs"><span>09</span>Bugs that taught me</a></li>
+          <li><a href="#processo"><span>10</span>How I worked</a></li>
         </ol>
       </nav>
 
@@ -105,7 +106,7 @@
           </p>
           <div class="note-callout">
             <strong>The cost of that choice:</strong> without a build there are no hashed file names. When I change
-            a module, the browser may keep using the old cached version. That caused one of the bugs in section 08,
+            a module, the browser may keep using the old cached version. That caused one of the bugs in section 09,
             and the fix was to version the import, as in <code>lanyard.js?v=2</code>.
           </div>
         </section>
@@ -147,8 +148,45 @@
           </p>
         </section>
 
-        <section class="nsec" id="desempenho">
+        <section class="nsec" id="objetos-3d">
           <span class="note-index mono">04</span>
+          <h2>3D objects without WebGL</h2>
+          <p>
+            Every project in the orbit became a 3D object: a bottle and a glass for the wine shop, a card with the
+            <code>4242</code> test number for the payments system, a safe for the bank written in C. They are
+            modelled in code, in Python, inside Blender (<code>tools/3d/render.py</code>), with the site's colours
+            and fonts, and rendered in Cycles.
+          </p>
+          <p>
+            The obvious route would be loading the models with three.js, but that means eight more 3D scenes on a
+            page that already lives at the WebGL context limit (section 03). So the 3D happens beforehand, in
+            Blender: each object is rendered from 33 angles (11 horizontal × 3 vertical), packed into a single
+            image. On the page, <code>sprite-turn.js</code> just picks the angle that points at the cursor. Each
+            frame costs one <code>background-position</code>.
+          </p>
+          <ul class="parts">
+            <li><b>51 KB</b><span>the 8 front images, which everyone downloads</span></li>
+            <li><b>1.3 MB</b><span>the 33 angles of the 8 objects, only with a mouse and when the orbit gets close</span></li>
+            <li><b>20 min</b><span>to render everything on the CPU, once</span></li>
+          </ul>
+          <p>
+            On phones, the objects follow the device tilt through the gyroscope; on iPhone, Safari asks for
+            permission on the first tap. With data saver or reduced motion, only the front image is shown.
+          </p>
+          <p>
+            The safe before the contact section uses the same idea with a different control: 48 frames of the door
+            opening, picked by scrolling. The dial turns, the handle spins, the door opens and the résumé shows up
+            inside.
+          </p>
+          <div class="note-callout">
+            <strong>Why pre-render:</strong> the look of a properly lit render (the red rim light only hits the
+            objects, through <em>light linking</em>) for the cost of a regular image, without depending on the
+            visitor's graphics card.
+          </div>
+        </section>
+
+        <section class="nsec" id="desempenho">
+          <span class="note-index mono">05</span>
           <h2>Measured, not guessed</h2>
           <p>
             I ran Lighthouse 12 with the mobile and desktop presets. These are the scores after the fixes, measured
@@ -215,7 +253,7 @@
         </section>
 
         <section class="nsec" id="acessibilidade">
-          <span class="note-index mono">05</span>
+          <span class="note-index mono">06</span>
           <h2>Content first, effects second</h2>
           <p>
             All the text lives in the HTML. If an effect fails to load, because the browser has no WebGL or the CDN
@@ -231,7 +269,7 @@
         </section>
 
         <section class="nsec" id="idiomas">
-          <span class="note-index mono">06</span>
+          <span class="note-index mono">07</span>
           <h2>Two languages, one HTML</h2>
           <p>
             I only edit the Portuguese version. A Python script (<code>tools/i18n/build_en.py</code>) reads
@@ -247,7 +285,7 @@
         </section>
 
         <section class="nsec" id="detalhes">
-          <span class="note-index mono">07</span>
+          <span class="note-index mono">08</span>
           <h2>Details I enjoyed building</h2>
           <ul>
             <li>
@@ -270,11 +308,24 @@
               <strong>Link preview.</strong> The image shown when the link is shared on WhatsApp or LinkedIn is an HTML
               page with the site's own fonts and colors, captured at 1200×630.
             </li>
+            <li>
+              <strong>Circuit in the experience list.</strong> The neon trace that runs down the list and lights up
+              each job is CSS only: <code>animation-timeline: view()</code> plus a percentage registered with
+              <code>@property</code> so it can be animated. Browsers without support show the whole trace.
+            </li>
+            <li>
+              <strong>A badge that feels the scroll.</strong> Scroll fast and the badge gets a push proportional to
+              the speed, with a cap, and the rope physics does the rest.
+            </li>
+            <li>
+              <strong>A 404 with a mine.</strong> The zero on the error page is the Minesweeper mine, rendered with a
+              transparent background. Clicking it gives you a scare.
+            </li>
           </ul>
         </section>
 
         <section class="nsec" id="bugs">
-          <span class="note-index mono">08</span>
+          <span class="note-index mono">09</span>
           <h2>Bugs that taught me something</h2>
           <ul class="bugs">
             <li>
@@ -331,11 +382,41 @@
                 <dd>Make the gradient cover the whole box without repeating (<code>background-origin: border-box</code> and <code>no-repeat</code>).</dd>
               </dl>
             </li>
+            <li>
+              <h3>The corners that turned into teeth</h3>
+              <dl>
+                <dt>Symptom</dt>
+                <dd>The card and the calculator keys came out of Blender with their corners cut inwards.</dd>
+                <dt>Cause</dt>
+                <dd>
+                  Two mistakes at once. The starting plate had a vertex in the middle, which the bevel turned into a
+                  cross on every key. And the bevel in code (<code>bmesh.ops.bevel</code>) defaults to profile 0,
+                  which makes a concave corner; the Bevel tool in the interface uses 0.5.
+                </dd>
+                <dt>Fix</dt>
+                <dd>A plate with only 4 vertices and an explicit <code>profile=0.5</code>.</dd>
+              </dl>
+            </li>
+            <li>
+              <h3>The rectangle around the safe</h3>
+              <dl>
+                <dt>Symptom</dt>
+                <dd>A slightly darker rectangle showed up around the animated safe.</dd>
+                <dt>Cause</dt>
+                <dd>
+                  The render background is pure black and the page's is <code>#0b0909</code>. I tried
+                  <code>mix-blend-mode: lighten</code>, which didn't work: the <code>body</code> background is painted
+                  on the page canvas, and the canvas isn't part of the blend.
+                </dd>
+                <dt>Fix</dt>
+                <dd><code>build.py</code> lifts the black up to <code>#0b0909</code> before building the sprite.</dd>
+              </dl>
+            </li>
           </ul>
         </section>
 
         <section class="nsec" id="processo">
-          <span class="note-index mono">09</span>
+          <span class="note-index mono">10</span>
           <h2>How I worked</h2>
           <p>
             I used Claude Code as a pair programmer, the same way I do at work. I define what I want, test every
