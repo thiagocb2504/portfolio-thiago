@@ -50,7 +50,6 @@ Portfólio pessoal feito em **HTML, CSS e JavaScript puro**, sem framework e sem
 │   │   ├── stack-keyboard.js     a Stack como teclado 3D, com onde usei cada tecnologia
 │   │   ├── project-extras.js     janela de projeto: resumo, objeto 3D que gira arrastando e abas
 │   │   ├── courses.js            barra das horas de cursos
-│   │   ├── board-map.js          mapa da página como placa de circuito, na lateral
 │   │   ├── career.js             a Experiência como estrada 3D que a rolagem percorre
 │   │   ├── neon-cursor.js        cursor neon com rastro e ímã (só com mouse)
 │   │   ├── neon-intro.js         deixa pular a abertura em neon (a animação é só CSS)

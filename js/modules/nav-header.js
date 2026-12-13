@@ -66,16 +66,23 @@ if (navBar && actions) {
   setupActions();
 
   // a bolinha acompanha a seção que está no meio da tela
+  // blocos sem item próprio na navegação contam como a seção vizinha: o GitHub ao vivo,
+  // que fecha a página depois do Contato, acende "Contato"
+  const extras = [['.gh-section', '#contato']]
+    .map(([block, owner]) => [document.querySelector(block), items.findIndex((item) => item.href === owner)])
+    .filter(([el, index]) => el && index >= 0);
   const spy = new IntersectionObserver((entries) => {
     if (locked) return;
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
-      const index = items.findIndex((item) => item.section === entry.target);
+      let index = items.findIndex((item) => item.section === entry.target);
+      if (index < 0) index = extras.find(([el]) => el === entry.target)?.[1] ?? -1;
       if (index >= 0) gooey.setActive(index);
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
 
   items.forEach((item) => item.section && spy.observe(item.section));
+  extras.forEach(([el]) => spy.observe(el));
 }
 
 

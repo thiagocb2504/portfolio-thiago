@@ -67,13 +67,13 @@ const commands = {
     run: (out) => {
       out('Thiago da Costa Brito', 'accent');
       out(clean($('.intro-text .lead')?.textContent));
-      // no site o <br> separa as duas partes; aqui o textContent juntaria tudo
-      // ("DesenvolvimentoCDS Solutions"), então cada parte é lida separada
-      $$('.now dl > div').forEach((row) => {
-        const dd = $('dd', row);
-        const parts = [...(dd?.childNodes || [])].filter((n) => n.nodeName !== 'BR').map((n) => clean(n.textContent)).filter(Boolean);
-        out(`  ${clean($('dt', row)?.textContent).padEnd(10)} ${parts.join(' · ')}`);
-      });
+      // áreas (as etiquetas do topo), trabalho atual (a 1ª linha da Experiência) e estudo
+      const tags = $$('.intro-tag').map((b) => clean(b.textContent).replace(/\s*(novo|new)$/i, ''));
+      if (tags.length) out(`  ${(EN ? 'Areas' : 'Áreas').padEnd(10)} ${tags.join(' · ')}`);
+      const job = $('.ledger-row');
+      if (job) out(`  ${(EN ? 'Work' : 'Trabalho').padEnd(10)} ${clean($('h3', job)?.textContent)} · ${clean($('.ledger-org', job)?.textContent)}`);
+      const edu = $('.edu');
+      if (edu) out(`  ${(EN ? 'Studies' : 'Estudo').padEnd(10)} ${clean($('h3', edu)?.textContent)} · ${clean($('h3 + p', edu)?.textContent)}`);
     }
   },
   experience: {
