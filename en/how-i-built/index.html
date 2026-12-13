@@ -321,6 +321,25 @@
               <strong>A 404 with a mine.</strong> The zero on the error page is the Minesweeper mine, rendered with a
               transparent background. Clicking it gives you a scare.
             </li>
+            <li>
+              <strong>Live payment.</strong> In the Payments System case study you can pay and watch the request go
+              through the validation chain, the Factory, the Strategy and, for PayPal, the Adapter. The flow is the
+              Java code's, with the same messages, ported to JavaScript.
+            </li>
+            <li>
+              <strong>Lighthouse on every deploy.</strong> A GitHub Action measures the published site (median of
+              three mobile runs) and writes the scores to a separate branch, which the footer reads. A commit to
+              <code>main</code> would publish the site again and trigger the measurement in a loop.
+            </li>
+            <li>
+              <strong>Engineering panel.</strong> The <code>hud</code> command shows live fps, active WebGL contexts,
+              how much the page downloaded and which frame the safe is on. To count contexts, a tiny module records
+              every <code>getContext('webgl')</code> before the effects load.
+            </li>
+            <li>
+              <strong>A hidden CTF.</strong> Three flags around the site, and the terminal checks each one by its
+              SHA-256 hash: reading the JavaScript doesn't give the answers away. Type <code>ctf</code> to start.
+            </li>
           </ul>
         </section>
 

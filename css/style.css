@@ -2384,6 +2384,348 @@ html:has(.pdialog[open]) {
 
 /* janela do certificado ampliado */
 /* =========================
+   PAGAMENTO AO VIVO
+========================= */
+
+.payflow {
+  display: grid;
+  gap: 16px;
+  margin: 8px 0 32px;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background:
+    radial-gradient(90% 120% at 0% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 60%),
+    var(--paper-2);
+}
+
+.payflow-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.payflow-preset {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: .8125rem;
+  transition: border-color .2s, color .2s, box-shadow .3s;
+}
+
+.payflow-preset:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: var(--glow-box);
+}
+
+.payflow-form {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.payflow-form label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.payflow-form label > span {
+  color: var(--ink-3);
+  font-size: .75rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.payflow-form input,
+.payflow-form select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.payflow-form input:focus-visible,
+.payflow-form select:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--glow-box);
+}
+
+.payflow-form .btn {
+  min-height: 44px;
+}
+
+/* a esteira: cada padrão é um nó, ligado ao próximo por um fio que acende */
+.payflow-track {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  list-style: none;
+}
+
+.payflow-track li {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  min-width: 86px;
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  color: var(--ink-3);
+  font-size: .75rem;
+  transition: border-color .25s, color .25s, box-shadow .25s, opacity .25s;
+}
+
+.payflow-track li b {
+  color: var(--ink-2);
+  font-weight: 500;
+  font-size: .8125rem;
+}
+
+.payflow-track li + li::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 22px;
+  height: 1px;
+  background: var(--rule);
+  transition: background-color .25s, box-shadow .25s;
+}
+
+/* o Adapter só entra no caminho do PayPal */
+.payflow-track:not(.has-adapter) [data-step="adapter"] {
+  opacity: .3;
+}
+
+.payflow-track li.is-on {
+  border-color: var(--accent);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px rgba(255, 40, 40, .4), 0 0 18px -2px rgba(255, 0, 0, .55);
+}
+
+.payflow-track li.is-on b {
+  color: var(--accent);
+  text-shadow: var(--glow);
+}
+
+.payflow-track li.is-on::before {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--neon);
+}
+
+/* onde a corrente recusou: vermelho cheio; o que vem depois apaga */
+.payflow-track li.is-fail {
+  border-color: var(--neon);
+  background: color-mix(in srgb, var(--neon) 22%, transparent);
+  color: #fff;
+  animation: payflow-shake .4s var(--ease);
+}
+
+.payflow-track li.is-fail b {
+  color: #fff;
+}
+
+.payflow-track li.is-off {
+  opacity: .25;
+}
+
+.payflow-track[data-result="ok"] [data-step="ok"] {
+  background: var(--accent-strong);
+  color: #fff;
+}
+
+.payflow-track[data-result="ok"] [data-step="ok"] b {
+  color: #fff;
+  text-shadow: none;
+}
+
+@keyframes payflow-shake {
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-2px); }
+}
+
+.payflow-log {
+  min-height: 3.2em;
+  max-height: 240px;
+  overflow: auto;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #070505;
+  color: var(--ink-2);
+  font-size: .78125rem;
+  line-height: 1.6;
+}
+
+.payflow-log:empty::before {
+  content: "$ aguardando um pagamento...";
+  color: var(--ink-3);
+}
+
+html[lang="en"] .payflow-log:empty::before {
+  content: "$ waiting for a payment...";
+}
+
+.payflow-log p {
+  animation: fade-in .25s ease;
+}
+
+.payflow-log span {
+  color: var(--ink-3);
+}
+
+.payflow-log .is-sucesso {
+  color: #7ee08c;
+}
+
+.payflow-log .is-erro {
+  color: var(--accent);
+}
+
+.payflow-note {
+  color: var(--ink-3);
+  font-size: .875rem;
+}
+
+@media (max-width: 800px) {
+  .payflow-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .payflow-form label:first-child,
+  .payflow-form .btn {
+    grid-column: 1 / -1;
+  }
+
+  .payflow-track {
+    gap: 8px;
+  }
+
+  .payflow-track li {
+    min-width: 0;
+    flex: 1 1 calc(33% - 8px);
+  }
+
+  .payflow-track li + li::before {
+    display: none;
+  }
+}
+
+
+/* =========================
+   ARQUITETURA EM CAMADAS (Cadastro)
+========================= */
+
+.layers {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin: 8px 0 32px;
+}
+
+.layers-stage {
+  position: relative;
+  width: min(100%, 560px);
+  aspect-ratio: 4 / 3;
+  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, #000 62%, transparent 100%);
+}
+
+.layers-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.layers-caption {
+  min-height: 1.6em;
+  color: var(--accent);
+  font-size: .8125rem;
+  text-align: center;
+  text-shadow: var(--glow);
+}
+
+
+/* =========================
+   PAINEL DE ENGENHARIA (comando hud)
+========================= */
+
+.hud {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 90;
+  width: 250px;
+  padding: 10px 12px 12px;
+  border: 1px solid rgba(255, 40, 40, .55);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 0 24px -6px rgba(255, 0, 0, .5);
+  font-size: .75rem;
+  animation: fade-in .25s ease;
+}
+
+.hud-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: var(--accent);
+  text-shadow: var(--glow);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.hud-close {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--ink-2);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.hud-close:hover {
+  color: var(--ink);
+}
+
+.hud dl {
+  display: grid;
+  gap: 3px;
+}
+
+.hud dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hud dt {
+  color: var(--ink-3);
+}
+
+.hud dd {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+
+/* =========================
    CURRÍCULO NA TELA
 ========================= */
 
@@ -3732,6 +4074,27 @@ a.channel:hover .channel-arrow {
 
 .footer a:hover {
   color: var(--ink);
+}
+
+/* notas do Lighthouse: uma linha inteira abaixo dos links */
+.footer-lh {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  color: var(--ink-2);
+  font-size: .75rem;
+}
+
+.footer-lh-lead,
+.footer-lh-date {
+  color: var(--ink-3);
+}
+
+.footer-lh b {
+  color: var(--accent);
+  font-weight: 500;
+  text-shadow: var(--glow);
 }
 
 

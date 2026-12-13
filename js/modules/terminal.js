@@ -4,6 +4,9 @@
    Os textos vêm da própria página: o terminal mostra sempre o que está no site.
 ========================= */
 
+import { processarPagamento, METODOS } from '../components/payment-flow.js';
+import { submitFlag, progress, TOTAL } from '../components/ctf.js';
+
 const EN = document.documentElement.lang === 'en';
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -141,6 +144,7 @@ const commands = {
       out('  whatsapp  +55 61 99932-0341');
       out(`  linkedin  ${link('linkedin.com')}`);
       out('  github    https://github.com/thiagocb2504');
+      out(EN ? '  Type vcard to save my contact.' : '  Digite vcard para salvar meu contato na agenda.', 'muted');
     }
   },
   cv: {
@@ -151,6 +155,77 @@ const commands = {
       close();
       // o clique no link abre a janela do currículo (cv-viewer.js); sem ela, abre o PDF numa aba
       $('a[href*="CV_TI_THIAGO_BRITO.pdf"]:not([tabindex="-1"])')?.click();
+    }
+  },
+  pay: {
+    names: ['pagar', 'pay'],
+    about: EN ? '<amount> <method> [balance] runs the payments flow' : '<valor> <método> [saldo] roda o fluxo de pagamentos',
+    run: (out, args) => {
+      const num = (text) => Number(String(text).replace(',', '.'));
+      if (!args[0]) {
+        out(EN ? 'usage: pay 150 pix [balance]' : 'uso: pagar 150 pix [saldo]', 'muted');
+        out(`  ${EN ? 'methods' : 'métodos'}: ${METODOS.join(' · ').toLowerCase()}`, 'muted');
+        return;
+      }
+      // "cartão" e "cartao" valem o mesmo
+      const metodo = (args[1] || 'pix').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+      const saldo = args[2] ? num(args[2]) : 500;
+      const r = processarPagamento({ cliente: EN ? 'Visitor' : 'Visitante', valor: num(args[0]), metodo }, saldo);
+      r.linhas.forEach((l) => out(`[${l.padrao}] ${l.mensagem}`, l.nivel === 'sucesso' ? 'accent' : l.nivel === 'erro' ? 'error' : undefined));
+      out(EN ? 'Same flow as the Java code (Chain, Factory, Strategy, Adapter). Open the project to see it animated.'
+        : 'Mesmo fluxo do código Java (Chain, Factory, Strategy, Adapter). Abra o projeto para ver animado.', 'muted');
+    }
+  },
+  ctf: {
+    names: ['ctf', 'ctf'],
+    about: EN ? 'a small hidden capture the flag' : 'um pequeno capture the flag escondido',
+    run: (out) => {
+      out(EN ? `There are ${TOTAL} flags in the format flag{...} hidden in this site.` : `Há ${TOTAL} bandeiras no formato flag{...} escondidas neste site.`, 'accent');
+      out(EN ? '  Start with the page source (Ctrl U). Each flag gives a hint for the next.' : '  Comece pelo código-fonte da página (Ctrl U). Cada bandeira dá a dica da próxima.');
+      out(EN ? '  Check one with: flag flag{...}' : '  Confira uma com: flag flag{...}');
+      out(EN ? `  Found so far: ${progress()}/${TOTAL}` : `  Encontradas até agora: ${progress()}/${TOTAL}`, 'muted');
+      out(EN ? "  It's a game: no flag depends on a real security flaw." : '  É um jogo: nenhuma bandeira depende de falha de segurança de verdade.', 'muted');
+    }
+  },
+  flag: {
+    names: ['flag', 'flag'],
+    about: EN ? '<flag{...}> checks a CTF flag' : '<flag{...}> confere uma bandeira do CTF',
+    run: async (out, args) => {
+      if (!args.length) {
+        out(EN ? `Found: ${progress()}/${TOTAL}. Type ctf to see the rules.` : `Encontradas: ${progress()}/${TOTAL}. Digite ctf para ver as regras.`, 'muted');
+        return;
+      }
+      const r = await submitFlag(args.join(' '));
+      if (!r.ok) {
+        out(EN ? 'Wrong flag. Keep looking.' : 'Bandeira errada. Continue procurando.', 'error');
+        return;
+      }
+      if (r.already) out(EN ? `Flag ${r.number} again: you already had this one (${r.found}/${TOTAL}).` : `Bandeira ${r.number} de novo: essa você já tinha (${r.found}/${TOTAL}).`, 'muted');
+      else out(EN ? `✓ Flag ${r.number} correct! ${r.found}/${TOTAL}` : `✓ Bandeira ${r.number} certa! ${r.found}/${TOTAL}`, 'accent');
+      if (r.found === TOTAL && !r.already) {
+        out(EN ? 'You found all of them. Someone who digs like this would fit right in my team.' : 'Você achou todas. Quem fuça assim combina com o meu time.', 'accent');
+        out(EN ? 'Type contact and tell me you finished the CTF.' : 'Digite contato e me conte que terminou o CTF.');
+      }
+    }
+  },
+  vcard: {
+    names: ['vcard', 'vcard'],
+    about: EN ? 'saves my contact (vCard)' : 'salva meu contato na agenda (vCard)',
+    run: (out) => {
+      out(T.opening('vCard'), 'muted');
+      $('a[href$=".vcf"]')?.click();
+    }
+  },
+  hud: {
+    names: ['hud', 'hud'],
+    about: EN ? 'turns the engineering panel on or off' : 'liga ou desliga o painel de engenharia',
+    run: async (out) => {
+      const { toggleHud } = await import('../components/hud.js');
+      const on = toggleHud();
+      out(on
+        ? (EN ? 'Panel on: fps, WebGL contexts, downloads, 3D sprites and the safe, live. Type hud again to turn it off.'
+          : 'Painel ligado: fps, contextos WebGL, downloads, sprites 3D e o cofre, ao vivo. Digite hud de novo para desligar.')
+        : (EN ? 'Panel off.' : 'Painel desligado.'), on ? 'accent' : 'muted');
     }
   },
   vault: {

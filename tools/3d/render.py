@@ -581,10 +581,66 @@ def build_mina():
     return R
 
 
+
+def build_arquitetura():
+    """A API de Cadastro em camadas: uma requisição desce do controller até o banco H2."""
+    R = root("Layers", (0, 0, 0))
+    ANIM["plates"] = []
+    ink = mat("LayerInk", INK, metal=0.4, rough=0.4)
+    layers = (
+        (1.5, "UsuarioController", "@RestController · HTTP"),
+        (0.6, "UsuarioService", "@Service · regras"),
+        (-0.3, "UsuarioRepository", "JpaRepository · dados"),
+    )
+    for z, name, role in layers:
+        m = mat(f"Plate{name}", srgb("#1c1616"), metal=0.3, rough=0.35, emit=RED, strength=0)
+        plate = keep(slab(f"Plate{name}", 2.8, 1.7, 0.1, 0.12), m, R)
+        plate.location = (0, 0, z)
+        edge = keep(slab(f"Edge{name}", 2.86, 1.76, 0.02, 0.14, edge=0), neon(3), R)
+        edge.location = (0, 0, z - 0.06)
+        t = text(name, 0.23, ink, "mono", extrude=0.006, align="LEFT")
+        t.location = (-1.25, -0.42, z + 0.051)
+        t.parent = R
+        r = text(role, 0.15, neon(4), "mono", extrude=0.004, align="LEFT")
+        r.location = (-1.25, -0.68, z + 0.051)
+        r.parent = R
+        b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        ANIM["plates"].append((z, b))
+
+    dbm = mat("H2", srgb("#1c1616"), metal=0.5, rough=0.3, emit=RED, strength=0)
+    db = keep(prim("cylinder", radius=0.55, depth=0.6, vertices=64, location=(0, 0, -1.25)), dbm, R)
+    bevel(db, 0.03)
+    for dz in (-0.12, 0.12):
+        ring = keep(prim("torus", major_radius=0.555, minor_radius=0.012, major_segments=96, minor_segments=8,
+                         location=(0, 0, -1.25 + dz)), neon(6), R)
+    h2 = text("H2", 0.28, ink, "mono", extrude=0.01)
+    h2.location = (0, -0.56, -1.25)
+    h2.rotation_euler = (math.radians(90), 0, 0)
+    h2.parent = R
+    ANIM["db"] = next(n for n in dbm.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+
+    # o fio por onde a requisição passa e o pulso que desce por ele
+    wire = keep(prim("cylinder", radius=0.012, depth=4.4, vertices=12, location=(1.05, 0.35, 0.55)),
+                mat("Wire", RULE, metal=0.5, rough=0.4), R)
+    packet = keep(smooth(prim("uv_sphere", radius=0.09, segments=24, ring_count=12, location=(1.05, 0.35, 2.6))),
+                  mat("Packet", (1, 1, 1, 1), emit=(1, 0.35, 0.3, 1), strength=30), R)
+    d = bpy.data.lights.new("PacketLight", "POINT")
+    d.energy, d.color, d.shadow_soft_size = 60, (1, 0.15, 0.1), 0.1
+    pl = bpy.data.objects.new("PacketLight", d)
+    bpy.context.collection.objects.link(pl)
+    pl.parent = packet
+    req = text("POST /usuario", 0.22, neon(8), "mono", extrude=0.004, align="LEFT")
+    req.location = (1.2, 0.35, 2.55)
+    req.rotation_euler = (math.radians(90), 0, 0)
+    req.parent = R
+    ANIM["packet"] = packet
+    return R
+
+
 BUILDERS = {
     "vinivinhos": build_vinivinhos, "doces": build_doces, "pagamentos": build_pagamentos,
     "cadastro": build_cadastro, "cifra": build_cifra, "calculadora": build_calculadora,
-    "campo": build_campo, "banco": build_banco, "cofre": build_cofre, "mina": build_mina,
+    "campo": build_campo, "banco": build_banco, "cofre": build_cofre, "mina": build_mina, "arquitetura": build_arquitetura,
 }
 
 # ---------------------------------------------------------------- cena comum
@@ -695,7 +751,29 @@ def keyed(f, keys):
     return keys[-1][1]
 
 
-if PROJECT == "mina":
+if PROJECT == "arquitetura":
+    # vista isométrica sem chão; 36 quadros: a requisição desce e acende cada camada
+    floor.hide_render = True
+    line.hide_render = True
+    cam_d.type = "ORTHO"
+    cam_d.ortho_scale = 3.6
+    cam_d.dof.use_dof = False
+    target = Vector((0, 0, 1.7))
+    cam.location = target + Vector((1, -1.25, 0.95)).normalized() * 14
+    cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
+    scene.render.resolution_x, scene.render.resolution_y = 720, 540
+    ARCH_FRAMES = 36
+    frames = [0, 12, 24, 35] if PREVIEW else range(ARCH_FRAMES)
+    for f in frames:
+        pz = keyed(f, [(0, 2.6), (28, -1.0)])
+        ANIM["packet"].location.z = pz
+        for z, b in ANIM["plates"]:
+            # a camada acende quando o pulso passa por ela e fica acesa: o caminho percorrido
+            b.inputs["Emission Strength"].default_value = 0.28 * min(1, max(0, (z + 0.15 - pz) / 0.35))
+        ANIM["db"].inputs["Emission Strength"].default_value = keyed(f, [(26, 0), (32, 0.5)])
+        scene.render.filepath = f"{OUT}{sep}arquitetura{sep}f_{f:02d}.png"
+        bpy.ops.render.render(write_still=True)
+elif PROJECT == "mina":
     # sem chão e com fundo transparente, para pousar sobre o fundo da 404
     floor.hide_render = True
     line.hide_render = True

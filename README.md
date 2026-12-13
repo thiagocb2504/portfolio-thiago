@@ -44,6 +44,11 @@ Portfólio pessoal feito em **HTML, CSS e JavaScript puro**, sem framework e sem
 │   │   ├── projects-orbit.js     órbita dos projetos
 │   │   ├── vault.js              cofre do currículo, que abre com a rolagem
 │   │   ├── cv-viewer.js          currículo numa janela do site, com botão de baixar
+│   │   ├── payflow.js            pagamento ao vivo no estudo de caso, com a esteira dos padrões
+│   │   ├── layers.js             arquitetura do Cadastro, que a rolagem da janela anima
+│   │   ├── ctf.js                bandeira do CTF no console
+│   │   ├── hud-probe.js          anota os contextos WebGL para o painel do comando hud
+│   │   ├── lighthouse.js         notas do Lighthouse no rodapé
 │   │   ├── certificates.js       pasta de certificados e janela ampliada
 │   │   ├── animate-in.js         entrada animada dos blocos
 │   │   ├── github-live.js        repositórios e commits recentes pela API do GitHub
@@ -62,6 +67,9 @@ Portfólio pessoal feito em **HTML, CSS e JavaScript puro**, sem framework e sem
 │       ├── orbit-images.js       OrbitImages
 │       ├── sprite-turn.js        objeto 3D pré-renderizado que se vira para o cursor (ou giroscópio)
 │       ├── sprite-scrub.js       animação pré-renderizada controlada pela rolagem
+│       ├── payment-flow.js       o fluxo do Sistema de Pagamentos, portado do Java
+│       ├── ctf.js                conferência das bandeiras do CTF (só hashes)
+│       ├── hud.js                painel de engenharia (comando hud)
 │       └── folder.js             Folder
 └── assets/
     ├── CV_TI_THIAGO_BRITO.pdf    currículo
@@ -69,11 +77,23 @@ Portfólio pessoal feito em **HTML, CSS e JavaScript puro**, sem framework e sem
     ├── certificados/             certificados de tecnologia em WebP (miniatura e ampliado)
     ├── cofre/                    a porta do cofre abrindo (sprite) e as imagens fechada e aberta
     ├── cv/                       o currículo em imagem, para a janela no celular (veja tools/cv/)
+    ├── arquitetura/              a requisição descendo pelas camadas do Cadastro (sprite)
+    ├── thiago-brito.vcf          contato para salvar na agenda
     ├── 3d/                       vitrine dos objetos 3D em vídeo e WebP animado
     └── projetos/                 capturas de tela dos projetos web; em 3d/, as capas 3D
 ```
 
 Cada módulo em `js/modules/` importa um componente de `js/components/` e o aplica na página. Assim, a lógica do efeito fica separada do uso no site.
+
+## Para quem gosta de fuçar
+
+- **Terminal** (`Ctrl K`): além de navegar, roda `pagar 150 pix` (o fluxo do Sistema de Pagamentos), `hud` (painel com
+  fps, contextos WebGL e downloads ao vivo), `cofre`, `vcard` e `ctf`.
+- **CTF:** três bandeiras escondidas no site; o terminal confere só o hash SHA-256 delas. Uma está no
+  [`/.well-known/security.txt`](https://thiagobrito.is-a.dev/.well-known/security.txt), que também serve para avisar de
+  falhas de verdade. O `.nojekyll` existe para o GitHub Pages publicar essa pasta.
+- **Lighthouse a cada deploy:** [`.github/workflows/lighthouse.yml`](.github/workflows/lighthouse.yml) mede o site
+  publicado (mediana de 3 rodadas no perfil de celular) e grava as notas no branch `lighthouse`, que o rodapé lê.
 
 ## Capas 3D
 

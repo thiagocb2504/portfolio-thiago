@@ -321,6 +321,25 @@
               <strong>404 com mina.</strong> O zero da página de erro é a mina do campo minado, renderizada com
               fundo transparente. Clicar nela dá um susto.
             </li>
+            <li>
+              <strong>Pagamento ao vivo.</strong> No estudo de caso do Sistema de Pagamentos, dá para pagar e ver a
+              requisição passar pela corrente de validação, pela Factory, pela Strategy e, no PayPal, pelo Adapter. O
+              fluxo é o do código Java, com as mesmas mensagens, portado para JavaScript.
+            </li>
+            <li>
+              <strong>Lighthouse a cada deploy.</strong> Um GitHub Action mede o site publicado (mediana de três
+              rodadas no perfil de celular) e grava as notas num branch à parte, que o rodapé lê. Um commit no
+              <code>main</code> publicaria o site de novo e dispararia a medição em loop.
+            </li>
+            <li>
+              <strong>Painel de engenharia.</strong> O comando <code>hud</code> mostra ao vivo fps, contextos WebGL
+              ativos, quanto a página baixou e em que quadro está o cofre. Para contar os contextos, um módulo
+              pequeno anota cada <code>getContext('webgl')</code> antes dos efeitos carregarem.
+            </li>
+            <li>
+              <strong>Um CTF escondido.</strong> Três bandeiras pelo site, e o terminal confere cada uma pelo hash
+              SHA-256: ler o JavaScript não entrega as respostas. Digite <code>ctf</code> para começar.
+            </li>
           </ul>
         </section>
 

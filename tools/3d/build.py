@@ -33,9 +33,9 @@ def build(project):
     print(f"{name}: frente {sizes[0]} KB, sprite {sizes[1]} KB ({w * COLS}×{h * ROWS})")
 
 
-def build_cofre(frames=48, cols=8):
-    """A porta do cofre abrindo: quadros em ordem, cols por linha."""
-    src = HERE / "out" / "cofre"
+def build_sequence(name, frames, cols, dest, first, last, quality=72):
+    """Uma animação em quadros (cofre, arquitetura): sprite em ordem, cols por linha."""
+    src = HERE / "out" / name
     # o preto puro do render vira a cor do fundo da página (#0b0909), para não aparecer o retângulo
     paper = Image.new("RGB", (1, 1), (11, 9, 9))
     ims = [ImageChops.lighter(im, paper.resize(im.size))
@@ -45,14 +45,20 @@ def build_cofre(frames=48, cols=8):
     sheet = Image.new("RGB", (w * cols, h * rows))
     for f, im in enumerate(ims):
         sheet.paste(im, ((f % cols) * w, (f // cols) * h))
-    dest = HERE.parent.parent / "assets" / "cofre"
+    dest = HERE.parent.parent / "assets" / dest
     dest.mkdir(parents=True, exist_ok=True)
-    ims[0].save(dest / "cofre-fechado.webp", quality=80, method=6)
-    ims[-1].save(dest / "cofre-aberto.webp", quality=80, method=6)
-    sheet.save(dest / "cofre-sprite.webp", quality=72, method=6)
-    for f in ("cofre-fechado.webp", "cofre-aberto.webp", "cofre-sprite.webp"):
+    ims[0].save(dest / f"{first}.webp", quality=80, method=6)
+    ims[-1].save(dest / f"{last}.webp", quality=80, method=6)
+    sheet.save(dest / f"{name}-sprite.webp", quality=quality, method=6)
+    for f in (f"{first}.webp", f"{last}.webp", f"{name}-sprite.webp"):
         print(f"{f}: {round((dest / f).stat().st_size / 1024, 1)} KB")
 
 
+SEQUENCES = {
+    "cofre": dict(frames=48, cols=8, dest="cofre", first="cofre-fechado", last="cofre-aberto"),
+    "arquitetura": dict(frames=36, cols=6, dest="arquitetura", first="arquitetura-inicio", last="arquitetura-fim", quality=60),
+}
+
+
 for p in sys.argv[1:]:
-    build_cofre() if p == "cofre" else build(p)
+    build_sequence(p, **SEQUENCES[p]) if p in SEQUENCES else build(p)

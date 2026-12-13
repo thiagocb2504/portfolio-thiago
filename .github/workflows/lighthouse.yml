@@ -1,0 +1,78 @@
+# Mede o site publicado com o Lighthouse depois de cada publicação no GitHub Pages
+# e grava as notas em lighthouse.json no branch "lighthouse". O rodapé do site lê esse
+# arquivo. Um branch separado evita um commit no main, que publicaria o site de novo
+# e dispararia esta medição em loop.
+
+name: Lighthouse
+
+on:
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
+  schedule:
+    - cron: "0 9 * * 1" # segunda, 6h em Brasília: a nota muda com o tempo mesmo sem deploy
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lighthouse
+  cancel-in-progress: true
+
+jobs:
+  medir:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Esperar o CDN do Pages atualizar
+        if: ${{ github.event_name == 'workflow_run' }}
+        run: sleep 60
+
+      # três rodadas no perfil de celular (o padrão do Lighthouse); fica a mediana de cada nota
+      - name: Rodar o Lighthouse
+        run: |
+          for i in 1 2 3; do
+            npx -y lighthouse@12 https://thiagobrito.is-a.dev/ \
+              --quiet --output=json --output-path="run-$i.json" \
+              --only-categories=performance,accessibility,best-practices,seo \
+              --chrome-flags="--headless=new --no-sandbox"
+          done
+
+      - name: Montar lighthouse.json
+        run: |
+          node -e '
+            const fs = require("fs");
+            const runs = [1, 2, 3].map((i) => JSON.parse(fs.readFileSync(`run-${i}.json`, "utf8")));
+            const median = (xs) => xs.sort((a, b) => a - b)[Math.floor(xs.length / 2)];
+            const score = (id) => Math.round(median(runs.map((r) => r.categories[id].score)) * 100);
+            const out = {
+              medidoEm: new Date().toISOString(),
+              commit: process.env.GITHUB_SHA.slice(0, 7),
+              perfil: "celular",
+              notas: {
+                desempenho: score("performance"),
+                acessibilidade: score("accessibility"),
+                boasPraticas: score("best-practices"),
+                seo: score("seo")
+              }
+            };
+            fs.writeFileSync("lighthouse.json", JSON.stringify(out, null, 2) + "\n");
+            console.log(out);
+          '
+
+      - name: Publicar no branch lighthouse
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir publicar && cp lighthouse.json publicar/ && cd publicar
+          git init -q -b lighthouse
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lighthouse.json
+          git commit -q -m "Lighthouse: notas de $(date -u +%F)"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" lighthouse

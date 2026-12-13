@@ -89,6 +89,12 @@
 </head>
 
 <body id="topo">
+  <!--
+    Olá, curioso(a). Tem um CTF escondido neste site: 3 bandeiras no formato flag{...}.
+    CTF 1/3: flag{comentario_html_nao_e_segredo}
+    Próxima dica: abra o console do navegador (F12).
+    Confira as bandeiras no terminal do site (Ctrl K): flag <sua bandeira>
+  -->
 
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
@@ -856,6 +862,14 @@ Opcao: <span class="caret"></span></pre>
             <span class="channel-arrow" aria-hidden="true">↗</span>
           </a>
         </li>
+        <li>
+          <!-- vCard: no celular abre direto o "adicionar contato" -->
+          <a class="channel" href="assets/thiago-brito.vcf" type="text/vcard">
+            <span class="channel-label mono">Agenda</span>
+            <span class="channel-value">Salvar meu contato</span>
+            <span class="channel-arrow" aria-hidden="true">↓</span>
+          </a>
+        </li>
       </ul>
 
     </section>
@@ -1088,6 +1102,44 @@ Opcao: <span class="caret"></span></pre>
           <p>O mesmo núcleo roda de três formas: no console, numa API REST em Spring Boot e numa interface em React com slides e um simulador que está no ar.</p>
         </div>
       </section>
+      <!-- o fluxo rodando aqui mesmo (js/modules/payflow.js, domínio em js/components/payment-flow.js) -->
+      <section class="payflow" aria-labelledby="payflow-title">
+        <h3 class="case-label mono" id="payflow-title"><span>04</span>Teste o fluxo aqui</h3>
+        <div class="payflow-presets">
+          <button type="button" class="payflow-preset mono" data-valor="150" data-saldo="500" data-metodo="PIX" data-cliente="Ana Souza">Pix aprovado</button>
+          <button type="button" class="payflow-preset mono" data-valor="900" data-saldo="500" data-metodo="CARTAO" data-cliente="Ana Souza">Saldo insuficiente</button>
+          <button type="button" class="payflow-preset mono" data-valor="80" data-saldo="500" data-metodo="PAYPAL" data-cliente="John Smith">PayPal com Adapter</button>
+          <button type="button" class="payflow-preset mono" data-valor="50" data-saldo="500" data-metodo="BOLETO" data-cliente="">Sem cliente</button>
+        </div>
+        <form class="payflow-form">
+          <label><span class="mono">Cliente</span><input name="cliente" value="Ana Souza" maxlength="40" autocomplete="off"></label>
+          <label><span class="mono">Valor (R$)</span><input name="valor" type="number" value="150" step="0.01" inputmode="decimal"></label>
+          <label><span class="mono">Saldo (R$)</span><input name="saldo" type="number" value="500" step="0.01" inputmode="decimal"></label>
+          <label><span class="mono">Método</span>
+            <select name="metodo">
+              <option value="PIX">Pix</option>
+              <option value="CARTAO">Cartão</option>
+              <option value="BOLETO">Boleto</option>
+              <option value="PAYPAL">PayPal</option>
+            </select>
+          </label>
+          <button class="btn btn-solid" type="submit">Pagar</button>
+        </form>
+        <ol class="payflow-track mono" aria-hidden="true">
+          <li data-step="ValorValidator"><b>Chain</b><span>valor</span></li>
+          <li data-step="ClienteValidator"><b>Chain</b><span>cliente</span></li>
+          <li data-step="SaldoValidator"><b>Chain</b><span>saldo</span></li>
+          <li data-step="PagamentoFactory"><b>Factory</b><span>cria</span></li>
+          <li data-step="strategy"><b>Strategy</b><span>paga</span></li>
+          <li data-step="adapter"><b>Adapter</b><span>PayPal</span></li>
+          <li data-step="ok"><b>Fim</b><span>aprovado</span></li>
+        </ol>
+        <div class="payflow-log mono" role="log" aria-live="polite"></div>
+        <p class="payflow-note">
+          É o mesmo fluxo do código Java, com as mesmas classes e mensagens, portado para JavaScript como no
+          simulador do projeto. Também dá para rodar pelo terminal: <code>pagar 150 pix</code>.
+        </p>
+      </section>
       <div class="pdialog-cols">
         <div class="pdialog-text">
           <p>
@@ -1146,6 +1198,14 @@ Opcao: <span class="caret"></span></pre>
           <p>Um CRUD completo com quatro endpoints, publicado no Render com documentação Swagger para testar no navegador, erros 404 e 409 claros e testes de integração cobrindo o ciclo inteiro.</p>
         </div>
       </section>
+      <!-- a requisição desce pelas camadas conforme a rolagem da janela (js/modules/layers.js) -->
+      <figure class="layers">
+        <div class="layers-stage">
+          <img class="layers-poster" src="assets/arquitetura/arquitetura-fim.webp" width="720" height="540" loading="lazy"
+            decoding="async" alt="Arquitetura em camadas: a requisição POST /usuario passa pelo controller, pelo service e pelo repository até o banco H2">
+        </div>
+        <figcaption class="layers-caption mono">Controller, service, repository e banco: cada camada muda por um motivo.</figcaption>
+      </figure>
       <div class="pdialog-cols">
         <div class="pdialog-text">
           <p>
@@ -1399,9 +1459,13 @@ Opcao: <span class="caret"></span></pre>
     <button type="button" class="terminal-toggle mono" aria-haspopup="dialog" aria-label="Abrir terminal (atalho Ctrl+K)" data-tip="Abrir o terminal">&gt;_ terminal <kbd class="term-shortcut" aria-hidden="true">Ctrl K</kbd></button>
     <a href="como-fiz/">Como fiz este site</a>
     <a href="#topo">Voltar ao topo ↑</a>
+    <!-- notas medidas pelo GitHub Action a cada deploy (js/modules/lighthouse.js) -->
+    <p class="footer-lh" hidden></p>
   </footer>
 
   <script src="js/main.js" defer></script>
+  <!-- antes dos efeitos: anota os contextos WebGL para o painel do comando hud -->
+  <script type="module" src="js/modules/hud-probe.js"></script>
   <script type="module" src="js/modules/electric-hero.js"></script>
   <script type="module" src="js/modules/nav-header.js"></script>
   <script type="module" src="js/modules/particles-bg.js"></script>
@@ -1410,6 +1474,10 @@ Opcao: <span class="caret"></span></pre>
   <script type="module" src="js/modules/projects-orbit.js"></script>
   <script type="module" src="js/modules/vault.js"></script>
   <script type="module" src="js/modules/cv-viewer.js"></script>
+  <script type="module" src="js/modules/payflow.js"></script>
+  <script type="module" src="js/modules/layers.js"></script>
+  <script type="module" src="js/modules/ctf.js"></script>
+  <script type="module" src="js/modules/lighthouse.js"></script>
   <script type="module" src="js/modules/certificates.js"></script>
   <script type="module" src="js/modules/tooltips.js"></script>
   <script type="module" src="js/modules/terminal.js"></script>

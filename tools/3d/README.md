@@ -58,6 +58,8 @@ Acrescente `preview` no fim do comando do Blender para renderizar só o quadro d
 
 - **Cofre do currículo** (`cofre`): o cofre oco, com a porta numa dobradiça. São 48 quadros: o segredo
   gira, a manivela vira e a porta abre. Na página, `js/modules/vault.js` escolhe o quadro pela rolagem.
+- **Arquitetura** (`arquitetura`): as camadas do Cadastro em vista isométrica; em 36 quadros, a requisição
+  `POST /usuario` desce do controller ao banco H2 e acende cada camada. `js/modules/layers.js` liga à rolagem da janela.
 - **Mina** (`mina`): a mina do campo minado com fundo transparente, que vira o 0 da página 404
   (`assets/img/mina.webp`, recortada depois do render).
 - **Vitrine**: depois das sprites prontas,

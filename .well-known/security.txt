@@ -1,0 +1,9 @@
+# Achou uma falha de verdade neste site? Escreva para o contato abaixo.
+# Found a real issue on this site? Write to the contact below.
+
+Contact: mailto:thiagodacostab2504@gmail.com
+Expires: 2027-12-31T23:59:00.000Z
+Preferred-Languages: pt-BR, en
+Canonical: https://thiagobrito.is-a.dev/.well-known/security.txt
+
+# CTF 3/3 (base64): ZmxhZ3tzZWN1cml0eV90eHRfcmZjXzkxMTZ9

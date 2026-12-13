@@ -1,0 +1,16 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Brito;Thiago da Costa;;;
+FN:Thiago Brito
+TITLE:Estagiário de Desenvolvimento de Software
+ORG:CDS Solutions
+TEL;TYPE=CELL:+55 61 99932-0341
+EMAIL;TYPE=INTERNET:thiagodacostab2504@gmail.com
+URL:https://thiagobrito.is-a.dev
+item1.URL:https://www.linkedin.com/in/thiago-da-costa-brito/
+item1.X-ABLabel:LinkedIn
+item2.URL:https://github.com/thiagocb2504
+item2.X-ABLabel:GitHub
+ADR;TYPE=WORK:;;;Brasília;DF;;Brasil
+NOTE:Desenvolvedor fullstack. Portfólio: https://thiagobrito.is-a.dev
+END:VCARD
