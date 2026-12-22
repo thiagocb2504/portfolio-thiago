@@ -1,9 +1,12 @@
 # Portfólio · Thiago Brito
 
+> **O site no ar é o da pasta [`portfolio-v2/`](portfolio-v2/)**, em React, TypeScript e Vite, publicado por `.github/workflows/publicar.yml`.
+> O resto deste README descreve a versão anterior, que continua guardada na raiz do repositório.
+
 Portfólio pessoal feito em **HTML, CSS e JavaScript puro**, sem framework e sem etapa de build, publicado no GitHub Pages.
 
 **Site:** https://thiagobrito.is-a.dev
-**Bastidores:** [como fiz este site](https://thiagobrito.is-a.dev/como-fiz/): decisões, medições no Lighthouse e bugs que deram trabalho ([em inglês](https://thiagobrito.is-a.dev/en/how-i-built/))
+**Bastidores da versão anterior:** [`como-fiz/index.html`](como-fiz/index.html): decisões, medições no Lighthouse e bugs que deram trabalho
 
 ## O que tem na página
 

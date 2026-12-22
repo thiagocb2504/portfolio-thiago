@@ -1,0 +1,55 @@
+# Gera o site novo (portfolio-v2/) e publica no GitHub Pages.
+# Para voltar ao site anterior: Settings > Pages > Source > Deploy from a branch > main, / (root).
+
+name: Publicar
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "portfolio-v2/**"
+      - "assets/CV_TI_THIAGO_BRITO.pdf"
+      - "assets/thiago-brito.vcf"
+      - ".well-known/**"
+      - ".github/workflows/publicar.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: portfolio-v2
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: portfolio-v2/package-lock.json
+
+      - run: npm ci
+
+      - run: npm run build
+
+      # .well-known e .nojekyll começam com ponto e ficariam de fora
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: portfolio-v2/dist
+          include-hidden-files: true
+
+      - id: deploy
+        uses: actions/deploy-pages@v5

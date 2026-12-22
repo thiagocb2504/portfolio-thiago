@@ -1,0 +1,184 @@
+import { both } from '@/i18n/locale';
+
+export type UsageId =
+  | 'cds'
+  | 'vinivinhos'
+  | 'doces'
+  | 'pagamentos'
+  | 'cadastro'
+  | 'cifra'
+  | 'calculadora'
+  | 'campo-minado'
+  | 'portfolio';
+
+/** Onde uma tecnologia foi usada: um projeto ou um trabalho. */
+export interface Usage {
+  id: UsageId;
+  name: string;
+  kind: string;
+}
+
+export interface Technology {
+  id: string;
+  name: string;
+  description: string;
+  /** Vazio quando ainda não há projeto com ela. */
+  usedIn: UsageId[];
+}
+
+export interface TechnologyGroup {
+  label: string;
+  items: Technology[];
+}
+
+export const usages = both<Usage[]>([
+  { id: 'cds', name: 'CDS Solutions', kind: { pt: 'Estágio', en: 'Internship' } },
+  { id: 'portfolio', name: { pt: 'Este portfólio', en: 'This portfolio' }, kind: { pt: 'Site', en: 'Website' } },
+  { id: 'doces', name: 'Doces da Manu', kind: { pt: 'Site', en: 'Website' } },
+  { id: 'vinivinhos', name: 'Vini Vinhos', kind: { pt: 'Site e painel', en: 'Website and admin' } },
+  { id: 'pagamentos', name: { pt: 'Sistema de Pagamentos', en: 'Payment System' }, kind: { pt: 'API e web', en: 'API and web' } },
+  { id: 'cadastro', name: { pt: 'Cadastro de Usuário', en: 'User Registration API' }, kind: { pt: 'API REST', en: 'REST API' } },
+  { id: 'cifra', name: { pt: 'Cifra de César', en: 'Caesar Cipher' }, kind: 'Java desktop' },
+  { id: 'calculadora', name: { pt: 'Calculadora MAC', en: 'Mac-Style Calculator' }, kind: 'Java desktop' },
+  { id: 'campo-minado', name: { pt: 'Campo Minado', en: 'Minesweeper' }, kind: 'Java desktop' },
+]);
+
+export const technologyGroups = both<TechnologyGroup[]>([
+  {
+    label: 'Frontend',
+    items: [
+      {
+        id: 'react',
+        name: 'React',
+        description: {
+          pt: 'Telas dos sistemas ERP e CRM no estágio e a interface dos meus projetos mais recentes.',
+          en: 'Screens of the ERP and CRM systems at my internship, and the interface of my most recent projects.',
+        },
+        usedIn: ['cds', 'portfolio', 'doces', 'pagamentos'],
+      },
+      {
+        id: 'typescript',
+        name: 'TypeScript',
+        description: {
+          pt: 'Anda junto com o React: os dados têm tipo definido antes de chegar à tela.',
+          en: 'Goes hand in hand with React: data has a defined type before it reaches the screen.',
+        },
+        usedIn: ['cds', 'portfolio', 'doces', 'pagamentos'],
+      },
+      {
+        id: 'javascript',
+        name: 'JavaScript',
+        description: {
+          pt: 'O catálogo da Vini Vinhos e o painel em que o dono da loja edita os vinhos, sem framework.',
+          en: 'The Vini Vinhos catalog and the panel where the store owner edits the wines, with no framework.',
+        },
+        usedIn: ['vinivinhos'],
+      },
+      {
+        id: 'html',
+        name: 'HTML',
+        description: {
+          pt: 'Estrutura semântica, para a página fazer sentido no teclado e no leitor de tela.',
+          en: 'Semantic structure, so the page makes sense on a keyboard and in a screen reader.',
+        },
+        usedIn: ['portfolio', 'vinivinhos'],
+      },
+      {
+        id: 'css',
+        name: 'CSS',
+        description: {
+          pt: 'Grid, tipografia e movimento, do celular ao monitor grande.',
+          en: 'Grid, typography and motion, from phones to large monitors.',
+        },
+        usedIn: ['portfolio', 'vinivinhos'],
+      },
+    ],
+  },
+  {
+    label: 'Backend',
+    items: [
+      {
+        id: 'python',
+        name: 'Python',
+        description: {
+          pt: 'No dia a dia do estágio, inclusive no projeto de visão computacional.',
+          en: 'Day to day at my internship, including the computer vision project.',
+        },
+        usedIn: ['cds'],
+      },
+      {
+        id: 'java',
+        name: 'Java',
+        description: {
+          pt: 'Orientação a objetos e padrões de projeto, do console à API.',
+          en: 'Object orientation and design patterns, from the console to the API.',
+        },
+        usedIn: ['pagamentos', 'cadastro', 'cifra', 'calculadora', 'campo-minado'],
+      },
+      {
+        id: 'spring-boot',
+        name: 'Spring Boot',
+        description: {
+          pt: 'APIs REST em camadas, com documentação Swagger e testes de integração.',
+          en: 'Layered REST APIs, with Swagger docs and integration tests.',
+        },
+        usedIn: ['pagamentos', 'cadastro'],
+      },
+    ],
+  },
+  {
+    label: 'Database',
+    items: [
+      {
+        id: 'postgresql',
+        name: 'PostgreSQL',
+        description: { pt: 'Criação e manutenção de bancos no estágio.', en: 'Creating and maintaining databases at my internship.' },
+        usedIn: ['cds'],
+      },
+      {
+        id: 'sql',
+        name: 'SQL',
+        description: {
+          pt: 'Consultas no estágio e a persistência da API de cadastro.',
+          en: 'Queries at my internship and the persistence of the registration API.',
+        },
+        usedIn: ['cds', 'cadastro'],
+      },
+      {
+        id: 'mysql',
+        name: 'MySQL',
+        description: { pt: 'Em estudo. Ainda não tem projeto com ele aqui.', en: 'Studying it. No project with it here yet.' },
+        usedIn: [],
+      },
+    ],
+  },
+  {
+    label: 'Tools',
+    items: [
+      {
+        id: 'git',
+        name: 'Git',
+        description: {
+          pt: 'Histórico de todos os projetos, inclusive os feitos sozinho.',
+          en: 'History of every project, including the ones I built alone.',
+        },
+        usedIn: ['portfolio', 'doces', 'vinivinhos', 'pagamentos', 'cadastro', 'cifra', 'calculadora', 'campo-minado'],
+      },
+      {
+        id: 'github',
+        name: 'GitHub',
+        description: {
+          pt: 'Código dos projetos. No Doces da Manu, o Actions roda os testes e só publica se todos passarem.',
+          en: 'Project code. On Doces da Manu, Actions runs the tests and only publishes if they all pass.',
+        },
+        usedIn: ['portfolio', 'doces', 'vinivinhos', 'pagamentos', 'cadastro', 'cifra', 'calculadora', 'campo-minado'],
+      },
+      {
+        id: 'docker',
+        name: 'Docker',
+        description: { pt: 'Ambientes de desenvolvimento no estágio.', en: 'Development environments at my internship.' },
+        usedIn: ['cds'],
+      },
+    ],
+  },
+]);

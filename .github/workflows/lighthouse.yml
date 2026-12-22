@@ -1,13 +1,12 @@
 # Mede o site publicado com o Lighthouse depois de cada publicação no GitHub Pages
-# e grava as notas em lighthouse.json no branch "lighthouse". O rodapé do site lê esse
-# arquivo. Um branch separado evita um commit no main, que publicaria o site de novo
-# e dispararia esta medição em loop.
+# e grava as notas em lighthouse.json no branch "lighthouse", para acompanhar a evolução.
+# Um branch separado evita encher o main de commits automáticos.
 
 name: Lighthouse
 
 on:
   workflow_run:
-    workflows: ["pages-build-deployment"]
+    workflows: ["Publicar"]
     types: [completed]
   schedule:
     - cron: "0 9 * * 1" # segunda, 6h em Brasília: a nota muda com o tempo mesmo sem deploy
