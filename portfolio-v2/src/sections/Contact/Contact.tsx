@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { motion } from 'motion/react';
-import { rise, stagger } from '@/animations/variants';
+import { rise } from '@/animations/variants';
+import { RevealGroup } from '@/components/Reveal/Reveal';
 import { SectionHeading } from '@/components/SectionHeading/SectionHeading';
 import { useCopy } from '@/hooks/useCopy';
 import { useContent } from '@/i18n/useContent';
@@ -15,23 +16,11 @@ export function Contact() {
         <SectionHeading index="05" label="LET'S CONNECT" title={ui.contact.title} id="titulo-contato" />
 
         <div className="grid-system mt-14 gap-y-16 desktop:mt-20">
-          <motion.div
-            className="col-span-full desktop:order-2 desktop:col-span-8 desktop:col-start-5"
-            variants={rise}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.15 }}
-          >
+          <div className="col-span-full desktop:order-2 desktop:col-span-8 desktop:col-start-5">
             <ContactForm />
-          </motion.div>
+          </div>
 
-          <motion.div
-            className="col-span-full desktop:order-1 desktop:col-span-3 desktop:row-start-1"
-            variants={stagger}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-          >
+          <RevealGroup className="col-span-full desktop:order-1 desktop:col-span-3 desktop:row-start-1">
             <motion.div variants={rise} className="border-b border-border pb-5">
               <p className="text-sm text-secondary">{ui.contact.direct}</p>
               <a href={`mailto:${personal.email}`} className="mt-3 inline-flex min-h-11 items-center">
@@ -62,7 +51,7 @@ export function Contact() {
                 </motion.li>
               ))}
             </ul>
-          </motion.div>
+          </RevealGroup>
         </div>
       </div>
     </section>

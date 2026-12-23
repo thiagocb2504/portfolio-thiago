@@ -96,28 +96,6 @@ html.lenis body {
   }
 }
 
-/* Imagem que se abre em linhas de 9px, a mesma medida da retícula do Hero */
-@property --line-gap {
-  syntax: '<length>';
-  inherits: false;
-  initial-value: 0px;
-}
-
-@utility line-reveal {
-  --line-gap: 4.5px;
-  mask-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0 var(--line-gap),
-    #000 var(--line-gap) calc(9px - var(--line-gap)),
-    transparent calc(9px - var(--line-gap)) 9px
-  );
-  transition: --line-gap 1.3s var(--ease-swiss);
-
-  &[data-open='true'] {
-    --line-gap: 0px;
-  }
-}
-
 /* Pulso do indicador de status */
 @utility status-dot {
   position: relative;

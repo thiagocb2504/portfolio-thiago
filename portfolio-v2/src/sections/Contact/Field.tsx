@@ -1,4 +1,5 @@
 import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from 'react';
+import { Reveal } from '@/components/Reveal/Reveal';
 
 type NativeProps = InputHTMLAttributes<HTMLInputElement> & TextareaHTMLAttributes<HTMLTextAreaElement>;
 
@@ -21,7 +22,7 @@ export function Field({ name, label, error, multiline = false, aside, className 
     ...rest,
   };
   return (
-    <div className={className}>
+    <Reveal className={className}>
       <div className="flex justify-between gap-4">
         <label htmlFor={props.id} className="text-sm text-secondary">
           {label}
@@ -35,6 +36,6 @@ export function Field({ name, label, error, multiline = false, aside, className 
           {error}
         </p>
       )}
-    </div>
+    </Reveal>
   );
 }

@@ -2,6 +2,7 @@ import { MotionConfig } from 'motion/react';
 import { lazy, Suspense, useEffect, useLayoutEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router';
 import { startSmoothScroll } from '@/animations/scroll';
+import { Brief } from '@/components/Brief/Brief';
 import { CustomCursor } from '@/components/CustomCursor/CustomCursor';
 import { Footer } from '@/components/Footer/Footer';
 import { Header } from '@/components/Header/Header';
@@ -62,6 +63,7 @@ export function App() {
         </Suspense>
       </main>
       <Footer />
+      <Brief />
       <CustomCursor />
     </MotionConfig>
   );

@@ -1,5 +1,6 @@
 import { ArrowUpRight, LoaderCircle } from 'lucide-react';
 import { useState, type ChangeEvent, type FormEvent } from 'react';
+import { Reveal } from '@/components/Reveal/Reveal';
 import { useCopy } from '@/hooks/useCopy';
 import { useContent } from '@/i18n/useContent';
 import { asText, MESSAGE_LIMIT, opensMailApp, submitContact, validate, type ContactErrors, type ContactMessage } from '@/lib/contact';
@@ -76,7 +77,7 @@ export function ContactForm() {
           </span>
         }
       />
-      <div className="tablet:col-span-2">
+      <Reveal className="tablet:col-span-2">
         <button
           type="submit"
           aria-disabled={status === 'sending'}
@@ -113,7 +114,7 @@ export function ContactForm() {
             </p>
           )}
         </div>
-      </div>
+      </Reveal>
     </form>
   );
 }

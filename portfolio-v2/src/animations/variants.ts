@@ -14,7 +14,7 @@ export const maskUp: Variants = {
 };
 
 export const rise: Variants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 28 },
   visible: { opacity: 1, y: 0, transition: enter },
 };
 

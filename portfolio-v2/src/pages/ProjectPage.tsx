@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router';
 import { jumpTo } from '@/animations/scroll';
 import { maskUp, rise, stagger } from '@/animations/variants';
+import { onEnter, Rule } from '@/components/Reveal/Reveal';
 import { LineReveal } from '@/components/LineReveal/LineReveal';
 import { ProjectLinks } from '@/components/ProjectCard/ProjectLinks';
 import { useGoToSection } from '@/hooks/useGoToSection';
@@ -13,14 +14,17 @@ import { NotFound } from './NotFound';
 function Step({ label, children }: { label: string; children: ReactNode }) {
   return (
     <motion.section
-      className="grid-system gap-y-5 border-t border-border py-10 desktop:py-14"
-      variants={rise}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
+      className="grid-system relative gap-y-5 py-10 desktop:py-14"
+      variants={stagger}
+      {...onEnter}
     >
-      <h2 className="label col-span-full pt-1 text-secondary desktop:col-span-3">{label}</h2>
-      <div className="col-span-full desktop:col-span-9">{children}</div>
+      <Rule />
+      <motion.h2 variants={rise} className="label col-span-full pt-1 text-secondary desktop:col-span-3">
+        {label}
+      </motion.h2>
+      <motion.div variants={rise} className="col-span-full desktop:col-span-9">
+        {children}
+      </motion.div>
     </motion.section>
   );
 }
@@ -110,10 +114,10 @@ export function ProjectPage() {
           <Step label={ui.projects.decisions}>
             <ul className="grid gap-x-(--grid-gap) gap-y-10 tablet:grid-cols-2">
               {decisions.map((decision) => (
-                <li key={decision.title}>
+                <motion.li key={decision.title} variants={rise} {...onEnter}>
                   <h3 className="font-display text-xl leading-tight font-medium text-balance">{decision.title}</h3>
                   <p className="mt-2.5 max-w-[46ch] text-secondary">{decision.text}</p>
-                </li>
+                </motion.li>
               ))}
             </ul>
           </Step>

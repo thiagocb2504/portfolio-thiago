@@ -49,6 +49,7 @@ export function countPage(pathname: string): void {
 /** Os cliques que mostram interesse. */
 function clickOn(href: string): [path: string, title: string] | null {
   if (href.includes('CV_TI_THIAGO_BRITO.pdf')) return ['clique/curriculo', 'Currículo aberto'];
+  if (href.endsWith('#resumo')) return ['clique/resumo', 'Resumo para recrutadores'];
   if (href.startsWith('mailto:')) return ['clique/email', 'E-mail'];
   if (href.includes('wa.me')) return ['clique/whatsapp', 'WhatsApp'];
   if (href.includes('linkedin.com')) return ['clique/linkedin', 'LinkedIn'];

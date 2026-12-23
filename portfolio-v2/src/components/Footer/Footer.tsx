@@ -1,6 +1,8 @@
 import { ArrowUp } from 'lucide-react';
 import { motion, useMotionTemplate, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { useRef } from 'react';
+import { rise, stagger } from '@/animations/variants';
+import { Rule } from '@/components/Reveal/Reveal';
 import { useGoToSection } from '@/hooks/useGoToSection';
 import { useContent } from '@/i18n/useContent';
 
@@ -36,15 +38,22 @@ export function Footer() {
     <footer className="overflow-clip border-t border-border pt-12 pb-6 desktop:pt-16">
       <Signature />
       <div className="shell mt-10 desktop:mt-14">
-        <div className="grid-system items-center gap-y-4 border-t border-border pt-5">
-          <p className="col-span-full text-sm tablet:col-span-3 desktop:col-span-3">
+        <motion.div
+          className="grid-system relative items-center gap-y-4 pt-5"
+          variants={stagger}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+        >
+          <Rule />
+          <motion.p variants={rise} className="col-span-full text-sm tablet:col-span-3 desktop:col-span-3">
             <span className="font-display text-base font-bold tracking-[-0.05em]">
               {personal.mark}
               <span className="text-accent">.</span>
             </span>{' '}
             © {new Date().getFullYear()} {personal.firstName} {personal.lastName}
-          </p>
-          <ul className="col-span-full flex flex-wrap gap-x-6 text-sm tablet:col-span-3 desktop:col-span-4">
+          </motion.p>
+          <motion.ul variants={rise} className="col-span-full flex flex-wrap gap-x-6 text-sm tablet:col-span-3 desktop:col-span-4">
             {personal.socials.map((social) => (
               <li key={social.label}>
                 <a href={social.href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center">
@@ -52,21 +61,22 @@ export function Footer() {
                 </a>
               </li>
             ))}
-          </ul>
-          <p className="label col-span-2 text-secondary whitespace-nowrap tablet:col-span-4 desktop:col-span-3">
+          </motion.ul>
+          <motion.p variants={rise} className="label col-span-2 text-secondary whitespace-nowrap tablet:col-span-4 desktop:col-span-3">
             React, TypeScript
             <br />
             {personal.location.coordinates.join(' ')}
-          </p>
-          <button
+          </motion.p>
+          <motion.button
+            variants={rise}
             type="button"
             onClick={() => goTo('inicio')}
             className="group col-span-2 flex min-h-11 cursor-pointer items-center gap-2.5 justify-self-end text-sm hover:text-accent"
           >
             {ui.nav.top}
             <ArrowUp aria-hidden strokeWidth={1.75} className="size-4 text-accent transition-transform duration-300 ease-swiss group-hover:-translate-y-1" />
-          </button>
-        </div>
+          </motion.button>
+        </motion.div>
       </div>
     </footer>
   );

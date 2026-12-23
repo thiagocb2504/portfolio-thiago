@@ -1,10 +1,12 @@
 import { ArrowDown } from 'lucide-react';
 import { useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { useRef } from 'react';
+import { Link } from 'react-router';
 import { scrollToSection } from '@/animations/scroll';
 import { Availability } from '@/components/Availability/Availability';
 import { Button } from '@/components/Button/Button';
 import { GridBackground } from '@/components/GridBackground/GridBackground';
+import { BRIEF_HASH } from '@/hooks/useBrief';
 import { useContent } from '@/i18n/useContent';
 import { HeroRaster, type HeroRasterHandle } from './HeroRaster';
 import { HeroTitle } from './HeroTitle';
@@ -64,9 +66,12 @@ export function Hero({ next }: HeroProps) {
         <span data-hero="rule-x" aria-hidden className="absolute inset-x-0 top-0 h-px origin-left bg-primary/40" />
         <RegistrationMarks />
         <div className="shell grid-system items-center gap-y-6 pt-7 pb-5 desktop:py-7">
-          <p data-hero="text" className="col-span-full max-w-[34ch] text-lead tablet:col-span-4 desktop:col-span-5 desktop:max-w-[46ch] xl:col-span-6">
-            {personal.statement}
-          </p>
+          <div data-hero="text" className="col-span-full tablet:col-span-4 desktop:col-span-5 xl:col-span-6">
+            <p className="max-w-[34ch] text-lead desktop:max-w-[46ch]">{personal.statement}</p>
+            <Link to={{ hash: BRIEF_HASH }} state={{ brief: true }} aria-haspopup="dialog" className="mt-1 inline-flex min-h-11 items-center text-sm hover:text-accent">
+              <span className="link-line">{ui.brief.open}</span>
+            </Link>
+          </div>
           <div data-hero="text" className="col-span-full flex flex-wrap gap-3 desktop:col-span-4 desktop:col-start-6 desktop:flex-nowrap xl:col-start-7">
             <Button
               to={`${home}#contato`}

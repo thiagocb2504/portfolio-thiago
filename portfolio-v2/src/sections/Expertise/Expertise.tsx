@@ -1,6 +1,8 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useRef, useState } from 'react';
 import { easeSwiss } from '@/animations/transitions';
+import { rise, stagger } from '@/animations/variants';
+import { onEnter, Rule } from '@/components/Reveal/Reveal';
 import { SectionHeading } from '@/components/SectionHeading/SectionHeading';
 import { TechItem } from '@/components/TechItem/TechItem';
 import type { Technology, Usage } from '@/data/technologies';
@@ -9,6 +11,17 @@ import { useContent } from '@/i18n/useContent';
 import { Wires } from './Wires';
 
 type Selection = { kind: 'tech' | 'usage'; id: string };
+
+function GroupLabel({ children }: { children: string }) {
+  return (
+    <motion.h3 variants={stagger} {...onEnter} className="label relative mb-1 pb-2 text-secondary">
+      <motion.span variants={rise} className="block">
+        {children}
+      </motion.span>
+      <Rule className="top-auto! bottom-0 bg-border" />
+    </motion.h3>
+  );
+}
 
 const isLinked = (tech: Technology, usage: Usage) => tech.usedIn.includes(usage.id);
 
@@ -36,7 +49,7 @@ export function Expertise() {
           <div className="col-span-full desktop:col-span-4">
             {technologyGroups.map((group) => (
               <div key={group.label} className="mb-9 last:mb-0">
-                <h3 className="label mb-1 border-b border-border pb-2 text-secondary">{group.label}</h3>
+                <GroupLabel>{group.label}</GroupLabel>
                 <ul>
                   {group.items.map((tech) => {
                     const selected = chosenTech?.id === tech.id;
@@ -80,7 +93,7 @@ export function Expertise() {
           </div>
 
           <div className="col-span-4 col-start-9 hidden flex-col desktop:flex">
-            <h3 className="label mb-1 border-b border-border pb-2 text-secondary">{ui.expertise.usedIn}</h3>
+            <GroupLabel>{ui.expertise.usedIn}</GroupLabel>
             <ul>
               {usages.map((usage) => {
                 const choose = () => setSelection({ kind: 'usage', id: usage.id });

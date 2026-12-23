@@ -7,6 +7,8 @@ export interface InterfaceText {
   language: string;
   nav: { main: string; menu: string; close: string; home: string; top: string; email: string };
   hero: { portrait: string; contact: string; resume: string; scroll: string; place: string; time: string };
+  /** Resumo de uma tela para quem está recrutando. */
+  brief: { open: string; label: string; experience: string; projects: string; profile: string };
   about: { portrait: string; track: (semester: number) => string; semester: (n: number) => string; now: string };
   expertise: { title: string; usedIn: string };
   projects: {
@@ -66,6 +68,13 @@ export const interfaceText = both<InterfaceText>({
     scroll: { pt: 'Role para continuar', en: 'Scroll to continue' },
     place: { pt: 'Local', en: 'Place' },
     time: { pt: 'Hora', en: 'Time' },
+  },
+  brief: {
+    open: { pt: 'Está recrutando? Veja o resumo', en: 'Hiring? See the short version' },
+    label: { pt: 'Resumo para recrutadores', en: 'Summary for recruiters' },
+    experience: { pt: 'Experiência', en: 'Experience' },
+    projects: { pt: 'Três projetos', en: 'Three projects' },
+    profile: { pt: 'Perfil e formação', en: 'Profile and education' },
   },
   about: {
     portrait: {

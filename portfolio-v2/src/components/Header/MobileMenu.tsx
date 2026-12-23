@@ -1,10 +1,10 @@
-import { motion } from 'motion/react';
+import { motion, useIsPresent } from 'motion/react';
 import { useEffect } from 'react';
 import { Link } from 'react-router';
-import { lockScroll } from '@/animations/scroll';
 import { panel } from '@/animations/transitions';
 import { maskUp, stagger } from '@/animations/variants';
 import { useGoToSection } from '@/hooks/useGoToSection';
+import { useOverlay } from '@/hooks/useOverlay';
 import { useContent } from '@/i18n/useContent';
 
 interface MobileMenuProps {
@@ -16,20 +16,11 @@ interface MobileMenuProps {
 export function MobileMenu({ active, onClose }: MobileMenuProps) {
   const goTo = useGoToSection();
   const { home, navigation, personal, ui } = useContent();
+  useOverlay('main, footer', useIsPresent(), onClose);
   useEffect(() => {
-    const page = document.querySelectorAll('main, footer');
     const desktop = matchMedia('(min-width: 64rem)');
-    const onKey = (event: KeyboardEvent) => event.key === 'Escape' && onClose();
-    lockScroll(true);
-    page.forEach((part) => part.setAttribute('inert', ''));
-    addEventListener('keydown', onKey);
     desktop.addEventListener('change', onClose);
-    return () => {
-      lockScroll(false);
-      page.forEach((part) => part.removeAttribute('inert'));
-      removeEventListener('keydown', onKey);
-      desktop.removeEventListener('change', onClose);
-    };
+    return () => desktop.removeEventListener('change', onClose);
   }, [onClose]);
 
   return (

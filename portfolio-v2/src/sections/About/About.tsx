@@ -1,5 +1,7 @@
 import { motion } from 'motion/react';
-import { rise, stagger } from '@/animations/variants';
+import { easeSwiss } from '@/animations/transitions';
+import { rise } from '@/animations/variants';
+import { onEnter, RevealGroup, Rule } from '@/components/Reveal/Reveal';
 import { RevealText } from '@/components/RevealText/RevealText';
 import { SectionHeading } from '@/components/SectionHeading/SectionHeading';
 import { useContent } from '@/i18n/useContent';
@@ -13,7 +15,14 @@ function SemesterTrack({ current }: { current: number }) {
         const now = i + 1 === current;
         return (
           <li key={i} className="label flex-1">
-            <span aria-hidden className={`mb-2 block h-1 ${now ? 'bg-accent' : 'bg-muted'}`} />
+            <motion.span
+              aria-hidden
+              className={`mb-2 block h-1 origin-left ${now ? 'bg-accent' : 'bg-muted'}`}
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: 0.3 + i * 0.3, ease: easeSwiss }}
+            />
             <span className={now ? 'text-primary' : 'text-secondary'}>
               {semester(i + 1)}
               {now && ` ${nowLabel}`}
@@ -35,36 +44,32 @@ export function About() {
         <div className="grid-system mt-14 items-start gap-y-12 desktop:mt-24">
           <Portrait className="col-span-full self-stretch tablet:col-span-4 desktop:col-span-5" />
 
-          <motion.div
-            className="col-span-full desktop:col-span-6 desktop:col-start-7"
-            variants={stagger}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.15 }}
-          >
+          <div className="col-span-full desktop:col-span-6 desktop:col-start-7">
             {about.paragraphs.map((text, i) => (
-              <motion.p key={i} variants={rise} className={i ? 'mt-5 max-w-[60ch] text-secondary' : 'max-w-[44ch] text-lead'}>
+              <motion.p key={i} variants={rise} {...onEnter} className={i ? 'mt-5 max-w-[60ch] text-secondary' : 'max-w-[44ch] text-lead'}>
                 {text}
               </motion.p>
             ))}
 
             <dl className="mt-12 desktop:mt-16">
               {about.rows.map((row, i) => (
-                <motion.div
-                  key={i}
-                  variants={rise}
-                  className="grid gap-x-6 gap-y-2 border-t border-border py-6 tablet:grid-cols-[7rem_1fr]"
-                >
-                  <dt className="label pt-1.5 text-secondary">{row.term}</dt>
-                  <dd>
+                <RevealGroup key={i} className="relative grid gap-x-6 gap-y-2 py-6 tablet:grid-cols-[7rem_1fr]">
+                  {/* dentro de um grupo de <dl> só cabem dt e dd: a régua mora no dt */}
+                  <dt className="label pt-1.5 text-secondary">
+                    <Rule />
+                    <motion.span variants={rise} className="block">
+                      {row.term}
+                    </motion.span>
+                  </dt>
+                  <motion.dd variants={rise}>
                     <p className="font-display text-h3 font-medium">{row.title}</p>
                     <p className="mt-2 max-w-[52ch] text-secondary">{row.detail}</p>
                     {row.track && about.semester && <SemesterTrack current={about.semester} />}
-                  </dd>
-                </motion.div>
+                  </motion.dd>
+                </RevealGroup>
               ))}
             </dl>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

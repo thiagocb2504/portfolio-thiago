@@ -45,7 +45,13 @@ export function TimeScale({ items, active }: TimeScaleProps) {
           );
         })}
       </div>
-      <div className="relative mt-3 h-10 border-t border-primary/40">
+      <motion.div
+        className="relative mt-3 h-10 border-t border-primary/40"
+        initial={{ clipPath: 'inset(0% 100% -20% 0%)' }}
+        whileInView={{ clipPath: 'inset(0% 0% -20% 0%)' }}
+        viewport={{ once: true }}
+        transition={{ duration: 1.4, ease: easeSwiss }}
+      >
         {ticks.map((month) => {
           const year = month % 12 === 0;
           return (
@@ -54,7 +60,7 @@ export function TimeScale({ items, active }: TimeScaleProps) {
             </span>
           );
         })}
-      </div>
+      </motion.div>
     </div>
   );
 }

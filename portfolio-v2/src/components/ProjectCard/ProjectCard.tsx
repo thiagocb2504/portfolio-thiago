@@ -1,8 +1,10 @@
 import { motion } from 'motion/react';
 import { Link } from 'react-router';
-import { rise, stagger } from '@/animations/variants';
+import { rise } from '@/animations/variants';
 import { Button } from '@/components/Button/Button';
 import { LineReveal } from '@/components/LineReveal/LineReveal';
+import { MaskedWords } from '@/components/MaskedWords/MaskedWords';
+import { Reveal, RevealGroup } from '@/components/Reveal/Reveal';
 import type { Project } from '@/data/projects';
 import { useContent } from '@/i18n/useContent';
 import { ProjectLinks } from './ProjectLinks';
@@ -39,13 +41,7 @@ export function ProjectCard({ project, layout }: { project: Project; layout: Pro
   const image = cover && <LineReveal picture={cover} sizes={place.sizes} />;
 
   return (
-    <motion.article
-      className="grid-system gap-y-6"
-      variants={stagger}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.15 }}
-    >
+    <article className="grid-system gap-y-6">
       <div className={`group ${place.image}`}>
         {path ? (
           // o título ao lado leva ao mesmo lugar; aqui o link fica fora da ordem do teclado
@@ -57,34 +53,38 @@ export function ProjectCard({ project, layout }: { project: Project; layout: Pro
         )}
       </div>
 
-      <motion.div variants={rise} className={place.heading}>
-        <p className="label text-secondary">
+      <RevealGroup className={place.heading}>
+        <motion.p variants={rise} className="label text-secondary">
           {project.category}
           {project.year && `, ${project.year}`}
-        </p>
+        </motion.p>
         <h3 className={`mt-3 font-display font-bold ${layout === 'full' ? 'text-h1' : 'text-h2'}`}>
           {path ? (
             <Link to={path} className="transition-colors duration-200 hover:text-accent">
-              {project.title}
+              <MaskedWords text={project.title} />
             </Link>
           ) : (
-            project.title
+            <MaskedWords text={project.title} />
           )}
         </h3>
-      </motion.div>
+      </RevealGroup>
 
-      <motion.div variants={rise} className={place.body}>
-        <p className="max-w-[46ch] text-lead">{project.summary}</p>
-        <p className="label mt-4 max-w-[60ch] text-secondary">{project.stack.join(', ')}</p>
-        <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2">
+      <div className={place.body}>
+        <Reveal>
+          <p className="max-w-[46ch] text-lead">{project.summary}</p>
+        </Reveal>
+        <Reveal>
+          <p className="label mt-4 max-w-[60ch] text-secondary">{project.stack.join(', ')}</p>
+        </Reveal>
+        <Reveal className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2">
           {path && (
             <Button to={path} variant="outline" arrow="next">
               {ui.projects.caseStudy}
             </Button>
           )}
           <ProjectLinks project={project} />
-        </div>
-      </motion.div>
-    </motion.article>
+        </Reveal>
+      </div>
+    </article>
   );
 }

@@ -8,6 +8,8 @@ export interface Picture {
   height: number;
   /** Só nos renders 3D: folhas de quadros que o Object3D anima. */
   frames?: { turn: string; action: string; mini: string };
+  /** Só nas capas dos destaques: gravação curta do projeto em uso, com o mesmo nome da capa (960 × 462, sem som). */
+  video?: string;
 }
 
 export interface ProjectLink {
@@ -41,6 +43,7 @@ export interface Project {
 }
 
 const files = import.meta.glob<string>('../assets/projetos/*.webp', { eager: true, import: 'default' });
+const videos = import.meta.glob<string>('../assets/projetos/*.mp4', { eager: true, import: 'default', query: '?url' });
 
 /** Imagem gerada por tools/projetos.py: captura em duas larguras ou render 3D em uma. */
 function picture(name: string, alt: Source<string>): Source<Picture> {
@@ -50,7 +53,7 @@ function picture(name: string, alt: Source<string>): Source<Picture> {
     const frames = { turn: sheet('giro'), action: sheet('acao'), mini: sheet('mini') };
     return { src: at(640), srcSet: `${at(640)} 640w`, alt, width: 640, height: 337, frames };
   }
-  return { src: at(1200), srcSet: `${at(800)} 800w, ${at(1200)} 1200w`, alt, width: 1200, height: 577 };
+  return { src: at(1200), srcSet: `${at(800)} 800w, ${at(1200)} 1200w`, alt, width: 1200, height: 577, video: videos[`../assets/projetos/${name}.mp4`] };
 }
 
 /** Na ordem em que aparecem no site. */

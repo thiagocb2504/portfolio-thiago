@@ -1,4 +1,7 @@
+import { motion } from 'motion/react';
 import type { ReactNode } from 'react';
+import { maskUp } from '@/animations/variants';
+import { onEnter } from '@/components/Reveal/Reveal';
 
 interface TechItemProps {
   /** Identifica a ponta do fio no diagrama. */
@@ -33,7 +36,12 @@ export function TechItem({ node, selected, linked, align = 'start', meta, onPrev
       className={`flex min-h-11 w-full cursor-pointer items-center gap-4 text-left transition-colors duration-200 ${selected ? 'text-accent' : linked ? 'text-primary' : 'text-secondary hover:text-primary'} ${className}`}
     >
       {align === 'end' && pin}
-      <span className="flex-1">{children}</span>
+      {/* só o texto se move: os fios do diagrama são medidos pelos pinos */}
+      <motion.span {...onEnter} className="flex-1 overflow-clip py-[0.12em]">
+        <motion.span variants={maskUp} className="block">
+          {children}
+        </motion.span>
+      </motion.span>
       {meta && <span className="label text-secondary">{meta}</span>}
       {align === 'start' && pin}
     </button>
