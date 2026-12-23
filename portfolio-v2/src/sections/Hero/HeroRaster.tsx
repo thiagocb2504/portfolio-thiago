@@ -102,9 +102,13 @@ export function HeroRaster({ ref, area, reducedMotion }: HeroRasterProps) {
       aim(raster.rest);
     };
 
+    let size = '';
     const measure = () => {
       if (!raster) return;
       const { clientWidth, clientHeight } = host;
+      // o observador avisa também na chegada, e montar a retícula é o trabalho mais caro da abertura
+      if (size === `${clientWidth}x${clientHeight}`) return;
+      size = `${clientWidth}x${clientHeight}`;
       const placement = placementFor(clientWidth, clientHeight);
       raster.resize(clientWidth, clientHeight, placement);
       if (!hovering) {

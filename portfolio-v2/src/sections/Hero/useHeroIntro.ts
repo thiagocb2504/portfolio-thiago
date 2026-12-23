@@ -2,7 +2,7 @@ import gsap from 'gsap';
 import { useLayoutEffect, type RefObject } from 'react';
 import type { HeroRasterHandle } from './HeroRaster';
 
-/** Abertura do Hero numa linha do tempo só: grid, linhas técnicas, retícula, título, textos e lente. */
+/** Abertura do Hero: os textos na hora; depois grid, linhas técnicas, retícula, título e lente numa linha do tempo só. */
 export function useHeroIntro(
   root: RefObject<HTMLElement | null>,
   raster: RefObject<HeroRasterHandle | null>,
@@ -19,7 +19,8 @@ export function useHeroIntro(
       gsap.set('[data-hero=rule-x]', { scaleX: 0 });
       gsap.set('[data-hero=mark]', { opacity: 0 });
       gsap.set('[data-hero=letter]', { yPercent: 112 });
-      gsap.set('[data-hero=text]', { opacity: 0, y: 14 });
+      // os textos não esperam o retrato nem as fontes: são o conteúdo principal da tela
+      gsap.from('[data-hero=text]', { opacity: 0, y: 14, duration: 0.6, stagger: 0.05, ease: 'power3.out', clearProps: 'transform' });
     }, element);
 
     const fonts = Promise.race([
@@ -36,7 +37,6 @@ export function useHeroIntro(
           .to(handle.stage, { progress: 1, duration: 1.7, ease: 'power1.inOut', onUpdate: handle.render }, 0.25)
           .to('[data-hero=letter]', { yPercent: 0, duration: 0.95, stagger: 0.05, ease: 'power4.out' }, 0.45)
           .to('[data-hero=mark]', { opacity: 1, duration: 0.4, stagger: 0.06 }, 1)
-          .to('[data-hero=text]', { opacity: 1, y: 0, duration: 0.7, stagger: 0.07, clearProps: 'transform' }, 0.45)
           .to(handle.stage, { lens: 1, duration: 0.9, ease: 'back.out(1.5)', onUpdate: handle.render }, 1.5);
       });
     });
