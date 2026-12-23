@@ -13,7 +13,8 @@ origem, destino = raiz.parent / "assets/projetos", raiz / "src/assets/projetos"
 destino.mkdir(parents=True, exist_ok=True)
 
 for nome in ["vinivinhos-inicio", "vinivinhos-catalogo", "doces-inicio", "doces-festas", "doces-manu",
-             "pagamentos-simulador", "pagamentos-capa", "cifra-cifrar", "cifra-descobrir"]:
+             "pagamentos-simulador", "pagamentos-capa", "cifra-cifrar", "cifra-descobrir",
+             "ponto-rh", "ponto-colaborador", "ponto-atividade", "perfumaria-inicio", "perfumaria-casa", "perfumaria-loja"]:
     foto = Image.open(origem / f"{nome}.webp").convert("RGB")
     for w in (800, 1200):
         foto.resize((w, round(w * foto.height / foto.width)), Image.LANCZOS).save(destino / f"{nome}-{w}.webp", quality=80, method=6)
@@ -42,10 +43,9 @@ def folha(pngs, colunas, pronta):
     return img
 
 
-for nome in ["cadastro", "cifra", "calculadora", "campo-minado", "banco"]:
-    pasta = nome.removesuffix("-minado")
-    giro = verde(folha([QUADROS / pasta / f"r{r}_c{c:02d}.png" for r in range(3) for c in range(11)], 11, origem / f"3d/{nome}-sprite.webp"))
-    acao = verde(folha([QUADROS / f"{pasta}-acao" / f"f_{f:02d}.png" for f in range(20)], 5, origem / f"3d/{nome}-acao.webp"))
+for nome in ["cadastro", "cifra", "banco"]:
+    giro = verde(folha([QUADROS / nome / f"r{r}_c{c:02d}.png" for r in range(3) for c in range(11)], 11, origem / f"3d/{nome}-sprite.webp"))
+    acao = verde(folha([QUADROS / f"{nome}-acao" / f"f_{f:02d}.png" for f in range(20)], 5, origem / f"3d/{nome}-acao.webp"))
     giro.crop((5 * W, H, 6 * W, 2 * H)).save(destino / f"{nome}-3d-640.webp", quality=86, method=6)
     giro.save(destino / f"{nome}-3d-giro.webp", quality=76, method=6)
     acao.save(destino / f"{nome}-3d-acao.webp", quality=76, method=6)

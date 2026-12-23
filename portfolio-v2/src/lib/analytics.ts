@@ -55,6 +55,8 @@ function clickOn(href: string): [path: string, title: string] | null {
   if (href.includes('github.com')) return [`clique/github${href.replace(/^.*github\.com/, '')}`, `GitHub: ${href}`];
   if (href.includes('onrender.com')) return ['clique/api-ao-vivo', 'API de Cadastro ao vivo'];
   if (href.includes('github.io/sistema-pagamentos')) return ['clique/demo-pagamentos', 'Demo do Sistema de Pagamentos'];
+  if (href.includes('github.io/ponto-eletronico')) return ['clique/demo-ponto', 'Demo do Ponto Eletrônico'];
+  if (href.includes('perfumai.')) return ['clique/perfumaria-3d', 'Site da Perfumaria 3D'];
   if (href.includes('vinivinhos.com.br')) return ['clique/vinivinhos', 'Site da Vini Vinhos'];
   if (href.includes('github.io/doces-da-manu')) return ['clique/doces-da-manu', 'Site Doces da Manu'];
   return null;

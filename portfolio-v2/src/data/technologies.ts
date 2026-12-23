@@ -7,8 +7,8 @@ export type UsageId =
   | 'pagamentos'
   | 'cadastro'
   | 'cifra'
-  | 'calculadora'
-  | 'campo-minado'
+  | 'ponto'
+  | 'perfumaria'
   | 'portfolio';
 
 /** Onde uma tecnologia foi usada: um projeto ou um trabalho. */
@@ -34,13 +34,13 @@ export interface TechnologyGroup {
 export const usages = both<Usage[]>([
   { id: 'cds', name: 'CDS Solutions', kind: { pt: 'Estágio', en: 'Internship' } },
   { id: 'portfolio', name: { pt: 'Este portfólio', en: 'This portfolio' }, kind: { pt: 'Site', en: 'Website' } },
+  { id: 'ponto', name: { pt: 'Ponto Eletrônico', en: 'Time Clock System' }, kind: { pt: 'Sistema web', en: 'Web system' } },
+  { id: 'perfumaria', name: { pt: 'Perfumaria 3D', en: '3D Perfumery' }, kind: { pt: 'Site e loja', en: 'Website and store' } },
   { id: 'doces', name: 'Doces da Manu', kind: { pt: 'Site', en: 'Website' } },
   { id: 'vinivinhos', name: 'Vini Vinhos', kind: { pt: 'Site e painel', en: 'Website and admin' } },
   { id: 'pagamentos', name: { pt: 'Sistema de Pagamentos', en: 'Payment System' }, kind: { pt: 'API e web', en: 'API and web' } },
   { id: 'cadastro', name: { pt: 'Cadastro de Usuário', en: 'User Registration API' }, kind: { pt: 'API REST', en: 'REST API' } },
   { id: 'cifra', name: { pt: 'Cifra de César', en: 'Caesar Cipher' }, kind: 'Java desktop' },
-  { id: 'calculadora', name: { pt: 'Calculadora MAC', en: 'Mac-Style Calculator' }, kind: 'Java desktop' },
-  { id: 'campo-minado', name: { pt: 'Campo Minado', en: 'Minesweeper' }, kind: 'Java desktop' },
 ]);
 
 export const technologyGroups = both<TechnologyGroup[]>([
@@ -54,7 +54,7 @@ export const technologyGroups = both<TechnologyGroup[]>([
           pt: 'Telas dos sistemas ERP e CRM no estágio e a interface dos meus projetos mais recentes.',
           en: 'Screens of the ERP and CRM systems at my internship, and the interface of my most recent projects.',
         },
-        usedIn: ['cds', 'portfolio', 'doces', 'pagamentos'],
+        usedIn: ['cds', 'portfolio', 'ponto', 'perfumaria', 'doces', 'pagamentos'],
       },
       {
         id: 'typescript',
@@ -63,7 +63,7 @@ export const technologyGroups = both<TechnologyGroup[]>([
           pt: 'Anda junto com o React: os dados têm tipo definido antes de chegar à tela.',
           en: 'Goes hand in hand with React: data has a defined type before it reaches the screen.',
         },
-        usedIn: ['cds', 'portfolio', 'doces', 'pagamentos'],
+        usedIn: ['cds', 'portfolio', 'ponto', 'perfumaria', 'doces', 'pagamentos'],
       },
       {
         id: 'javascript',
@@ -72,7 +72,7 @@ export const technologyGroups = both<TechnologyGroup[]>([
           pt: 'O catálogo da Vini Vinhos e o painel em que o dono da loja edita os vinhos, sem framework.',
           en: 'The Vini Vinhos catalog and the panel where the store owner edits the wines, with no framework.',
         },
-        usedIn: ['vinivinhos'],
+        usedIn: ['vinivinhos', 'perfumaria'],
       },
       {
         id: 'html',
@@ -101,10 +101,10 @@ export const technologyGroups = both<TechnologyGroup[]>([
         id: 'python',
         name: 'Python',
         description: {
-          pt: 'No dia a dia do estágio, inclusive no projeto de visão computacional.',
-          en: 'Day to day at my internship, including the computer vision project.',
+          pt: 'No dia a dia do estágio, inclusive no projeto de visão computacional, e nos scripts que modelam os frascos da Perfumaria 3D.',
+          en: 'Day to day at my internship, including the computer vision project, and in the scripts that model the 3D Perfumery bottles.',
         },
-        usedIn: ['cds'],
+        usedIn: ['cds', 'perfumaria'],
       },
       {
         id: 'java',
@@ -113,7 +113,7 @@ export const technologyGroups = both<TechnologyGroup[]>([
           pt: 'Orientação a objetos e padrões de projeto, do console à API.',
           en: 'Object orientation and design patterns, from the console to the API.',
         },
-        usedIn: ['pagamentos', 'cadastro', 'cifra', 'calculadora', 'campo-minado'],
+        usedIn: ['ponto', 'pagamentos', 'cadastro', 'cifra'],
       },
       {
         id: 'spring-boot',
@@ -122,7 +122,7 @@ export const technologyGroups = both<TechnologyGroup[]>([
           pt: 'APIs REST em camadas, com documentação Swagger e testes de integração.',
           en: 'Layered REST APIs, with Swagger docs and integration tests.',
         },
-        usedIn: ['pagamentos', 'cadastro'],
+        usedIn: ['ponto', 'pagamentos', 'cadastro'],
       },
     ],
   },
@@ -132,8 +132,11 @@ export const technologyGroups = both<TechnologyGroup[]>([
       {
         id: 'postgresql',
         name: 'PostgreSQL',
-        description: { pt: 'Criação e manutenção de bancos no estágio.', en: 'Creating and maintaining databases at my internship.' },
-        usedIn: ['cds'],
+        description: {
+          pt: 'Criação e manutenção de bancos no estágio, e o registro de jornada do Ponto Eletrônico.',
+          en: 'Creating and maintaining databases at my internship, and the time records of the Time Clock System.',
+        },
+        usedIn: ['cds', 'ponto'],
       },
       {
         id: 'sql',
@@ -142,7 +145,7 @@ export const technologyGroups = both<TechnologyGroup[]>([
           pt: 'Consultas no estágio e a persistência da API de cadastro.',
           en: 'Queries at my internship and the persistence of the registration API.',
         },
-        usedIn: ['cds', 'cadastro'],
+        usedIn: ['cds', 'ponto', 'perfumaria', 'cadastro'],
       },
       {
         id: 'mysql',
@@ -162,7 +165,7 @@ export const technologyGroups = both<TechnologyGroup[]>([
           pt: 'Histórico de todos os projetos, inclusive os feitos sozinho.',
           en: 'History of every project, including the ones I built alone.',
         },
-        usedIn: ['portfolio', 'doces', 'vinivinhos', 'pagamentos', 'cadastro', 'cifra', 'calculadora', 'campo-minado'],
+        usedIn: ['portfolio', 'ponto', 'perfumaria', 'doces', 'vinivinhos', 'pagamentos', 'cadastro', 'cifra'],
       },
       {
         id: 'github',
@@ -171,13 +174,16 @@ export const technologyGroups = both<TechnologyGroup[]>([
           pt: 'Código dos projetos. No Doces da Manu, o Actions roda os testes e só publica se todos passarem.',
           en: 'Project code. On Doces da Manu, Actions runs the tests and only publishes if they all pass.',
         },
-        usedIn: ['portfolio', 'doces', 'vinivinhos', 'pagamentos', 'cadastro', 'cifra', 'calculadora', 'campo-minado'],
+        usedIn: ['portfolio', 'ponto', 'perfumaria', 'doces', 'vinivinhos', 'pagamentos', 'cadastro', 'cifra'],
       },
       {
         id: 'docker',
         name: 'Docker',
-        description: { pt: 'Ambientes de desenvolvimento no estágio.', en: 'Development environments at my internship.' },
-        usedIn: ['cds'],
+        description: {
+          pt: 'Ambientes de desenvolvimento no estágio e a implantação do Ponto Eletrônico.',
+          en: 'Development environments at my internship and the deployment of the Time Clock System.',
+        },
+        usedIn: ['cds', 'ponto'],
       },
     ],
   },

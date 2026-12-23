@@ -120,6 +120,83 @@ export const projects = both<Project[]>([
     },
   },
   {
+    slug: 'ponto-eletronico',
+    title: { pt: 'Ponto Eletrônico', en: 'Time Clock System' },
+    category: { pt: 'Sistema web', en: 'Web system' },
+    year: 2026,
+    summary: {
+      pt: 'Registro de jornada para várias empresas, com login pelo rosto no navegador, painel do RH e banco de horas.',
+      en: 'Time tracking for multiple companies, with face login in the browser, an HR panel and an hour bank.',
+    },
+    stack: ['Java 21', 'Spring Boot', 'PostgreSQL', 'Flyway', 'React', 'TypeScript', 'MediaPipe', 'Docker'],
+    featured: true,
+    images: [
+      picture('ponto-rh', {
+        pt: 'Painel do RH de uma empresa fictícia: 7 de 8 pessoas na jornada agora, lembretes da equipe e a situação de cada colaborador',
+        en: 'HR panel of a fictional company: 7 of 8 people on the clock right now, team reminders and the status of each employee',
+      }),
+      picture('ponto-colaborador', {
+        pt: 'Tela de bater ponto, com o relógio, o botão de registrar entrada e o resumo das horas do dia',
+        en: 'Clock-in screen, with the clock, the button to register arrival and the summary of the day’s hours',
+      }),
+      picture('ponto-atividade', {
+        pt: 'Tela de atividade, com o tempo ativo e ocioso da equipe na semana e a barra de cada pessoa',
+        en: 'Activity screen, with the team’s active and idle time in the week and a bar for each person',
+      }),
+    ],
+    live: {
+      label: { pt: 'Abrir a demonstração', en: 'Open the demo' },
+      href: 'https://thiagocb2504.github.io/ponto-eletronico/',
+      note: {
+        pt: 'Empresa e pessoas fictícias. Os dados ficam só no seu navegador.',
+        en: 'Fictional company and people. The data stays in your browser. In Portuguese.',
+      },
+    },
+    code: [
+      { label: { pt: 'Código', en: 'Code' }, href: 'https://github.com/thiagocb2504/ponto-eletronico' },
+    ],
+    caseStudy: {
+      problem: {
+        pt: 'Registrar a jornada de várias empresas no mesmo sistema, sem instalar nada nas máquinas, seguindo a Portaria 671 e a LGPD.',
+        en: 'Recording working hours for several companies in one system, with nothing to install on the machines, following Brazil’s time clock rules (Portaria 671) and data protection law (LGPD).',
+      },
+      decisions: [
+        {
+          title: { pt: 'O rosto não sai do computador', en: 'The face never leaves the computer' },
+          text: {
+            pt: 'O reconhecimento roda no navegador. A API recebe só um vetor de 128 números, guardado cifrado; nenhuma imagem é gravada ou enviada.',
+            en: 'Recognition runs in the browser. The API receives only a vector of 128 numbers, stored encrypted; no image is saved or sent.',
+          },
+        },
+        {
+          title: { pt: 'Marcação que ninguém altera', en: 'Records nobody can change' },
+          text: {
+            pt: 'O próprio PostgreSQL impede editar ou apagar um registro. Correção aprovada pelo RH entra à parte, e o original continua guardado.',
+            en: 'PostgreSQL itself blocks editing or deleting a record. Corrections approved by HR are stored separately, and the original is kept.',
+          },
+        },
+        {
+          title: { pt: 'Queda de internet sem ponto duplicado', en: 'No duplicate records when the connection drops' },
+          text: {
+            pt: 'Cada marcação ganha um identificador no clique e espera numa fila no navegador. Reenviar não cria outra.',
+            en: 'Each record gets an identifier at the click and waits in a queue in the browser. Sending it again doesn’t create another one.',
+          },
+        },
+        {
+          title: { pt: 'Uma empresa nunca vê a outra', en: 'One company never sees another' },
+          text: {
+            pt: 'A empresa vem sempre do token de acesso, nunca do que o navegador pede. Um teste percorre as rotas com ids de outra empresa.',
+            en: 'The company always comes from the access token, never from what the browser asks for. A test goes through the routes with ids from another company.',
+          },
+        },
+      ],
+      result: {
+        pt: 'O código está pronto, com 140 testes no backend e 86 na interface, e uma demonstração que abre sem cadastro. O próximo passo é um piloto com uso real.',
+        en: 'The code is ready, with 140 backend tests and 86 on the interface, plus a demo that opens without signing up. The next step is a pilot with real use.',
+      },
+    },
+  },
+  {
     slug: 'doces-da-manu',
     title: 'Doces da Manu',
     category: { pt: 'Site de divulgação', en: 'Promotional website' },
@@ -186,6 +263,83 @@ export const projects = both<Project[]>([
       result: {
         pt: 'Um site no ar com a cara da confeitaria: doces em 3D, títulos de chocolate, abelhas que reagem ao mouse e um clima de festa junina, sem perder desempenho nem acessibilidade.',
         en: 'A live site that matches the bakery’s personality: 3D sweets, chocolate headings, bees that react to the mouse and a festa junina mood, without giving up performance or accessibility.',
+      },
+    },
+  },
+  {
+    slug: 'perfumaria-3d',
+    title: { pt: 'Perfumaria 3D', en: '3D Perfumery' },
+    category: { pt: 'Site e loja de demonstração', en: 'Website and demo store' },
+    year: 2026,
+    summary: {
+      pt: 'O Perfumaí, uma perfumaria de nicho fictícia: 11 frascos modelados no Blender e uma loja completa, em que nenhuma venda é feita.',
+      en: 'Perfumaí, a fictional niche perfumery: 11 bottles modeled in Blender and a complete store where no real sale is made.',
+    },
+    stack: ['React', 'Three.js', 'GSAP', 'Blender', 'Python', 'TypeScript', 'Hono', 'Cloudflare Workers', 'D1', 'Stripe'],
+    featured: true,
+    images: [
+      picture('perfumaria-inicio', {
+        pt: 'Abertura do Perfumaí, com frascos, lavanda e o carrossel em arco com as casas de perfume',
+        en: 'Opening of Perfumaí, with bottles, lavender and the arched carousel of perfume houses',
+      }),
+      picture('perfumaria-casa', {
+        pt: 'Página de uma casa, com o frasco em 3D sobre um bloco de mármore e a tampa ao lado',
+        en: 'Page of a perfume house, with the 3D bottle on a marble block and its cap beside it',
+      }),
+      picture('perfumaria-loja', {
+        pt: 'Loja de demonstração com 110 perfumes, busca e filtros por casa, nota olfativa e preço',
+        en: 'Demo store with 110 perfumes, search and filters by house, scent note and price',
+      }),
+    ],
+    live: {
+      label: { pt: 'Abrir o site', en: 'Visit the site' },
+      href: 'https://perfumai.thiagodacostab2504.workers.dev/',
+      note: {
+        pt: 'Projeto de estudo, sem vínculo com as marcas citadas.',
+        en: 'Study project, not affiliated with the brands shown. In Portuguese.',
+      },
+    },
+    code: [
+      { label: { pt: 'Código', en: 'Code' }, href: 'https://github.com/thiagocb2504/perfumaria-3d' },
+    ],
+    caseStudy: {
+      problem: {
+        pt: 'Mostrar perfumes em 3D sem deixar o site pesado, e construir uma loja que se comporta como uma de verdade, do estoque ao pagamento.',
+        en: 'Showing perfumes in 3D without making the site heavy, and building a store that behaves like a real one, from stock to payment.',
+      },
+      decisions: [
+        {
+          title: { pt: 'Frascos feitos por código', en: 'Bottles made with code' },
+          text: {
+            pt: 'Um script Python por frasco monta vidro, tampa e acabamento no Blender, e outro exporta o modelo já otimizado.',
+            en: 'One Python script per bottle builds glass, cap and finish in Blender, and another exports the model already optimized.',
+          },
+        },
+        {
+          title: { pt: '3D só quando precisa', en: '3D only when needed' },
+          text: {
+            pt: 'A vitrine é uma sequência de quadros prontos que segue a rolagem. O Three.js fica num pacote separado, só para a borrifada.',
+            en: 'The showcase is a sequence of pre-rendered frames that follows the scroll. Three.js stays in a separate package, just for the spray.',
+          },
+        },
+        {
+          title: { pt: 'O navegador nunca define o preço', en: 'The browser never sets the price' },
+          text: {
+            pt: 'Ele manda só o tamanho e a quantidade; preço, cupom, frete e total são calculados no servidor.',
+            en: 'It only sends size and quantity; price, coupon, shipping and total are calculated on the server.',
+          },
+        },
+        {
+          title: { pt: 'A última unidade é vendida uma vez só', en: 'The last unit is sold only once' },
+          text: {
+            pt: 'Pedido e baixa no estoque são uma única transação. Um teste dispara 6 compras da mesma unidade ao mesmo tempo.',
+            en: 'The order and the stock update are a single transaction. A test fires 6 purchases of the same unit at the same time.',
+          },
+        },
+      ],
+      result: {
+        pt: 'Um site no ar com 11 casas e 110 perfumes, e uma loja com carrinho, cupom, frete, pagamento de teste pelo Stripe e painel de gestão.',
+        en: 'A live site with 11 houses and 110 perfumes, and a store with cart, coupons, shipping, test payments through Stripe and a management panel.',
       },
     },
   },
@@ -383,98 +537,6 @@ export const projects = both<Project[]>([
       result: {
         pt: 'A atividade virou uma ferramenta com dois modos: cifrar e decifrar ao vivo, enquanto se digita, e descobrir a chave de qualquer mensagem cifrada.',
         en: 'The assignment became a tool with two modes: encrypt and decrypt live, as you type, and find the key of any encrypted message.',
-      },
-    },
-  },
-  {
-    slug: 'calculadora-mac',
-    title: { pt: 'Calculadora MAC', en: 'Mac-Style Calculator' },
-    category: 'Java desktop',
-    year: 2026,
-    summary: {
-      pt: 'Uma calculadora com a cara da do macOS, em que o visor só observa a memória.',
-      en: 'A calculator with the look of the macOS one, where the display only observes the memory.',
-    },
-    stack: ['Java', 'Swing', 'Observer'],
-    featured: false,
-    images: [
-      picture('calculadora-3d', { pt: 'Render 3D: uma calculadora mostrando 120,5', en: '3D render: a calculator showing 120.5' }),
-    ],
-    code: [
-      { label: { pt: 'Código', en: 'Code' }, href: 'https://github.com/thiagocb2504/calculadoraMAC' },
-    ],
-    caseStudy: {
-      problem: {
-        pt: 'Fazer o visor da calculadora mostrar sempre o valor certo, sem que cada botão precise saber como a tela funciona.',
-        en: 'Making the calculator display always show the right value, without each button needing to know how the screen works.',
-      },
-      decisions: [
-        {
-          title: { pt: 'Padrão Observer', en: 'Observer pattern' },
-          text: {
-            pt: 'O visor observa a memória da calculadora; os botões só mudam a memória, e o visor é avisado e se atualiza sozinho.',
-            en: 'The display observes the calculator’s memory; the buttons only change the memory, and the display is notified and updates itself.',
-          },
-        },
-        {
-          title: { pt: 'Lógica separada da interface', en: 'Logic separate from the interface' },
-          text: {
-            pt: 'As regras das operações não dependem do Swing, o que deixa o código mais fácil de testar e de mudar.',
-            en: 'The operation rules don’t depend on Swing, which makes the code easier to test and change.',
-          },
-        },
-      ],
-      result: {
-        pt: 'Uma calculadora com operações básicas, decimais, AC e troca de sinal, com a cara da do macOS e barra de título própria.',
-        en: 'A calculator with basic operations, decimals, AC and sign change, with the look of the macOS one and its own title bar.',
-      },
-    },
-  },
-  {
-    slug: 'campo-minado',
-    title: { pt: 'Campo Minado', en: 'Minesweeper' },
-    category: 'Java desktop',
-    year: 2025,
-    summary: {
-      pt: 'O mesmo jogo no terminal e em janela, sem reescrever as regras.',
-      en: 'The same game in the terminal and in a window, without rewriting the rules.',
-    },
-    stack: ['Java', 'Swing', { pt: 'POO', en: 'OOP' }],
-    featured: false,
-    images: [
-      picture('campo-minado-3d', {
-        pt: 'Render 3D: tabuleiro de campo minado com uma mina aberta',
-        en: '3D render: a minesweeper board with one mine uncovered',
-      }),
-    ],
-    code: [
-      { label: { pt: 'Código da versão gráfica', en: 'Code of the graphical version' }, href: 'https://github.com/thiagocb2504/campo-minado-swing' },
-      { label: { pt: 'Código da versão de terminal', en: 'Code of the terminal version' }, href: 'https://github.com/thiagocb2504/campo-minado-console' },
-    ],
-    caseStudy: {
-      problem: {
-        pt: 'Levar um jogo que funcionava no terminal para uma interface gráfica sem reescrever as regras do jogo.',
-        en: 'Taking a game that worked in the terminal to a graphical interface without rewriting the game rules.',
-      },
-      decisions: [
-        {
-          title: { pt: 'Modelo independente da interface', en: 'Interface-independent model' },
-          text: {
-            pt: 'Tabuleiro e campos não sabem se estão no console ou na tela, então o mesmo modelo serviu às duas versões.',
-            en: 'The board and cells don’t know whether they’re in the console or on screen, so the same model served both versions.',
-          },
-        },
-        {
-          title: { pt: 'Eventos com Observer', en: 'Events with Observer' },
-          text: {
-            pt: 'Abrir, marcar e explodir campos geram eventos que a interface escuta e desenha.',
-            en: 'Opening, flagging and exploding cells fire events that the interface listens to and draws.',
-          },
-        },
-      ],
-      result: {
-        pt: 'As duas versões rodam sobre o mesmo modelo orientado a objetos, e a gráfica tem tabuleiro de 16 por 30 campos com 50 minas.',
-        en: 'Both versions run on the same object-oriented model, and the graphical one has a 16 by 30 board with 50 mines.',
       },
     },
   },
