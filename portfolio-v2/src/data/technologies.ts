@@ -7,6 +7,7 @@ export type UsageId =
   | 'pagamentos'
   | 'cadastro'
   | 'cifra'
+  | 'banco'
   | 'ponto'
   | 'perfumaria'
   | 'portfolio';
@@ -41,6 +42,7 @@ export const usages = both<Usage[]>([
   { id: 'pagamentos', name: { pt: 'Sistema de Pagamentos', en: 'Payment System' }, kind: { pt: 'API e web', en: 'API and web' } },
   { id: 'cadastro', name: { pt: 'Cadastro de Usuário', en: 'User Registration API' }, kind: { pt: 'API REST', en: 'REST API' } },
   { id: 'cifra', name: { pt: 'Cifra de César', en: 'Caesar Cipher' }, kind: 'Java desktop' },
+  { id: 'banco', name: { pt: 'Banco Malvezzi', en: 'Malvezzi Bank' }, kind: { pt: 'Terminal, em C', en: 'Terminal, in C' } },
 ]);
 
 export const technologyGroups = both<TechnologyGroup[]>([
@@ -64,6 +66,24 @@ export const technologyGroups = both<TechnologyGroup[]>([
           en: 'Goes hand in hand with React: data has a defined type before it reaches the screen.',
         },
         usedIn: ['cds', 'portfolio', 'ponto', 'perfumaria', 'doces', 'pagamentos'],
+      },
+      {
+        id: 'nextjs',
+        name: 'Next.js',
+        description: {
+          pt: 'As duas versões do Doces da Manu, exportadas como arquivos prontos, sem servidor.',
+          en: 'Both versions of Doces da Manu, exported as ready-made files, with no server.',
+        },
+        usedIn: ['doces'],
+      },
+      {
+        id: 'threejs',
+        name: 'Three.js',
+        description: {
+          pt: 'Com React Three Fiber: a barraca do Doces da Manu e a borrifada da Perfumaria 3D.',
+          en: 'With React Three Fiber: the Doces da Manu stall and the 3D Perfumery spray.',
+        },
+        usedIn: ['perfumaria', 'doces'],
       },
       {
         id: 'javascript',
@@ -92,6 +112,12 @@ export const technologyGroups = both<TechnologyGroup[]>([
         },
         usedIn: ['portfolio', 'vinivinhos'],
       },
+      {
+        id: 'angular',
+        name: 'Angular',
+        description: { pt: 'Curso concluído. Ainda não tem projeto com ele aqui.', en: 'Course completed. No project with it here yet.' },
+        usedIn: [],
+      },
     ],
   },
   {
@@ -101,10 +127,10 @@ export const technologyGroups = both<TechnologyGroup[]>([
         id: 'python',
         name: 'Python',
         description: {
-          pt: 'No dia a dia do estágio, inclusive no projeto de visão computacional, e nos scripts que modelam os frascos da Perfumaria 3D.',
-          en: 'Day to day at my internship, including the computer vision project, and in the scripts that model the 3D Perfumery bottles.',
+          pt: 'No dia a dia do estágio, inclusive no projeto de visão computacional, e nos scripts do Blender da Perfumaria 3D e do Doces da Manu.',
+          en: 'Day to day at my internship, including the computer vision project, and in the Blender scripts of the 3D Perfumery and Doces da Manu.',
         },
-        usedIn: ['cds', 'perfumaria'],
+        usedIn: ['cds', 'perfumaria', 'doces'],
       },
       {
         id: 'java',
@@ -123,6 +149,15 @@ export const technologyGroups = both<TechnologyGroup[]>([
           en: 'Layered REST APIs, with Swagger docs and integration tests.',
         },
         usedIn: ['ponto', 'pagamentos', 'cadastro'],
+      },
+      {
+        id: 'c',
+        name: 'C',
+        description: {
+          pt: 'O simulador bancário de terminal feito em equipe na faculdade.',
+          en: 'The terminal bank simulator built with a team at university.',
+        },
+        usedIn: ['banco'],
       },
     ],
   },
@@ -153,6 +188,12 @@ export const technologyGroups = both<TechnologyGroup[]>([
         description: { pt: 'Em estudo. Ainda não tem projeto com ele aqui.', en: 'Studying it. No project with it here yet.' },
         usedIn: [],
       },
+      {
+        id: 'mongodb',
+        name: 'MongoDB',
+        description: { pt: 'Ainda não tem projeto com ele aqui.', en: 'No project with it here yet.' },
+        usedIn: [],
+      },
     ],
   },
   {
@@ -165,7 +206,7 @@ export const technologyGroups = both<TechnologyGroup[]>([
           pt: 'Histórico de todos os projetos, inclusive os feitos sozinho.',
           en: 'History of every project, including the ones I built alone.',
         },
-        usedIn: ['portfolio', 'ponto', 'perfumaria', 'doces', 'vinivinhos', 'pagamentos', 'cadastro', 'cifra'],
+        usedIn: ['portfolio', 'ponto', 'perfumaria', 'doces', 'vinivinhos', 'pagamentos', 'cadastro', 'cifra', 'banco'],
       },
       {
         id: 'github',
@@ -174,7 +215,7 @@ export const technologyGroups = both<TechnologyGroup[]>([
           pt: 'Código dos projetos. No Doces da Manu, o Actions roda os testes e só publica se todos passarem.',
           en: 'Project code. On Doces da Manu, Actions runs the tests and only publishes if they all pass.',
         },
-        usedIn: ['portfolio', 'ponto', 'perfumaria', 'doces', 'vinivinhos', 'pagamentos', 'cadastro', 'cifra'],
+        usedIn: ['portfolio', 'ponto', 'perfumaria', 'doces', 'vinivinhos', 'pagamentos', 'cadastro', 'cifra', 'banco'],
       },
       {
         id: 'docker',

@@ -202,15 +202,23 @@ export const projects = both<Project[]>([
     category: { pt: 'Site de divulgação', en: 'Promotional website' },
     year: 2026,
     summary: {
-      pt: 'Site de uma confeitaria de Brasília: mostra os doces, divulga as encomendas para festas e leva direto ao WhatsApp.',
-      en: 'Website for a bakery in Brasília: it shows the sweets, promotes party orders and takes customers straight to WhatsApp.',
+      pt: 'Site de uma confeitaria de Brasília, em 2D e em 3D: mostra os doces, divulga as encomendas para festas e leva direto ao WhatsApp.',
+      en: 'Website for a bakery in Brasília, in 2D and in 3D: it shows the sweets, promotes party orders and takes customers straight to WhatsApp.',
     },
-    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Motion', 'WebGL', 'Vitest', 'Playwright'],
+    stack: ['Next.js', 'React', 'TypeScript', 'React Three Fiber', 'Blender', 'Tailwind CSS', 'Vitest', 'Playwright'],
     featured: true,
     images: [
+      picture('doces-barraca', {
+        pt: 'Versão 3D: a barraca da Manu num campo ao pôr do sol, com bandeirinhas, girassóis e a mesa de doces',
+        en: '3D version: Manu’s stall in a field at sunset, with bunting, sunflowers and the table of sweets',
+      }),
+      picture('doces-mesa', {
+        pt: 'Versão 3D: a câmera perto da mesa, com a lista de doces e o beijinho escolhido',
+        en: '3D version: the camera close to the table, with the list of sweets and one of them selected',
+      }),
       picture('doces-inicio', {
-        pt: 'Abertura do site Manu Doces Gourmet, com o título Doces que aquecem o coração e a foto da barraca',
-        en: 'Opening of the Manu Doces Gourmet website, with a headline about sweets that warm the heart and a photo of the stall',
+        pt: 'Versão 2D: abertura do site Manu Doces Gourmet, com o título Doces que aquecem o coração e a foto da barraca',
+        en: '2D version: opening of the Manu Doces Gourmet website, with a headline about sweets that warm the heart and a photo of the stall',
       }),
       picture('doces-manu', {
         pt: 'Seção A Manu por trás de cada doce, com fotos em polaroid da barraca e do quiosque',
@@ -221,9 +229,11 @@ export const projects = both<Project[]>([
         en: 'Party section, with festa junina bunting, a candy apple and a carousel of photos of the sweets',
       }),
     ],
-    live: { label: { pt: 'Abrir o site', en: 'Visit the site' }, href: 'https://thiagocb2504.github.io/doces-da-manu/' },
+    live: { label: { pt: 'Abrir em 3D', en: 'Open in 3D' }, href: 'https://thiagocb2504.github.io/doces-da-manu-3d/' },
     code: [
-      { label: { pt: 'Código', en: 'Code' }, href: 'https://github.com/thiagocb2504/doces-da-manu' },
+      { label: { pt: 'Versão 2D', en: '2D version' }, href: 'https://thiagocb2504.github.io/doces-da-manu/' },
+      { label: { pt: 'Código 3D', en: '3D code' }, href: 'https://github.com/thiagocb2504/doces-da-manu-3d' },
+      { label: { pt: 'Código 2D', en: '2D code' }, href: 'https://github.com/thiagocb2504/doces-da-manu' },
     ],
     caseStudy: {
       problem: {
@@ -231,6 +241,20 @@ export const projects = both<Project[]>([
         en: 'Manu sells gourmet sweets at festa junina stalls and at a kiosk in Brasília. There was no place to show the sweets, promote party orders and take customers straight to WhatsApp.',
       },
       decisions: [
+        {
+          title: { pt: 'A rolagem guia a câmera', en: 'Scrolling guides the camera' },
+          text: {
+            pt: 'Na versão 3D, cada seção é uma parada: a câmera chega à barraca, passa pela mesa de doces e o dia anoitece junto.',
+            en: 'In the 3D version, each section is a stop: the camera reaches the stall, moves past the table of sweets, and day turns to night along the way.',
+          },
+        },
+        {
+          title: { pt: 'Barraca modelada por código', en: 'A stall modeled with code' },
+          text: {
+            pt: 'Scripts montam a barraca no Blender. O modelo vai compactado para o site, com uma versão mais leve no celular.',
+            en: 'Scripts build the stall in Blender. The model is compressed for the site, with a lighter version on phones.',
+          },
+        },
         {
           title: { pt: 'Next.js com exportação estática', en: 'Next.js with static export' },
           text: {
@@ -261,8 +285,8 @@ export const projects = both<Project[]>([
         },
       ],
       result: {
-        pt: 'Um site no ar com a cara da confeitaria: doces em 3D, títulos de chocolate, abelhas que reagem ao mouse e um clima de festa junina, sem perder desempenho nem acessibilidade.',
-        en: 'A live site that matches the bakery’s personality: 3D sweets, chocolate headings, bees that react to the mouse and a festa junina mood, without giving up performance or accessibility.',
+        pt: 'Duas versões no ar com a cara da confeitaria: a 2D, com títulos de chocolate e abelhas que reagem ao mouse, e a 3D, que leva o visitante até a barraca, do pôr do sol à noite de São João.',
+        en: 'Two live versions that match the bakery’s personality: the 2D one, with chocolate headings and bees that react to the mouse, and the 3D one, which takes visitors to the stall, from sunset to a festa junina night.',
       },
     },
   },

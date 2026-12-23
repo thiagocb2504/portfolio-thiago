@@ -12,7 +12,7 @@ raiz = Path(__file__).resolve().parents[1]
 origem, destino = raiz.parent / "assets/projetos", raiz / "src/assets/projetos"
 destino.mkdir(parents=True, exist_ok=True)
 
-for nome in ["vinivinhos-inicio", "vinivinhos-catalogo", "doces-inicio", "doces-festas", "doces-manu",
+for nome in ["vinivinhos-inicio", "vinivinhos-catalogo", "doces-barraca", "doces-mesa", "doces-inicio", "doces-festas", "doces-manu",
              "pagamentos-simulador", "pagamentos-capa", "cifra-cifrar", "cifra-descobrir",
              "ponto-rh", "ponto-colaborador", "ponto-atividade", "perfumaria-inicio", "perfumaria-casa", "perfumaria-loja"]:
     foto = Image.open(origem / f"{nome}.webp").convert("RGB")

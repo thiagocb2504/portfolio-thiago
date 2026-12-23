@@ -40,7 +40,7 @@ export const experience = both<Experience[]>([
   },
   {
     role: { pt: 'Estagiário de Pesquisa e Desenvolvimento', en: 'Research and Development Intern' },
-    company: 'FI Group',
+    company: 'FI Group by EPSA',
     mode: { pt: 'Híbrido', en: 'Hybrid' },
     start: '2026-09',
     end: '2026-10',

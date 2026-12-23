@@ -58,6 +58,11 @@ export const about = both<About>({
       },
       track: true,
     },
+    {
+      term: { pt: 'Idioma', en: 'Language' },
+      title: { pt: 'Inglês básico', en: 'Basic English' },
+      detail: { pt: 'Leitura e escrita.', en: 'Reading and writing.' },
+    },
   ],
   semester: 4,
 });
