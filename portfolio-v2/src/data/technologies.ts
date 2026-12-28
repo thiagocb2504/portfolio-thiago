@@ -226,6 +226,15 @@ export const technologyGroups = both<TechnologyGroup[]>([
         },
         usedIn: ['cds', 'ponto'],
       },
+      {
+        id: 'ci-cd',
+        name: 'CI/CD',
+        description: {
+          pt: 'Com GitHub Actions, cada push gera e publica o projeto. No Ponto Eletrônico, na Perfumaria 3D e no Doces da Manu, só depois de passar nos testes.',
+          en: 'With GitHub Actions, every push builds and publishes the project. On the Time Clock System, 3D Perfumery and Doces da Manu, only after the tests pass.',
+        },
+        usedIn: ['portfolio', 'ponto', 'perfumaria', 'doces', 'pagamentos'],
+      },
     ],
   },
 ]);
