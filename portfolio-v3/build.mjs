@@ -5,7 +5,7 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
-import { fingerprint, mainSkills, resume, weight } from './curriculo.mjs';
+import { fingerprint, standardFingerprint, mainSkills, resume, weight } from './curriculo.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const dist = resolve(here, 'dist');
@@ -443,7 +443,7 @@ function resumePage(locale) {
 <ul class="contatos-cv"><li>${esc(me.location.city)}</li><li>${link(whatsapp.href, '+55 61 99932-0341')}</li><li>${link(`mailto:${me.email}`, me.email)}</li><li>${link(github.href, plain(github.href))}</li><li>${link(linkedin.href, plain(linkedin.href))}</li><li>${link(`${site}/`, plain(site))}</li></ul>
 <p class="resumo-cv">${esc(cv.summary)}</p>
 <ul class="principais" aria-label="${cv.mainSkillsTitle}" style="--em:${emOf(mainSkills.join(' '))}">${mainSkills.map((name) => `<li>${name}</li>`).join(' ')}</ul>
-<p class="acoes so-tela">${link(file, cv.download, ` download="${cv.file}"`)}</p>
+<p class="acoes so-tela">${link(file, cv.download, ` download="${cv.file}"`)}${link(base + cv.standard, cv.downloadStandard, ` download="${cv.standard}"`)}</p>
 </div>
 </div></section>
 
@@ -478,7 +478,7 @@ ${heading(cv.skillsTitle)}
 
 <div class="lamina larga proximo vinho so-tela"><div class="dentro">
 <p>${cv.footer}</p>
-<a class="cartaz" href="${file}" download="${cv.file}"><span class="so-leitor">${cv.download}</span><span aria-hidden="true">${line(cv.downloadPoster)}</span></a>
+<div class="modelos">${[[cv.file, cv.download, cv.models.design], [cv.standard, cv.downloadStandard, cv.models.standard]].map(([name, label, [title, detail]]) => `<a class="regua" href="${base}${name}" download="${name}"><span class="so-leitor">${label}.</span><span class="cartaz" aria-hidden="true">${line(title)}</span><span>${detail}</span></a>`).join('')}</div>
 </div></div>`;
 
   return page(locale, {
@@ -528,6 +528,9 @@ for (const locale of ['pt', 'en']) {
   const { file } = resume[locale];
   if (seals[file]) await cp(resolve(here, 'pdf', file), resolve(dist, file));
   if (seals[file] !== fingerprint(resumePage(locale), printCss)) console.warn(`pdf/${file} está desatualizado: rode node pdf.mjs`);
+  const { standard } = resume[locale];
+  if (seals[standard]) await cp(resolve(here, 'pdf', standard), resolve(dist, standard));
+  if (seals[standard] !== standardFingerprint(await readFile(resolve(here, `padrao/${locale}.html`), 'utf8'))) console.warn(`pdf/${standard} está desatualizado: rode node pdf.mjs`);
 }
 
 /* o que o GitHub Pages e os buscadores esperam na raiz */

@@ -324,7 +324,10 @@ dt { font-weight: 650; }
 .principais li:nth-child(odd) { color: var(--vinho); }
 .abertura .coluna > .acoes { margin-top: auto; }
 .curriculo .abertura .dentro { min-height: 0; }
-.curriculo .proximo .linha { font-size: calc(var(--w) / var(--em)); }
+.modelos { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 3cqw; }
+.modelos a { display: grid; align-content: start; gap: 1.2cqw; padding-top: 3.4cqw; color: inherit; text-decoration: none; }
+.modelos a:hover { opacity: .82; }
+.curriculo .modelos .linha { font-size: 9.6cqw; }
 .pilha { color: var(--vinho); }
 .habilidades .dentro { --w: 36cqw; grid-template-columns: 36cqw 1fr; gap: 4cqw; min-height: 0; }
 .habilidades dl { display: grid; }
@@ -394,6 +397,9 @@ dt { font-weight: 650; }
   .semestre .cartaz { --w: 88cqw; }
   .credo .dentro { min-height: 62cqw; font-size: 12cqw; gap: 0; }
   .contato .frase { font-size: 8cqw; }
+  .modelos { grid-template-columns: minmax(0, 1fr); }
+  .modelos a { gap: 10px; padding: 7cqw 0 6px; font-size: 17px; }
+  .curriculo .modelos .linha { font-size: 18.8cqw; }
   .contato li { grid-template-columns: 84px minmax(0, 1fr); }
   .contato form { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 16px; }
   .contato h3 { grid-row: auto; font-size: 8cqw; }

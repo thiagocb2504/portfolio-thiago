@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Resume - Thiago Brito</title>
+<meta name="author" content="Thiago da Costa Brito">
+<style>
+  @page { size: Letter; margin: 0.34in 0.48in 0.25in 0.48in; }
+  body { font-family: Arial, "Liberation Sans", sans-serif; font-size: 8.7pt; line-height: 1.12; color: #1f1f1f; margin: 0; text-rendering: geometricPrecision; font-kerning: none; }
+  a { color: #0b57d0; text-decoration: underline; }
+  header { text-align: center; margin-bottom: 4px; }
+  h1 { font-size: 20pt; margin: 0; color: #17233a; letter-spacing: 0.4px; }
+  .role { color: #0f9d58; font-size: 11.5pt; margin-top: 1px; }
+  .contact { font-size: 8.8pt; margin-top: 1px; }
+  h2 { color: #0f9d58; font-size: 11.2pt; margin: 5px 0 1px; text-transform: uppercase; }
+  p { margin: 0; text-align: justify; }
+  .job, .proj { margin-top: 2px; }
+  .job-head { font-weight: 700; }
+  .date { font-weight: 400; color: #6b6b6b; margin-left: 6px; }
+  .stack { color: #0f9d58; }
+  .sep { color: #888; margin: 0 3px; }
+  ul { margin: 1px 0 0; padding-left: 14px; }
+  li { margin: 0; text-align: justify; }
+  .links { font-size: 8.6pt; }
+  .links a { white-space: nowrap; }
+  .courses { list-style: none; padding-left: 0; font-size: 8.5pt; }
+  .courses li { text-align: left; }
+  .courses li::before { content: "• "; }
+</style>
+</head>
+<body>
+<header>
+  <h1>THIAGO DA COSTA BRITO</h1>
+  <div class="role">Full-Stack Developer</div>
+  <div class="contact">Brasília, Brazil | +55 61 99932-0341 | <a href="mailto:thiagodacostab2504@gmail.com">thiagodacostab2504@gmail.com</a></div>
+  <div class="contact"><a href="https://github.com/thiagocb2504">GitHub</a> | <a href="https://www.linkedin.com/in/thiago-da-costa-brito/">LinkedIn</a> | <a href="https://thiagobrito.is-a.dev/en/">Personal Portfolio</a></div>
+</header>
+
+<h2>Professional Summary</h2>
+<p>Software Development Intern at CDS Solutions and Systems Analysis and Development student at UCB, working full stack on web systems. Day to day, I integrate banking APIs, build front-end improvements in React and TypeScript and run security tests to find and fix vulnerabilities, with Python, Docker, PostgreSQL, Linux and AI (Claude Code). In personal projects, I build systems with Java, Spring Boot and PostgreSQL and websites with React, Next.js and 3D (Three.js), including a live site for a real client.</p>
+
+<h2>Professional Experience</h2>
+<div class="job">
+  <div class="job-head">CDS Solutions · Software Development Intern <span class="date">Oct 2026 – Present</span></div>
+  <div class="stack">Python · React · TypeScript · Docker · PostgreSQL · Linux · Claude Code (AI)</div>
+  <ul>
+    <li>Integration of banking APIs into the company’s systems.</li>
+    <li>Front-end improvements to the company’s ERP and CRM systems, with React and TypeScript.</li>
+    <li>Work on a company computer vision project that estimates body pose with AI, in Python.</li>
+    <li>Security testing to find, report and fix vulnerabilities.</li>
+    <li>Use of AI (Claude Code) for implementation, debugging and code review.</li>
+    <li>Creating and maintaining PostgreSQL databases, third-party integrations and automations with workflows and webhooks.</li>
+    <li>Functional and integration testing, bug fixing, refactoring and technical documentation; code reviews and technical meetings.</li>
+  </ul>
+</div>
+<div class="job">
+  <div class="job-head">FI Group by EPSA · Research and Development Intern <span class="date">Sep 2026 – Oct 2026</span></div>
+  <ul>
+    <li>Technical assessment of IT projects and review of documentation for compliance with Brazil’s innovation incentive laws.</li>
+    <li>Technical reports, client information management and answers to technical questions.</li>
+  </ul>
+</div>
+<div class="job">
+  <div class="job-head">INSS, Regional Office · Administrative Assistant <span class="date">Apr 2024 – Sep 2026</span></div>
+  <ul>
+    <li>Process management in SEI and data entry in government platforms (OFCWEB, SIGME, SCDP) at Brazil’s Social Security Institute.</li>
+    <li>Spreadsheets with charts and formulas, documents and institutional presentations.</li>
+  </ul>
+</div>
+
+<h2>Personal Projects</h2>
+<div class="proj">
+  <div><b>Time Clock System</b><span class="sep">|</span><span class="stack">Java 21 · Spring Boot 3 · PostgreSQL · Flyway · React · TypeScript · Docker</span></div>
+  <p>Multi-company time tracking with face login (or PIN or ID number), work records, an HR panel, an hour bank, shifts and hours per project. Follows Brazil’s time clock regulation (Portaria MTP 671) and data protection law (LGPD), with face recognition in the browser and deployment with Docker Compose + Caddy. <span class="links"><a href="https://github.com/thiagocb2504/ponto-eletronico">github.com/thiagocb2504/ponto-eletronico</a> · <a href="https://thiagocb2504.github.io/ponto-eletronico/">online demo</a></span></p>
+</div>
+<div class="proj">
+  <div><b>Vini Vinhos (real client)</b><span class="sep">|</span><span class="stack">HTML · CSS · JavaScript · Google Apps Script · Google Sheets · Cloudflare Pages</span></div>
+  <p>Live site of a wine store in Brasília: a catalog with search and filters fed by a Google spreadsheet, an order list sent through WhatsApp, CSS and JavaScript animations and a panel for the owners to update prices, stock and photos. <span class="links"><a href="https://vinivinhos.com.br">vinivinhos.com.br</a></span></p>
+</div>
+<div class="proj">
+  <div><b>Doces da Manu</b><span class="sep">|</span><span class="stack">TypeScript · Next.js · React Three Fiber · Blender · Vitest · Playwright · GitHub Actions</span></div>
+  <p>Site of a bakery in Brasília, in a 2D version and a 3D experience with a scroll-guided camera. Unit and end-to-end tests, with continuous deployment to GitHub Pages only when the tests pass.<br><span class="links"><a href="https://thiagocb2504.github.io/doces-da-manu-3d/">3D version</a> · <a href="https://thiagocb2504.github.io/doces-da-manu/">2D version</a> · <a href="https://github.com/thiagocb2504/doces-da-manu-3d">github.com/thiagocb2504/doces-da-manu-3d</a></span></p>
+</div>
+<div class="proj">
+  <div><b>3D Perfumery</b><span class="sep">|</span><span class="stack">React · Vite · Three.js · React Three Fiber · GSAP</span></div>
+  <p>Perfumery site with an interactive 3D scene and GSAP animations. <span class="links"><a href="https://github.com/thiagocb2504/perfumaria-3d">github.com/thiagocb2504/perfumaria-3d</a> · <a href="https://thiagocb2504.github.io/perfumaria-3d/">view online</a></span></p>
+</div>
+<div class="proj">
+  <div><b>Payment System</b><span class="sep">|</span><span class="stack">Java 21 · Spring Boot · REST API · TypeScript · Angular · Design Patterns</span></div>
+  <p>Payments by PIX, card, bank slip and PayPal with Strategy, Factory, Chain of Responsibility and Adapter. A Spring Boot REST API used by an Angular and TypeScript web interface. <span class="links"><a href="https://github.com/thiagocb2504/sistema-pagamentos-design-patterns">github.com/thiagocb2504/sistema-pagamentos-design-patterns</a> · <a href="https://thiagocb2504.github.io/sistema-pagamentos-design-patterns/">view online</a></span></p>
+</div>
+<div class="proj">
+  <div><b>User Registration (REST API)</b><span class="sep">|</span><span class="stack">Java 21 · Spring Boot · JPA/Hibernate · H2 · Swagger · JUnit 5 · Docker</span></div>
+  <p>Layered CRUD (controller, service, repository), centralized error handling, Swagger documentation and integration tests, deployed with Docker on Render. <span class="links"><a href="https://github.com/thiagocb2504/cadastro-usuario">github.com/thiagocb2504/cadastro-usuario</a> · <a href="https://cadastro-usuario-myh6.onrender.com/">live API (Swagger)</a></span></p>
+</div>
+<div class="proj">
+  <div><b>Academic projects</b><span class="sep">|</span><span class="stack">Java · Swing · C</span></div>
+  <p><b>Caesar Cipher:</b> encrypts, decrypts and finds the key from letter frequency (<a href="https://github.com/thiagocb2504/projeto-cifra-cesar">code</a>). <b>Malvezzi Bank:</b> a terminal bank simulator in C, built with a team at UCB (<a href="https://github.com/ObarbosaDev/Banco-emC-Malvezzi">code</a>).</p>
+</div>
+
+<h2>Technical Skills</h2>
+<div><b>Languages</b> Java, Python, TypeScript, JavaScript, C, SQL, HTML, CSS</div>
+<div><b>Frameworks & Libs</b> Spring Boot, React, Next.js, Angular, Three.js/React Three Fiber, GSAP, JPA/Hibernate, Lombok, Swing</div>
+<div><b>Databases</b> PostgreSQL, MySQL, MongoDB, H2</div>
+<div><b>Integrations & Security</b> REST APIs, banking APIs, webhooks, security testing and vulnerability fixing, LGPD (Brazil’s data protection law)</div>
+<div><b>DevOps & Tools</b> CI/CD (GitHub Actions), Docker, Claude Code, Git/GitHub, Postman, Maven, Blender, VS Code, IntelliJ IDEA</div>
+<div><b>Testing</b> JUnit 5, Vitest, Playwright · <b>Systems</b> Linux, Windows · <b>Methods</b> Scrum, Kanban</div>
+
+<h2>Education and Languages</h2>
+<div><b>Catholic University of Brasília (UCB)</b> · Systems Analysis and Development – 4th semester · Online · In progress</div>
+<div><b>English</b> Basic · Reading and writing</div>
+
+<h2>Additional Courses</h2>
+<ul class="courses">
+  <li>Itaú - Java with Artificial Intelligence — DIO · 45h · Completed</li>
+  <li>Oracle Java Foundations: Training and Assessment — Oracle · 10h23 · Completed · 95% score</li>
+  <li>Java COMPLETO: Do Zero ao Profissional + Projetos — Udemy · 77h · Completed</li>
+  <li>Understanding TypeScript — Udemy · 11h · Completed</li>
+  <li>Angular v18 — Kipper Dev · 01h · Completed</li>
+  <li>IT Fundamentals: Hardware and Software — Fundação Bradesco · 07h · Completed</li>
+  <li>Microsoft Excel, Basic to Advanced — Fundação Bradesco · 65h · Completed</li>
+</ul>
+</body>
+</html>

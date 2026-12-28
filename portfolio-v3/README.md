@@ -16,7 +16,8 @@ Português fica na raiz e inglês em `/en/`. Nos arquivos de `src/data/`, um tex
 | Sobre, experiência, tecnologias, links | os outros arquivos de `src/data/` |
 | Frases e quebras de título deste desenho | `words` e `posters`, no começo de `build.mjs` |
 | Cores e medidas | começo de `style.css` |
-| Texto do currículo (página e PDF) | `curriculo.mjs` |
+| Texto do currículo (página e PDF com o desenho do site) | `curriculo.mjs` |
+| Currículo padrão, de uma página | `padrao/pt.html` e `padrao/en.html` |
 | Desenho do PDF | `impressao.css` |
 | Capturas dos projetos | `tools/projetos.py` gera `src/assets/projetos/` a partir de `../assets/projetos/` |
 | Outras fotos | `img/` |
@@ -26,13 +27,13 @@ Português fica na raiz e inglês em `/en/`. Nos arquivos de `src/data/`, um tex
 
 ## Currículo
 
-A página `curriculo/` (`en/resume/` em inglês) e o PDF saem do mesmo texto. Os PDFs ficam guardados em `pdf/`, e o gerador avisa quando estão desatualizados. Para refazê-los, com o Chrome ou o Chromium instalado:
+A página `curriculo/` (`en/resume/` em inglês) oferece dois PDFs: um com o desenho do site, que sai do mesmo texto da página, e o padrão, de fundo branco e uma página, que sai de `padrao/`. Ao mudar uma informação, mude nos dois lugares. Os PDFs ficam guardados em `pdf/`, e o gerador avisa quando estão desatualizados. Para refazê-los, com o Chrome ou o Chromium instalado:
 
 ```bash
 npm run pdf   # CHROME=/caminho/do/chrome, se ele não estiver no PATH
 ```
 
-São duas folhas A4: um texto muito maior passa do fim da folha e é cortado. Confira o PDF depois de mudar.
+O padrão usa Arial, que precisa estar instalada. O do site são duas folhas A4: um texto muito maior passa do fim da folha e é cortado. Confira o PDF depois de mudar.
 
 O PDF em português também sai em `/assets/CV_TI_THIAGO_BRITO.pdf`, o endereço de versões anteriores.
 

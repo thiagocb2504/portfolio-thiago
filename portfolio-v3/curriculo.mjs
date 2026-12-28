@@ -1,4 +1,5 @@
-/* Texto do currículo, em português e inglês. A página (build.mjs) e o PDF (pdf.mjs) saem daqui.
+/* Texto do currículo, em português e inglês. A página (build.mjs) e o PDF com o desenho do site (pdf.mjs) saem daqui.
+   O PDF padrão, de fundo branco e uma página, sai de padrao/pt.html e padrao/en.html: ao mudar um texto, mude nos dois.
    Os links dos projetos vêm de src/data/projects.ts, pelo slug. */
 import { createHash } from 'node:crypto';
 
@@ -12,7 +13,9 @@ export const resume = {
     path: 'curriculo/index.html',
     file: 'Thiago-Brito-Curriculo.pdf',
     title: 'Currículo', poster: ['CURRÍ', 'CULO'],
-    download: 'Baixar em PDF', downloadPoster: 'BAIXAR PDF', footer: 'O mesmo currículo, em duas folhas A4',
+    standard: 'CV-Thiago-Brito.pdf',
+    download: 'Baixar PDF com este design', downloadStandard: 'Baixar PDF padrão', footer: 'Baixe em PDF, no modelo que preferir',
+    models: { design: ['COM DESIGN', 'O visual do site, em duas folhas'], standard: ['PADRÃO', 'Fundo branco, em uma página'] },
     role: 'Desenvolvedor Fullstack',
     summary:
       'Estagiário de Desenvolvimento de Software na CDS Solutions e estudante de Análise e Desenvolvimento de Sistemas na UCB, com atuação fullstack em sistemas web. No dia a dia, integro APIs bancárias, desenvolvo melhorias de front-end em React e TypeScript e realizo testes de segurança para identificar e corrigir vulnerabilidades, com Python, Docker, PostgreSQL, Linux e IA (Claude Code). Em projetos pessoais, desenvolvo sistemas com Java, Spring Boot e PostgreSQL e sites com React, Next.js e 3D (Three.js), incluindo um site no ar para um cliente real.',
@@ -89,7 +92,9 @@ export const resume = {
     path: 'resume/index.html',
     file: 'Thiago-Brito-Resume.pdf',
     title: 'Résumé', poster: ['RÉSU', 'MÉ'],
-    download: 'Download PDF', downloadPoster: 'DOWNLOAD PDF', footer: 'The same résumé, on two A4 sheets',
+    standard: 'CV-Thiago-Brito-EN.pdf',
+    download: 'Download PDF with this design', downloadStandard: 'Download standard PDF', footer: 'Download the PDF in the format you prefer',
+    models: { design: ['DESIGNED', 'The look of this site, on two sheets'], standard: ['STANDARD', 'White background, on one page'] },
     role: 'Full-Stack Developer',
     summary:
       'Software Development Intern at CDS Solutions and Systems Analysis and Development student at UCB, working full stack on web systems. Day to day, I integrate banking APIs, build front-end improvements in React and TypeScript and run security tests to find and fix vulnerabilities, with Python, Docker, PostgreSQL, Linux and AI (Claude Code). In personal projects, I build systems with Java, Spring Boot and PostgreSQL and websites with React, Next.js and 3D (Three.js), including a live site for a real client.',
@@ -165,5 +170,6 @@ export const resume = {
 };
 
 /** Impressão digital do que vai para o PDF: se mudar, o PDF guardado em pdf/ está velho. */
-export const fingerprint = (html, css) =>
-  createHash('sha1').update(html.slice(html.indexOf('<main'), html.indexOf('</main>'))).update(css).digest('hex');
+const seal = (text) => createHash('sha1').update(text).digest('hex');
+export const fingerprint = (html, css) => seal(html.slice(html.indexOf('<main'), html.indexOf('</main>')) + css);
+export const standardFingerprint = seal;

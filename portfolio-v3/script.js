@@ -20,6 +20,7 @@ if (location.origin === 'https://thiagobrito.is-a.dev') {
   send(location.pathname.replace(/\/?$/, '/'), document.title, false);
 
   const clicks = [
+    ['CV-Thiago-Brito', 'clique/curriculo-padrao-baixar', 'Currículo padrão baixado'],
     ['.pdf', 'clique/curriculo-baixar', 'Currículo baixado'],
     ['mailto:', 'clique/email', 'E-mail'],
     ['wa.me', 'clique/whatsapp', 'WhatsApp'],

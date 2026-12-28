@@ -8,7 +8,7 @@ Meu portfólio pessoal, em português e inglês: **https://thiagobrito.is-a.dev*
 
 - **Cartazes:** cada parte é uma lâmina em creme, vinho e preto, com títulos que ocupam a largura toda.
 - **Projetos:** capas com vídeo do projeto em uso e páginas com o problema, as decisões e o resultado.
-- **[Currículo](https://thiagobrito.is-a.dev/curriculo/):** abre dentro do site e pode ser baixado em PDF, em português ou inglês.
+- **[Currículo](https://thiagobrito.is-a.dev/curriculo/):** abre dentro do site e pode ser baixado em PDF, com o design do site ou no modelo padrão, em português ou inglês.
 - **Barra:** mostra a parte que está sendo lida, se enche conforme a leitura e abre a lista de projetos com fotos.
 
 ## Feito com
