@@ -56,16 +56,25 @@ export const technologyGroups = both<TechnologyGroup[]>([
           pt: 'Telas dos sistemas ERP e CRM no estágio e a interface dos meus projetos mais recentes.',
           en: 'Screens of the ERP and CRM systems at my internship, and the interface of my most recent projects.',
         },
-        usedIn: ['cds', 'portfolio', 'ponto', 'perfumaria', 'doces', 'pagamentos'],
+        usedIn: ['cds', 'portfolio', 'ponto', 'perfumaria', 'doces'],
       },
       {
         id: 'typescript',
         name: 'TypeScript',
         description: {
-          pt: 'Anda junto com o React: os dados têm tipo definido antes de chegar à tela.',
-          en: 'Goes hand in hand with React: data has a defined type before it reaches the screen.',
+          pt: 'Anda junto com o React e o Angular: os dados têm tipo definido antes de chegar à tela.',
+          en: 'Goes hand in hand with React and Angular: data has a defined type before it reaches the screen.',
         },
         usedIn: ['cds', 'portfolio', 'ponto', 'perfumaria', 'doces', 'pagamentos'],
+      },
+      {
+        id: 'angular',
+        name: 'Angular',
+        description: {
+          pt: 'A apresentação interativa e o simulador do Sistema de Pagamentos.',
+          en: 'The interactive presentation and the simulator of the Payment System.',
+        },
+        usedIn: ['pagamentos'],
       },
       {
         id: 'nextjs',
@@ -111,12 +120,6 @@ export const technologyGroups = both<TechnologyGroup[]>([
           en: 'Grid, typography and motion, from phones to large monitors.',
         },
         usedIn: ['portfolio', 'vinivinhos'],
-      },
-      {
-        id: 'angular',
-        name: 'Angular',
-        description: { pt: 'Curso concluído. Ainda não tem projeto com ele aqui.', en: 'Course completed. No project with it here yet.' },
-        usedIn: [],
       },
     ],
   },

@@ -1,0 +1,71 @@
+/* Currículo no papel: duas folhas A4. Só esta folha de estilo vale na impressão (a style.css é só de tela). */
+@font-face { font-family: Anton; src: url(fontes/anton.woff2) format('woff2'); }
+@font-face { font-family: Newsreader; src: url(fontes/newsreader.woff2) format('woff2'); font-weight: 200 800; }
+@page { size: A4; margin: 0; }
+
+:root { --creme: #f0e3d3; --vinho: #560001; --preto: #0b0909; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+body { background: var(--creme); color: var(--preto); font: 400 9.4pt/1.36 Newsreader, Georgia, serif; font-kerning: none; word-spacing: .05em; /* com kerning, o espaço antes de "A" some para quem lê o PDF por programa */ }
+ul, ol { list-style: none; }
+a { color: inherit; text-underline-offset: .15em; text-decoration-thickness: .5pt; }
+.so-tela, .pular, .barra, .menu, .cartaz [aria-hidden] { display: none; }
+
+.folha { display: grid; align-content: start; width: 210mm; height: 297mm; padding: 0 13mm 11mm; overflow: hidden; break-after: page; background: var(--creme); }
+.folha:last-of-type { break-after: auto; }
+
+h2 { color: var(--vinho); font: 400 23pt/1 Anton, Impact, sans-serif; letter-spacing: .01em; text-transform: uppercase; }
+h3 { font: 400 12.5pt/1.25 Anton, Impact, sans-serif; letter-spacing: .02em; text-transform: uppercase; text-wrap: balance; }
+p, dd, li { text-wrap: pretty; } /* evita palavra sozinha na última linha */
+
+/* folha 1: faixa com o nome, resumo, experiência e habilidades */
+.um { grid-template-columns: 116mm 1fr; column-gap: 11mm; }
+.abertura { grid-column: 1 / -1; }
+.nome-cv { margin: 0 -13mm; padding: 9mm 13mm 0; background: var(--vinho); color: var(--creme); font: 400 calc(184mm / var(--em))/1.12 Anton, Impact, sans-serif; font-kerning: none; text-transform: uppercase; white-space: nowrap; }
+.cargo { margin: -.4mm -13mm; padding: 1.9mm 13mm 3.9mm; background: var(--vinho); color: var(--creme); font-size: 15pt; }
+.contatos-cv { display: grid; grid-template-columns: auto auto auto; justify-content: space-between; row-gap: .6mm; margin: 0 -13mm; padding: 0 13mm 5.5mm; background: var(--vinho); color: var(--creme); }
+.resumo-cv { padding: 5.5mm 0 4mm; font-size: 10.3pt; line-height: 1.38; }
+.principais { display: flex; justify-content: space-between; margin-bottom: 7mm; font: 400 calc(177mm / var(--em))/1.12 Anton, Impact, sans-serif; text-transform: uppercase; word-spacing: 0; white-space: nowrap; }
+.principais li:nth-child(odd) { color: var(--vinho); }
+/* sem float nem posição absoluta: o PDF guarda o texto na ordem em que ele é desenhado, e é essa ordem que os leitores de currículo leem */
+.experiencia li.regua { display: grid; grid-template-columns: 1fr auto; margin-top: 4mm; padding-top: 2.2mm; border-top: .35pt solid; }
+.experiencia li.regua > * { grid-column: 1 / -1; }
+.experiencia li.regua > h3 { grid-area: 1 / 1; }
+.experiencia li.regua > .datas { grid-area: 1 / 2; }
+.experiencia h2 + ol > li:first-child { margin-top: 3mm; }
+.experiencia .tipo { margin-top: .7mm; font-weight: 650; }
+.pilha { color: var(--vinho); }
+.experiencia ul { margin-top: 1.2mm; }
+.experiencia ul { padding-left: 3.6mm; list-style: '–  '; }
+.experiencia ul li { margin-top: .8mm; }
+.habilidades dl { margin-top: 3mm; }
+.habilidades dl > div { padding: 2.1mm 0 3.2mm; border-top: .35pt solid; }
+dt { font-weight: 650; }
+
+/* folha 2: projetos, com pesos diferentes, e o fecho em vinho com formação e cursos */
+.dois { grid-template: auto 1fr / 64mm minmax(0, 1fr); padding: 11mm 0 0; }
+.projetos-cv { grid-column: 1 / -1; padding: 0 13mm; }
+.projetos-cv ul { display: grid; grid-template-columns: 1fr 1fr; gap: 4.4mm 9mm; margin-top: 3.5mm; }
+.projetos-cv li { padding-top: 2mm; border-top: .35pt solid; }
+.projetos-cv .pilha { margin: .7mm 0 .8mm; }
+.links { display: flex; flex-wrap: wrap; gap: 0 4mm; margin-top: .8mm; }
+.projetos-cv .maior { padding-top: 3.2mm; }
+.maior h3 { font-size: 22pt; line-height: 1.15; letter-spacing: .01em; }
+.maior p:not(.pilha, .links) { font-size: 10pt; }
+.menor { font-size: 8.8pt; }
+.menor h3 { font-size: 10.5pt; }
+
+.formacao, .cursos { align-self: end; height: 100%; max-height: 82mm; padding-top: 8mm; background: var(--vinho); color: var(--creme); }
+.formacao { padding-left: 13mm; }
+.cursos { margin-left: -.4mm; padding: 8mm 13mm 0 8.4mm; }
+.formacao h2, .cursos h2 { color: inherit; }
+.formacao .bloco { margin-top: 3.4mm; padding-top: 2.2mm; border-top: .35pt solid; }
+.formacao h3 + p { margin-top: .6mm; }
+.total { display: flex; align-items: center; gap: 3.5mm; font-size: 17pt; line-height: 1.2; }
+.total span:first-child { font-size: 58pt; line-height: .9; letter-spacing: 0; }
+.cursos table { width: 100%; margin-top: 3.4mm; border-collapse: collapse; }
+.cursos tr { border-top: .35pt solid #f0e3d366; }
+.cursos th { font-weight: 400; text-align: left; }
+.cursos th, .cursos td { padding: .75mm 0; white-space: nowrap; }
+.cursos td { padding-left: 2.5mm; }
+.cursos tr > :last-child { text-align: right; }

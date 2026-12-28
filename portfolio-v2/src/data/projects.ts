@@ -405,16 +405,28 @@ export const projects = both<Project[]>([
       pt: 'Quatro padrões de projeto resolvendo um fluxo de pagamento, com um simulador que mostra cada etapa.',
       en: 'Four design patterns solving one payment flow, with a simulator that shows every step.',
     },
-    stack: ['Java 21', 'Spring Boot', 'Maven', 'React', 'TypeScript', 'Vite', 'Tailwind CSS'],
+    stack: ['Java 21', 'Spring Boot', 'Maven', 'Angular 22', 'TypeScript', 'CSS', 'Vitest'],
     featured: true,
     images: [
       picture('pagamentos-simulador', {
-        pt: 'Simulador mostrando um pagamento via PayPal aprovado e cada etapa por onde ele passou',
-        en: 'Simulator showing an approved PayPal payment and every step it went through',
+        pt: 'Simulador com um pagamento via PayPal aprovado: as seis etapas acesas, o comprovante impresso e a mensagem de cada classe',
+        en: 'Simulator with an approved PayPal payment: all six steps lit up, the printed receipt and the message from each class',
+      }),
+      picture('pagamentos-recusado', {
+        pt: 'Simulador no tema claro com um pagamento recusado por falta de saldo: a cédula rasgada na etapa que interrompeu o fluxo',
+        en: 'Simulator in the light theme with a payment declined for insufficient balance: the banknote torn at the step that stopped the flow',
       }),
       picture('pagamentos-capa', {
-        pt: 'Capa da apresentação em slides sobre os quatro padrões de projeto',
-        en: 'Cover of the slide presentation about the four design patterns',
+        pt: 'Capa da apresentação, com o título Sistema de Pagamentos ao lado de uma rosácea de linhas finas, como as das cédulas',
+        en: 'Presentation cover, with the title Sistema de Pagamentos next to a fine-line rosette like the ones on banknotes',
+      }),
+      picture('pagamentos-strategy', {
+        pt: 'Slide do padrão Strategy, com botões para trocar entre PIX, cartão, boleto e PayPal',
+        en: 'Strategy pattern slide, with buttons to switch between PIX, card, bank slip and PayPal',
+      }),
+      picture('pagamentos-codigo', {
+        pt: 'Slide que liga cada passo do pagamento às linhas do código Java que o executam',
+        en: 'Slide linking each payment step to the lines of Java code that run it',
       }),
     ],
     live: { label: { pt: 'Abrir o simulador', en: 'Open the simulator' }, href: 'https://thiagocb2504.github.io/sistema-pagamentos-design-patterns/' },
@@ -457,8 +469,8 @@ export const projects = both<Project[]>([
         },
       ],
       result: {
-        pt: 'O mesmo núcleo roda de três formas: no console, numa API REST em Spring Boot e numa interface em React com slides e um simulador que está no ar.',
-        en: 'The same core runs three ways: in the console, as a Spring Boot REST API and in a React interface with slides and a live simulator.',
+        pt: 'O mesmo núcleo roda de três formas: no console, numa API REST em Spring Boot e numa interface em Angular, com uma demonstração interativa de cada padrão e um simulador que está no ar.',
+        en: 'The same core runs three ways: in the console, as a Spring Boot REST API and in an Angular interface, with an interactive demo of each pattern and a live simulator.',
       },
     },
   },

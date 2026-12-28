@@ -13,7 +13,7 @@ origem, destino = raiz.parent / "assets/projetos", raiz / "src/assets/projetos"
 destino.mkdir(parents=True, exist_ok=True)
 
 for nome in ["vinivinhos-inicio", "vinivinhos-catalogo", "vinivinhos-lista", "vinivinhos-painel", "vinivinhos-claro", "doces-barraca", "doces-mesa", "doces-inicio", "doces-festas", "doces-manu",
-             "pagamentos-simulador", "pagamentos-capa", "cifra-cifrar", "cifra-descobrir",
+             "pagamentos-simulador", "pagamentos-recusado", "pagamentos-capa", "pagamentos-strategy", "pagamentos-codigo", "cifra-cifrar", "cifra-descobrir",
              "ponto-rh", "ponto-colaborador", "ponto-atividade", "perfumaria-inicio", "perfumaria-casa", "perfumaria-loja"]:
     foto = Image.open(origem / f"{nome}.webp").convert("RGB")
     for w in (800, 1200):

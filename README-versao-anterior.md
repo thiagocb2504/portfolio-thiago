@@ -1,6 +1,6 @@
 # Portfólio · versão anterior
 
-> Este texto descreve a versão anterior, guardada na raiz do repositório. O site no ar é o da pasta [`portfolio-v2/`](portfolio-v2/).
+> Este texto descreve a versão anterior, guardada na raiz do repositório. O site no ar é o da pasta [`portfolio-v3/`](portfolio-v3/).
 
 Portfólio pessoal feito em **HTML, CSS e JavaScript puro**, sem framework e sem etapa de build, publicado no GitHub Pages.
 
