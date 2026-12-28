@@ -1,5 +1,7 @@
 # Capas 3D dos projetos
 
+> Feito para a primeira versão do site, que está no histórico do git. O portfólio atual usa um quadro parado de três destes objetos: Cadastro de Usuário, Cifra de César e Banco Malvezzi.
+
 Cada projeto da órbita tem um objeto 3D modelado por código no Blender e renderizado em
 Cycles. Na página, o objeto **se vira para o cursor** sem WebGL: o Blender renderiza 33 ângulos
 (11 na horizontal × 3 na vertical), que viram uma única imagem (sprite), e o

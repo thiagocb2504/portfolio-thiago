@@ -52,11 +52,11 @@ all('.indice a').forEach((row, i) => {
   row.addEventListener('focus', show);
 });
 
-/* ---- formulário: o navegador montaria o link com "+" no lugar dos espaços, e muitos aplicativos de e-mail mostram o "+" ---- */
+/* ---- formulário: abre o e-mail do visitante. O endereço não vai em `action`, que o Chrome trataria como envio inseguro ---- */
 document.querySelector('.contato form')?.addEventListener('submit', (event) => {
   event.preventDefault();
-  const { action, elements } = event.target;
-  location.href = `${action}?subject=${encodeURIComponent(elements.subject.value.trim())}&body=${encodeURIComponent(elements.body.value.trim().replaceAll('\n', '\r\n'))}`;
+  const { dataset, elements } = event.target;
+  location.href = `mailto:${dataset.para}?subject=${encodeURIComponent(elements.subject.value.trim())}&body=${encodeURIComponent(elements.body.value.trim().replaceAll('\n', '\r\n'))}`;
 });
 
 /* ---- barra: a aba da seção atual se enche conforme a leitura ---- */

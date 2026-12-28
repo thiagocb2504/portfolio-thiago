@@ -354,7 +354,7 @@ ${poster(w.contact[0], w.contact.slice(1))}
 <li class="regua"><span>${resume[locale].title}</span>${link(resume[locale].path, w.seeResume)}</li>
 </ul>
 </div>
-<form class="regua" action="mailto:${me.email}" method="get">
+<form class="regua" data-para="${me.email}">
 <h3>${esc(ui.contact.form)}</h3>
 <label>${esc(ui.contact.subject)}<input name="subject" required></label>
 <label>${esc(ui.contact.message)}<textarea name="body" rows="4" maxlength="1200" required></textarea></label>

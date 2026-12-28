@@ -19,4 +19,4 @@ HTML, CSS e JavaScript puro, gerados por um script em Node a partir de dados em 
 - **Desempenho:** os vídeos só baixam na hora de tocar, e a página não carrega nenhum framework.
 - **Publicação:** cada push na `main` gera e publica o site pelo GitHub Actions, que depois mede as notas do Lighthouse.
 
-A raiz do repositório guarda a [primeira versão](README-versao-anterior.md), em HTML, CSS e JavaScript puro.
+Em `assets/` ficam os originais das capturas e das fotos, e em [`tools/3d/`](tools/3d/) os scripts do Blender que renderizam os objetos 3D. As versões anteriores do site estão no histórico do git.
