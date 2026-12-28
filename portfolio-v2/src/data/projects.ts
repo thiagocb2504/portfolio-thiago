@@ -64,8 +64,8 @@ export const projects = both<Project[]>([
     category: { pt: 'Site e painel', en: 'Website and admin' },
     year: 2026,
     summary: {
-      pt: 'O site oficial da loja de vinhos do meu pai, na Asa Norte, em Brasília. Ele mantém o catálogo sozinho, por uma planilha.',
-      en: 'The official website of my father’s wine store in Asa Norte, Brasília. He keeps the catalog up to date himself, through a spreadsheet.',
+      pt: 'O site oficial da loja de vinhos do meu pai, na Asa Norte, em Brasília. Ele mantém o catálogo sozinho, por um painel ligado a uma planilha.',
+      en: 'The official website of my father’s wine store in Asa Norte, Brasília. He keeps the catalog up to date himself, through a panel connected to a spreadsheet.',
     },
     stack: ['HTML', 'CSS', 'JavaScript', 'Google Apps Script', 'Google Sheets', 'Cloudflare Pages'],
     featured: true,
@@ -75,8 +75,20 @@ export const projects = both<Project[]>([
         en: 'Home page of the Vini Vinhos website, with a photo of the store in the background',
       }),
       picture('vinivinhos-catalogo', {
-        pt: 'Catálogo com busca, filtros por tipo e país e cards de garrafas',
-        en: 'Catalog with search, filters by type and country, and bottle cards',
+        pt: 'Catálogo com busca, filtros por país, preço e tipo e cartões de garrafas',
+        en: 'Catalog with search, filters by country, price and type, and bottle cards',
+      }),
+      picture('vinivinhos-lista', {
+        pt: 'Lista de pedido aberta ao lado do catálogo, com três vinhos, as quantidades e o total estimado',
+        en: 'Order list open beside the catalog, with three wines, their quantities and the estimated total',
+      }),
+      picture('vinivinhos-painel', {
+        pt: 'Painel da loja editando um vinho: foto, uma taça que mostra se o cadastro está completo e os campos',
+        en: 'Store panel editing a wine: photo, a glass that shows whether the entry is complete, and the fields',
+      }),
+      picture('vinivinhos-claro', {
+        pt: 'O mesmo catálogo no tema claro, com cinco garrafas na abertura',
+        en: 'The same catalog in the light theme, with five bottles at the top',
       }),
     ],
     live: { label: { pt: 'Abrir o site', en: 'Visit the site' }, href: 'https://vinivinhos.com.br/' },
@@ -90,8 +102,8 @@ export const projects = both<Project[]>([
         {
           title: { pt: 'Planilha do Google como banco', en: 'Google Sheets as the database' },
           text: {
-            pt: 'Ele já sabe usar planilha, e um Apps Script confere a senha antes de cada alteração.',
-            en: 'He already knows how to use spreadsheets, and an Apps Script checks the password before every change.',
+            pt: 'Ele já sabe usar planilha. Um Apps Script confere o acesso antes de cada alteração e guarda numa lixeira o vinho removido.',
+            en: 'He already knows how to use spreadsheets. An Apps Script checks access before every change and keeps removed wines in a trash.',
           },
         },
         {
@@ -104,8 +116,8 @@ export const projects = both<Project[]>([
         {
           title: { pt: 'Pedido pelo WhatsApp', en: 'Orders through WhatsApp' },
           text: {
-            pt: 'É o canal que a loja já usa para vender, então não precisou de checkout.',
-            en: 'It’s the channel the store already sells through, so no checkout was needed.',
+            pt: 'É o canal que a loja já usa para vender. O cliente monta uma lista e envia tudo numa mensagem só, sem checkout.',
+            en: 'It’s the channel the store already sells through. Customers build a list and send it all in one message, with no checkout.',
           },
         },
         {
@@ -113,6 +125,20 @@ export const projects = both<Project[]>([
           text: {
             pt: 'O painel converte para WebP e tira o fundo, e o catálogo fica padronizado sem editor de imagem.',
             en: 'The panel converts them to WebP and removes the background, so the catalog stays consistent without an image editor.',
+          },
+        },
+        {
+          title: { pt: 'Painel para o dia a dia', en: 'A panel for everyday use' },
+          text: {
+            pt: 'Preço e estoque mudam na própria lista, e o cadastro mostra o que falta para o vinho aparecer no site.',
+            en: 'Price and stock change right in the list, and each entry shows what is missing for the wine to appear on the site.',
+          },
+        },
+        {
+          title: { pt: 'Animações sem biblioteca', en: 'Animations with no library' },
+          text: {
+            pt: 'O catálogo sobe em onda e a garrafa voa até a lista, só com CSS e JavaScript, e o site respeita quem pede menos movimento.',
+            en: 'The catalog rises in a wave and the bottle flies to the list, using only CSS and JavaScript, and the site respects reduced-motion settings.',
           },
         },
       ],
